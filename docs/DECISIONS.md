@@ -73,3 +73,6 @@
 - OG görseli (`public/og.jpg`) son durağın gün doğumu karesinden üretildi, üzerine isim yazıldı. JSON-LD Person'da e-posta yok (spam koruması), sadece sameAs bağlantıları.
 - `robots.txt` ve `sitemap.xml` (EN/TR hreflang) eklendi.
 - Ses ve dil düğmelerinin aria-label'ları görünen metinle başlıyor (WCAG "label in name").
+
+## Sonradan düzeltilen
+- Objelere tıklama: Raycaster çizgileri varsayılan 1 m toleransla test ediyordu, paraşüt kanadının askı ipleri bu yüzden pek çok tıklamayı yakalıyordu. Tolerans 4 mm yapıldı, çizgiler ve gizli objeler tıklamada yok sayılıyor.

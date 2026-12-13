@@ -288,6 +288,15 @@ export function setupInteract(d: InteractDeps): Interact {
 
   // ── Picking ─────────────────────────────────────────────
   const ray = new THREE.Raycaster();
+  // three.js tests lines and points with a 1 m tolerance by default, so the
+  // wing's suspension lines caught clicks meant for objects far away.
+  ray.params.Line = { threshold: 0.004 };
+  ray.params.Points = { threshold: 0.004 };
+  /** Hidden objects (e.g. the wing in the view from above) must not catch clicks. */
+  const shown = (o: THREE.Object3D | null): boolean => {
+    for (; o; o = o.parent) if (!o.visible) return false;
+    return true;
+  };
   const ndc = new THREE.Vector2();
   const pickables = () => {
     const list: THREE.Object3D[] = [...d.objects.values()];
@@ -300,6 +309,9 @@ export function setupInteract(d: InteractDeps): Interact {
     ray.setFromCamera(ndc, stage.camera);
     const hits = ray.intersectObjects(pickables(), true);
     for (const h of hits) {
+      if (!shown(h.object)) continue;
+      // Lines (wing suspension) are too thin to aim at; let the click pass on.
+      if ((h.object as THREE.Line).isLine) continue;
       let o: THREE.Object3D | null = h.object;
       while (o) {
         if (o === d.lamp) return { slot: 'lamp', hit: h };
