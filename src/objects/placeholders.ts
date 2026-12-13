@@ -15,6 +15,9 @@ export function createPlaceholder(slot: ObjectSlot): THREE.Group {
   return g;
 }
 
+/** Slots that already have a real object elsewhere. */
+const HAS_REAL = new Set(['lamp']);
+
 export function createAllPlaceholders(): THREE.Group[] {
-  return SLOTS.map(createPlaceholder);
+  return SLOTS.filter((s) => !HAS_REAL.has(s.id)).map(createPlaceholder);
 }

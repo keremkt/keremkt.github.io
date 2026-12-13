@@ -3,7 +3,11 @@ import './styles/docs.css';
 import * as THREE from 'three';
 import { Stage } from './scene/stage';
 import { createRoom } from './scene/room';
-import { createLighting } from './scene/lighting';
+import { createLighting, PARAMS } from './scene/lighting';
+import { createSky } from './scene/sky';
+import { createFixtures } from './scene/fixtures';
+import { createFurniture } from './scene/furniture';
+import { setMaxAnisotropy } from './scene/assets';
 import { createAllPlaceholders } from './objects/placeholders';
 import { STOPS } from './scene/layout';
 import { LAST_STOP } from './scene/camera-path';
@@ -40,11 +44,20 @@ document.getElementById('sound-toggle')!.addEventListener('click', () => {
 
 // ── 3D ─────────────────────────────────────────────────
 const stage = new Stage(canvas);
+setMaxAnisotropy(Math.min(8, stage.renderer.capabilities.getMaxAnisotropy()));
 const room = createRoom();
 stage.scene.add(room.group);
+const sky = createSky();
+stage.scene.add(sky.mesh);
+const fixtures = createFixtures();
+stage.scene.add(fixtures.group);
+const furniture = createFurniture();
+stage.scene.add(furniture.group);
 const lighting = createLighting();
 stage.scene.add(lighting.group);
 for (const p of createAllPlaceholders()) stage.scene.add(p);
+furniture.ready.then(() => lighting.attachLamp(furniture.bulb, furniture.bulbDir, furniture.bulbMaterial));
+const envReady = lighting.loadEnvironment(stage.renderer, stage.scene);
 
 // ── Scroll → camera ────────────────────────────────────
 let activeStop = -1;
@@ -73,20 +86,54 @@ if (initialIndex > 0) scrollToStop(sections, initialIndex, false);
 updateScroll();
 stage.snap();
 
-stage.onFrame(() => {
+/** Scroll position → dawn: night on walls 1–2, blue hour on wall 3, sunrise at the empty wall. */
+const DAWN_KEYS: [number, number][] = [
+  [0, 0],
+  [5, 0],
+  [6, 0.18],
+  [8, 0.38],
+  [9, 0.52],
+  [10, 1],
+];
+function dawnAt(p: number): number {
+  for (let i = 0; i < DAWN_KEYS.length - 1; i++) {
+    const [a, da] = DAWN_KEYS[i];
+    const [b, db] = DAWN_KEYS[i + 1];
+    if (p <= b) return da + (db - da) * THREE.MathUtils.clamp((p - a) / (b - a), 0, 1);
+  }
+  return 1;
+}
+
+stage.onFrame((_dt, t) => {
   const p = stage.progress;
-  // Dawn: night until the Lincoln stop, then blue dawn, then sunrise at the end.
-  const dawn = THREE.MathUtils.clamp((p - 4.5) / (LAST_STOP - 4.5), 0, 1);
+  // Dawn: night for the first walls, blue hour from Lincoln on, sunrise at the last stop.
+  const dawn = dawnAt(p);
   lighting.setDawn(dawn);
+  lighting.update();
+  sky.uniforms.uDawn.value = lighting.dawnOverride >= 0 ? lighting.dawnOverride : dawn;
+  sky.uniforms.uTime.value = t;
+  stage.renderer.toneMappingExposure = PARAMS.exposure;
+  // From above (finale) the ceiling and the outside backdrop are hidden.
+  const above = stage.camera.position.y > 2.95;
+  room.ceiling.visible = !above;
+  sky.mesh.visible = !above;
 });
 
 stage.start();
 
-if (DEBUG) setupDebug(stage);
+if (DEBUG)
+  setupDebug(stage, ({ gui }) => {
+    const lf = gui.addFolder('lighting');
+    lf.add(lighting, 'dawnOverride', -1, 1, 0.01).name('dawn (−1 = scroll)');
+    for (const k of Object.keys(PARAMS) as (keyof typeof PARAMS)[]) lf.add(PARAMS, k, 0, k === 'exposure' ? 3 : 60, 0.01);
+    lf.add({ print: () => console.log('export const PARAMS: LightingParams = ' + JSON.stringify(PARAMS, null, 2) + ';') }, 'print').name('print lighting params');
+  });
 
 // Expose for screenshots / debugging.
 (window as unknown as { __kk: unknown }).__kk = {
   stage,
+  lighting,
+  ready: false,
   goToStop,
   sections,
   /** Jump to a stop (or a fractional scroll position) without animation. */
@@ -102,3 +149,7 @@ if (DEBUG) setupDebug(stage);
     stage.snap();
   },
 };
+
+Promise.all([furniture.ready, envReady]).then(() => {
+  (window as unknown as { __kk: { ready: boolean } }).__kk.ready = true;
+});

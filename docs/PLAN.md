@@ -23,13 +23,13 @@ Kurallar için `CLAUDE.md`'ye, içerik için `docs/STORY.md`'ye bak. Başladıkt
 
 ## Faz 2: Oda ve ışık
 
-- [ ] Duvarlar, ahşap parke, tavan ve süpürgelik için CC0 PBR dokular (Poly Haven / ambientCG).
-- [ ] Pencere çerçevesi, camı ve pencere kenarı. Pencereden dışarısı görünsün (gece şehir ışıkları → şafak gökyüzü; basit tutulabilir).
-- [ ] Objelerin duracağı yerlere duvar rafları, çiviler, askılar, bir mantar pano.
-- [ ] Köşeye çalışma masası, sandalye ve masa lambası.
-- [ ] Işık: CC0 HDR ortam ışığı (düşük yoğunluk), gölge düşüren sıcak masa lambası, ACES tone mapping.
-- [ ] `dawn` ışık hikâyesi: gece → mavi şafak → altın gün doğumu; son durakta güneş ışığı pencereden odaya girip duvarlara vuruyor.
-- [ ] Kullanılan her doku ve HDR'ı `ASSETS.md`'ye yaz.
+- [x] Duvarlar, ahşap parke, tavan ve süpürgelik için CC0 PBR dokular (Poly Haven / ambientCG).
+- [x] Pencere çerçevesi, camı ve pencere kenarı. Pencereden dışarısı görünsün (gece şehir ışıkları → şafak gökyüzü; basit tutulabilir).
+- [x] Objelerin duracağı yerlere duvar rafları, çiviler, askılar, bir mantar pano.
+- [x] Köşeye çalışma masası, sandalye ve masa lambası.
+- [x] Işık: CC0 HDR ortam ışığı (düşük yoğunluk), gölge düşüren sıcak masa lambası, ACES tone mapping.
+- [x] `dawn` ışık hikâyesi: gece → mavi şafak → altın gün doğumu; son durakta güneş ışığı pencereden odaya girip duvarlara vuruyor.
+- [x] Kullanılan her doku ve HDR'ı `ASSETS.md`'ye yaz.
 
 ## Faz 3: Kâğıt objeler ve geçici fotoğraflar
 

@@ -52,8 +52,10 @@ mkdirSync(outDir, { recursive: true });
 const targets = positions.length
   ? positions.map((p) => [String(p).replace('.', '_'), p])
   : stops.map((s, i) => [s, i]).filter(([s]) => !only || only.includes(s));
+const dawn = opt('--dawn');
 for (const [name, p] of targets) {
   await page.evaluate((p) => window.__kk.jump(p), p);
+  if (dawn !== undefined) await page.evaluate((d) => (window.__kk.lighting.dawnOverride = d), Number(dawn));
   await page.waitForTimeout(1200);
   const file = `${outDir}/${prefix}-${name}${mobile ? '-mobile' : ''}.png`;
   await page.screenshot({ path: file });

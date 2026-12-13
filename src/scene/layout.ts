@@ -42,6 +42,10 @@ export interface StopDef {
   focus: [number, number, number];
 }
 
+/** The desk in the south-west corner: long side against wall 4, so whoever sits there faces the empty wall. */
+export const DESK = { pos: [-3.1, 0, 2.3] as [number, number, number], rotY: Math.PI / 2, top: 0.8 };
+export const CHAIR = { pos: [-2.42, 0, 2.18] as [number, number, number], rotY: -Math.PI / 2 - 0.25 };
+
 export const STOPS: StopDef[] = [
   { id: 'intro', wall: 1, focus: [-2.2, 1.4, -2.9] },
   { id: 'code', wall: 1, focus: [-0.1, 1.15, -2.85] },
@@ -52,7 +56,7 @@ export const STOPS: StopDef[] = [
   { id: 'camera', wall: 3, focus: [2.45, 1.4, 2.85] },
   { id: 'munster', wall: 3, focus: [0.7, 1.3, 2.85] },
   { id: 'surf', wall: 3, focus: [-1.0, 1.2, 2.75] },
-  { id: 'now', wall: 'corner', focus: [-2.75, 0.95, 2.3] },
+  { id: 'now', wall: 'corner', focus: [-3.0, 0.95, 2.25] },
   { id: 'future', wall: 4, focus: [-3.5, 1.6, 0.1] },
 ];
 
@@ -103,9 +107,9 @@ export const SLOTS: ObjectSlot[] = [
   { id: 'wetsuit', stop: 'surf', zoomable: true, pos: [-1.75, 1.45, W3 - 0.08], rotY: WALL_ROT[3], size: [0.5, 1.3, 0.1] },
 
   // ── Corner (desk) ─────────────────────────────────────
-  { id: 'macbook', stop: 'now', zoomable: true, pos: [-2.75, 0.83, 2.25], rotY: Math.PI / 2 + 0.6, size: [0.31, 0.02, 0.22] },
-  { id: 'lamp', stop: 'now', zoomable: true, pos: [-2.75, 0.98, 2.7], rotY: Math.PI / 2 + 0.6, size: [0.2, 0.45, 0.2] },
-  { id: 'mug', stop: 'now', zoomable: true, pos: [-2.45, 0.86, 2.5], rotY: 0, size: [0.09, 0.1, 0.09] },
+  { id: 'macbook', stop: 'now', zoomable: true, pos: [-3.02, 0.81, 2.2], rotY: Math.PI / 2, size: [0.31, 0.02, 0.22] },
+  { id: 'lamp', stop: 'now', zoomable: true, pos: [-3.3, 1.02, 2.72], rotY: Math.PI / 2, size: [0.2, 0.45, 0.2] },
+  { id: 'mug', stop: 'now', zoomable: true, pos: [-2.86, 0.85, 1.86], rotY: 0, size: [0.09, 0.1, 0.09] },
 
   // ── Wall 4: nothing but the window and a few nails ────
 ];

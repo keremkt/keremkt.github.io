@@ -5,6 +5,7 @@
 ## Durum
 
 - Faz 1 (iskelet): tamamlandı.
+- Faz 2 (oda ve ışık): tamamlandı.
 
 ## TODO
 

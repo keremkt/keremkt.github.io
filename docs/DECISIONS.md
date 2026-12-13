@@ -23,3 +23,8 @@
 - Sahne/three.js `THREE.Timer` kullanıyor (Clock kullanımdan kalktı); three r187'de PCFSoftShadowMap kaldırıldığı için PCFShadowMap + shadow.radius kullanılır.
 - Ekran görüntüleri entegre GPU (Intel Arc, ANGLE D3D11) ile headless Chrome'da alınır: `npm run shots -- <önek>`.
 - Ses tercihi her ziyarette kapalı başlar (kaydedilmez); dil tercihi localStorage'da saklanır.
+- Gece ışığı: masa lambası tek başına 7 m'lik odayı aydınlatamadığı için tavana ray spotları eklendi; her durağın anılarına sıcak, loş bir spot düşüyor. Gün doğdukça spotlar %45 kısılıyor.
+- Pencere dışı: HDR yerine procedural shader (gece şehir ışıkları → mavi saat → altın gün doğumu, güneş diski pencerede görünür). Hafif ve gün ışığı geçişini tek `dawn` değeriyle yönetmek kolay.
+- Masa duvar 4'e yaslı değil, köşede ve uzun kenarı duvar 4'e paralel; oturan kişi boş duvara/pencereye bakıyor. Duvar 4'e asılı hiçbir şey yok (sadece 3 boş çivi).
+- Şafak eğrisi: duvar 1–2 gece, duvar 3'te mavi saat, "now" durağında altın saatin başı (lamba hâlâ belirgin), boş duvarda tam gün doğumu.
+- Güneş fiziksel yönden bağımsız olarak batı penceresinden giriyor (oda pusulası hikâye için önemsiz).
