@@ -31,13 +31,23 @@ Faydalı adresler:
 
 ## Sonradan eklenenler
 
-- **Fotoğraf makinesi modu:** Kamera durağında makineye tıkla ya da yakın plandaki "Pick up the camera" düğmesine bas. Oda, makinenin arka ekranından görünür (`src/camera-mode.ts`, `src/styles/camera.css`).
-  - Sürükleyerek nişan al. Zoom için tekerlek, iki parmak ya da W/T düğmeleri (16–120 mm).
-  - WASD ile yürü.
-  - Boşluk tuşu ya da deklanşörle çek. Karanlıkta flaş otomatik patlar.
-  - ▶ ile çektiklerine bak, "Save" ile JPEG indir.
-  - Esc makineyi bırakır.
-  - Ekran görüntüleri: `final-camera-mode*.png`, `final-camera-playback.png`.
+- **Eşyaları ele al:** Bir objeye tıklamak ona yaklaşır. İkinci tıklama ya da alttaki ana düğme onu ele alır. Esc ya da "Put it back" bırakır.
+  - **Fotoğraf makinesi** (`src/tools/camera-tool.ts`): makine ekranın sağ altında, elinde durur. Arka ekranında canlı görüntü var.
+    - Makinenin üstündeki gerçek deklanşöre tıklayarak çek.
+    - Sol kadran W, sağ kadran T; ▶ düğmesi oynatma; kızak flaş.
+    - Tekerlek ya da iki parmakla zoom yap, sürükleyerek bak, WASD ile yürü.
+    - Oynatmada Save ile JPEG indir.
+  - **Bagetler** (`src/tools/drum-tool.ts`): trampete tıklayarak çal. Ortası, kenarı ve jantı farklı ses verir. F/J/D/K tuşlarıyla da çalınır. Tempo ölçülür.
+  - **Raket** (`src/tools/racket-tool.ts`): topu raketle havada tut, sektirme sayacı ve rekor tutulur.
+- **Bilgisayarlar** (`src/computer.ts`): laptoplardan birine yaklaşıp "Use the computer"a bas.
+  - Eski HP'de çalışan bir Python kabuğu var (`print("Hello, world!")`, değişkenler, hesap) ve notes.txt.
+  - MacBook'ta:
+    - Terminal: `help`, `cat about.txt`, `play`, `lamp`…
+    - Notes ve Music (Am–F–C–G).
+    - Photos: makineyle çektiğin kareler burada görünür.
+    - Contact.
+- **Akor kâğıdı** Am–F–C–G'yi çalıyor.
+- Ekran görüntüleri: `docs/screenshots/hold-*.png`.
 - Tenis raketi artık duvarın içine girmiyor.
 - Objelere tıklama düzeltildi: paraşüt kanadının ipleri tıklamaları yakalıyordu.
 

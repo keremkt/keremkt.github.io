@@ -25,6 +25,13 @@ export class Stage {
   /** When set, the camera blends towards this pose (zoom). */
   override: { pos: THREE.Vector3; target: THREE.Vector3 } | null = null;
   private overrideBlend = 0;
+  /** Smoothed override pose, so switching between two close-ups glides. */
+  private ovPos = new THREE.Vector3();
+  private ovTarget = new THREE.Vector3();
+  /** Glide back from a pose set by someone else (e.g. after holding an object). */
+  private handoff = 0;
+  private handPos = new THREE.Vector3();
+  private handQuat = new THREE.Quaternion();
 
   /** Debug: free camera driven by OrbitControls. */
   freeCamera = false;
@@ -133,10 +140,20 @@ export class Stage {
       const want = this.override ? 1 : 0;
       this.overrideBlend += (want - this.overrideBlend) * (1 - Math.exp(-(REDUCED_MOTION ? 40 : 3.5) * dt));
       if (Math.abs(want - this.overrideBlend) < 1e-3) this.overrideBlend = want;
+      if (this.override) {
+        if (this.overrideBlend < 0.02) {
+          this.ovPos.copy(this.override.pos);
+          this.ovTarget.copy(this.override.target);
+        } else {
+          const kk = 1 - Math.exp(-(REDUCED_MOTION ? 40 : 4) * dt);
+          this.ovPos.lerp(this.override.pos, kk);
+          this.ovTarget.lerp(this.override.target, kk);
+        }
+      }
       if (this.override && this.overrideBlend > 0) {
         const b = this.overrideBlend;
-        this.pathPos.lerp(this.override.pos, b);
-        this.pathTarget.lerp(this.override.target, b);
+        this.pathPos.lerp(this.ovPos, b);
+        this.pathTarget.lerp(this.ovTarget, b);
       }
 
       // Centre the subject during zoom. In the finale the shift stays, so the
@@ -147,10 +164,23 @@ export class Stage {
       this.camera.position.copy(this.pathPos);
       this.camTarget.copy(this.pathTarget);
       this.camera.lookAt(this.camTarget);
+      if (this.handoff > 0) {
+        this.handoff = REDUCED_MOTION ? 0 : Math.max(0, this.handoff - dt / 0.7);
+        const e = 1 - THREE.MathUtils.smoothstep(this.handoff, 0, 1);
+        this.camera.position.lerpVectors(this.handPos, this.pathPos, e);
+        this.camera.quaternion.slerpQuaternions(this.handQuat, this.camera.quaternion.clone(), e);
+      }
     }
 
     for (const fn of this.frameHooks) fn(dt, t);
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Glide from wherever the camera is now back to the story camera. */
+  easeFromCurrent(): void {
+    this.handPos.copy(this.camera.position);
+    this.handQuat.copy(this.camera.quaternion);
+    this.handoff = 1;
   }
 
   get zoomBlend(): number {

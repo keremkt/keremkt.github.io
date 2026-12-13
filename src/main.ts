@@ -1,7 +1,8 @@
 import './styles/main.css';
 import './styles/docs.css';
 import './styles/interact.css';
-import './styles/camera.css';
+import './styles/hold.css';
+import './styles/computer.css';
 import * as THREE from 'three';
 import { Stage } from './scene/stage';
 import { createRoom } from './scene/room';

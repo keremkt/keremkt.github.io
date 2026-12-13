@@ -8,9 +8,13 @@ import { MAP_CITIES } from './objects/map-data';
 import { PRINT_IDS } from './objects/prints';
 import { PHOTOS, type PhotoId } from './content/photos';
 import { asset } from './scene/assets';
-import { play, playString, strum } from './audio';
+import { play, playString, strum, playProgression } from './audio';
 import { t, getLang } from './i18n';
-import { setupCameraMode } from './camera-mode';
+import { setupHold } from './hold';
+import { createCameraTool } from './tools/camera-tool';
+import { createDrumTool } from './tools/drum-tool';
+import { createRacketTool } from './tools/racket-tool';
+import { setupComputers, type ComputerId } from './computer';
 
 /**
  * Zoom, picking and object interactions.
@@ -189,8 +193,9 @@ export function setupInteract(d: InteractDeps): Interact {
         list.appendChild(b);
       });
       caption.appendChild(list);
-    } else if (zoomed === 'xs10') {
-      btn(t().ui.pickUp, () => cameraMode.enter(), 'zoomcap__pickup');
+    } else if (PRIMARY[zoomed]) {
+      const [text, fn] = PRIMARY[zoomed]!;
+      btn(text(), fn, 'zoomcap__pickup');
     } else if (ACTIONS[zoomed]) {
       btn(t().ui.interact, () => ACTIONS[zoomed!]?.(null));
     }
@@ -257,6 +262,8 @@ export function setupInteract(d: InteractDeps): Interact {
     if (!zoomed) return;
     const was = zoomed;
     zoomed = null;
+    if (hold.active) hold.stop();
+    if (computers.active()) computers.close();
     stage.override = null;
     html.classList.remove('is-zoomed');
     if (!fromHash) history.replaceState(history.state, '', `${location.pathname}${location.search}#${STOPS[d.activeStop()].id}`);
@@ -396,6 +403,8 @@ export function setupInteract(d: InteractDeps): Interact {
     });
   }
 
+  /** True while handling the click that zoomed in (first click only zooms). */
+  let arrived = false;
   function tap(x: number, y: number): void {
     const { slot, hit } = pick(x, y);
     if (!slot) {
@@ -420,8 +429,10 @@ export function setupInteract(d: InteractDeps): Interact {
       ACTIONS.lamp?.(hit);
       return;
     }
-    if (slot !== zoomed && slotById.get(slot)?.zoomable) zoom(slot);
+    arrived = slot !== zoomed;
+    if (arrived && slotById.get(slot)?.zoomable) zoom(slot);
     ACTIONS[slot]?.(hit);
+    arrived = false;
   }
 
   // ── Object interactions ─────────────────────────────────
@@ -516,17 +527,48 @@ export function setupInteract(d: InteractDeps): Interact {
     });
   }
 
-  // "Pick up the camera": look at the room through the camera's screen.
-  const cameraMode = setupCameraMode({
+  // ── Things you can pick up and use ──────────────────────
+  const hold = setupHold(stage, () => {
+    renderCaption();
+    (caption.querySelector('.zoomcap__pickup') as HTMLElement | null)?.focus({ preventScroll: true });
+  });
+  const xs10 = d.objects.get('xs10');
+  const drums = d.objects.get('drums');
+  const racket = d.objects.get('racket');
+  const cameraTool = xs10 ? createCameraTool({ model: xs10, flashAt, dawn: () => d.lighting.dawn }) : null;
+  const drumTool = drums ? createDrumTool(drums) : null;
+  const racketTool = racket ? createRacketTool(racket) : null;
+  const computers = setupComputers({
     stage,
-    model: d.objects.get('xs10'),
-    flashAt,
-    dawn: () => d.lighting.dawn,
-    onExit: () => {
+    objects: d.objects,
+    lighting: d.lighting,
+    onClose: (id) => {
+      if (zoomed === id) {
+        const pose = poseFor(id);
+        if (pose) stage.override = pose;
+      }
       renderCaption();
       (caption.querySelector('.zoomcap__pickup') as HTMLElement | null)?.focus({ preventScroll: true });
     },
   });
+  const useComputer = (id: ComputerId) => {
+    if (zoomed !== id) zoom(id);
+    computers.open(id);
+  };
+  const holdTool = (id: string, tool: Parameters<typeof hold.start>[0] | null) => {
+    if (!tool) return;
+    if (zoomed !== id) zoom(id);
+    hold.start(tool);
+  };
+  /** The main thing to do with an object, shown as a button when zoomed. */
+  const PRIMARY: Record<string, [() => string, () => void] | undefined> = {
+    xs10: [() => t().ui.pickUp, () => holdTool('xs10', cameraTool)],
+    drums: [() => t().ui.pickSticks, () => holdTool('drums', drumTool)],
+    racket: [() => t().ui.pickRacket, () => holdTool('racket', racketTool)],
+    'old-laptop': [() => t().ui.useComputer, () => useComputer('old-laptop')],
+    macbook: [() => t().ui.useComputer, () => useComputer('macbook')],
+    'chord-sheets': [() => t().ui.playProgression, () => playProgression()],
+  };
 
   /** Which string was hit: map the hit point across the guitar's neck. */
   function pluckAt(hit: THREE.Intersection | null): void {
@@ -550,13 +592,24 @@ export function setupInteract(d: InteractDeps): Interact {
       play('pebbles');
       wobble('pebble-jar', 0.03);
     },
-    'old-laptop': () => typeCode(),
+    'old-laptop': () => {
+      if (!arrived && !typing) useComputer('old-laptop');
+      else typeCode();
+    },
     telecaster: (hit) => pluckAt(hit),
     'picks-capo': () => playString(3, 2),
-    'chord-sheets': () => strum(true),
-    drums: () => {
+    'chord-sheets': () => playProgression(),
+    drums: (hit) => {
+      // the sticks lying on the drum: pick them up
+      if (!arrived && hit && /^defaultMaterial/.test(hit.object.name)) {
+        holdTool('drums', drumTool);
+        return;
+      }
       play('snare');
       wobble('drums', 0.012, 0.25);
+    },
+    racket: () => {
+      if (!arrived) holdTool('racket', racketTool);
     },
     wing: () => {
       play('wind');
@@ -567,11 +620,16 @@ export function setupInteract(d: InteractDeps): Interact {
       play('coins');
       wobble('tip-jar', 0.05);
     },
-    xs10: () => cameraMode.enter(),
+    xs10: () => {
+      if (!arrived) holdTool('xs10', cameraTool);
+    },
     tickets: () => play('paper'),
     timecards: () => play('paper'),
     surfboard: () => play('waves'),
-    macbook: () => play('key'),
+    macbook: () => {
+      if (!arrived) useComputer('macbook');
+      else play('key');
+    },
     lamp: () => {
       d.lighting.setLampOn(!d.lighting.lampOn);
       play('lamp-click');

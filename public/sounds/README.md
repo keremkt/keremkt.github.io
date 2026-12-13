@@ -6,9 +6,13 @@ recording instead, put a file here with one of these names and add it to
 
 | Name | When it plays |
 |---|---|
-| `guitar-strum` | Clicking the Telecaster or the chord sheets, dragging across the strings |
+| `guitar-strum` | Clicking the Telecaster, dragging across the strings (the chord sheet and the MacBook's Music app strum Am–F–C–G with the same synth) |
 | `guitar-note` | A single string (zoomed in on the guitar), the picks |
-| `snare` | The snare drum |
+| `snare` | The snare drum (playing it with the sticks varies loudness and tone unless a recording is used) |
+| `snare-rim` | A stick on the snare's metal rim |
+| `ball-hit` | The tennis ball on the racket strings |
+| `ball-bounce` | The tennis ball on the floor |
+| `button` | Pressing a button on the camera |
 | `wind` | The paraglider wing |
 | `coins` | The tip jar |
 | `shutter` | The camera |

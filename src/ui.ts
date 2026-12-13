@@ -9,7 +9,7 @@ export const LINKS = {
 };
 
 /** The address is assembled at runtime so it never appears in the HTML. */
-function email(): string {
+export function email(): string {
   const user = ['kerem', 'karatas', '888'].join('');
   const host = ['gmail', 'com'].join('.');
   return `${user}@${host}`;

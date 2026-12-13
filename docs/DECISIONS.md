@@ -78,13 +78,27 @@
 - Objelere tıklama: Raycaster çizgileri varsayılan 1 m toleransla test ediyordu, paraşüt kanadının askı ipleri bu yüzden pek çok tıklamayı yakalıyordu. Tolerans 4 mm yapıldı, çizgiler ve gizli objeler tıklamada yok sayılıyor.
 - Tenis raketi duvarın 5.6 cm içine giriyordu; tabanı duvardan 14.5 cm öne alındı, başı duvara yaslanıyor.
 
-## Fotoğraf makinesi modu
-- Makineye tıklamak (ya da yakın plandaki "Pick up the camera") makineyi "ele alır": raftaki model gizlenir, oda makinenin arka ekranından görülür.
-- Ekran HTML bir gövdedeki şeffaf bir delik; 3D görünüm tam canvas'ta çizilmeye devam eder, projeksiyon (fov + view offset) seçilen odak uzaklığı tam ekranı dolduracak şekilde ayarlanır.
-- Odak uzaklığı 16–120 mm (tam kare eşdeğeri), varsayılan 23 mm (X-S10 + XC15-45 kitinin geniş ucu gibi).
-- Yatay ekranda 3:2, dikey telefonda 2:3 (makine dik tutulmuş gibi).
-- Sürükleme "dünyayı tutar" (sokak görünümü gibi); zoom yapınca hassasiyet azalır. WASD/oklar ile yürüme, duvarlardan 40 cm uzakta sınırlandı.
-- Flaş "otomatik": karanlıkta (dawn < 0.45) çekim anında odadaki flaş ışığı yanar. Kapatılabilir.
-- Fotoğraflar `toDataURL` ile alınır (toBlob geri çağrısı bazen saniyelerce gecikip sonraki çekimleri yutuyordu), sadece bu ziyaret boyunca bellekte tutulur, "Save" ile JPEG indirilir. Sunucuya hiçbir şey gönderilmez.
-- Çekim bilgileri (enstantane, diyafram, ISO) ışık hikâyesine göre değişir: gece 1/30 F2.8 ISO 3200, gün doğumunda 1/250 F8 ISO 160.
-- Marka logosu kullanılmadı; ekran genel bir aynasız makine arayüzü.
+## Eşyaları ele alma (makine, bagetler, raket) ve bilgisayarlar
+- Tam ekran makine arkası arayüzü kaldırıldı. Ortak bir "ele alma" katmanı (`src/hold.ts`) var: hikâye kamerası durur, araç kamerayı ve girdiyi yönetir. Üstte küçük bir çubuk (başlık, durum, erişilebilir düğmeler), solda "Put it back" bulunur. Esc bırakır.
+- İlk tıklama objeye yaklaşır, ikinci tıklama (ya da yakın plandaki ana düğme) ele alır. Böylece yanlışlıkla mod değişmez.
+- Fotoğraf makinesi: 3D model ekranın sağ altında elde tutulur. Arka LCD, lens kamerasından canlı görüntü gösterir (render-to-texture, 600×400, HalfFloat + MSAA). HUD ayrı bir CanvasTexture'da.
+  - Model X-T2 olduğu için gerçek düğmeler kullanıldı: deklanşör düğmesi (enstantane kadranının üstü) çeker; sol kadran W, sağ kadranlar T; ekranın yanındaki düğme oynatma; kızak flaş; küçük kadran ızgara. Düğmeler basılınca 1,2 mm iner. Üzerlerinde küçük etiketler var.
+  - Klavye, tekerlek, iki parmak ve çubuktaki düğmeler yedek olarak çalışır.
+  - Çekim, lens kamerasıyla tam çözünürlükte bir kare çizip kopyalar (en fazla 2400 px genişlik). Ardından normal görünüm aynı karede yeniden çizilir, titreme olmaz.
+  - Flaş tepe değeri 11'den 1,3'e indi: yakın duvarı beyaza boğuyordu.
+- Bagetler: trampetin üstündeki iki baget modelinden kopya yapıldı, orijinaller gizlendi. Bagetler imleci takip eder. Tıklayınca sıradaki el vurur; ses uç yere değince 45 ms sonra çalar.
+  - Ortaya vurmak dolgun, kenara vurmak tiz, janta (yarıçapın %94'ünden dışarısı) vurmak "rim click" sesi verir.
+  - Klavyede F/J sol/sağ, D/K jant. Son vuruşlardan tempo (BPM) hesaplanır.
+- Raket: oyuncu odanın ortasında durur. Raket, önündeki dikey bir düzlemde imleci takip eder; teller yukarı bakar, görülsün diye 24° öne eğiktir. 2.5D fizik kullanılıyor:
+  - Yerçekimi gerçeğin %62'si.
+  - Raket yüzü bir doğru parçası. Yana hareket yüzü eğer, böylece top yönlendirilebilir.
+  - Her vuruşta en az 2,4 m/s, en fazla 3 m/s yukarı hız verilir; top hep görünür kalır.
+  - Rekor localStorage'da tutulur (`kk-keepy-best`).
+- Bilgisayarlar: kamera ekranın tam önüne gelir. Küçük bir HTML masaüstü, ekranın dört köşesinden hesaplanan `matrix3d` homografisiyle 3D ekranın üstüne oturtulur; her karede güncellenir. Tıklanabilir ve klavyeyle yazılabilir. Telefonda masaüstü 600 px genişliğinde, yazılar büyük kalsın diye.
+  - Eski HP: 2018 havasında, markasız bir masaüstü. Gerçek bir mini Python kabuğu var: print, değişken, aritmetik, string birleştirme, hata mesajları, `import this`, `help`, `exit()`. Bir de notes.txt.
+  - MacBook: markasız bir masaüstü (logo yerine nokta). Uygulamalar:
+    - Terminal: help, ls, cat, whoami, photos, contact, play, lamp, date, clear, exit.
+    - Notes, Photos (makineyle çekilen kareler burada görünür), Music (Am–F–C–G) ve Contact (e-posta yine JS ile birleştiriliyor).
+  - Metinler `src/content/computers.ts` içinde (EN/TR). Hikâyede olmayan bir bilgi eklenmedi.
+- Akor kâğıdı artık STORY'deki ilerlemeyi çalıyor: Am–F–C–G.
+- Sahne kamerası yakın planlar arasında artık süzülüyor (override pozu yumuşatıldı). Bir aracı bırakınca kamera 0,7 sn'de hikâyeye geri kayar.

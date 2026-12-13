@@ -1,0 +1,566 @@
+/* The laptops' desktops. .pc is laid over the 3D screen with a matrix3d
+   transform (src/computer.ts); everything inside is sized for ~960 px. */
+
+.pc {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  transform-origin: 0 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.45s ease 0.25s;
+  font-family: var(--ui-font);
+  font-size: 17px;
+  line-height: 1.4;
+  color: #111;
+  background: #000;
+}
+.pc.is-on {
+  opacity: 1;
+}
+.pc[hidden] {
+  display: none;
+}
+.pc button {
+  font: inherit;
+  cursor: pointer;
+}
+.pc-close {
+  position: fixed;
+  z-index: 31;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  font: 600 14px var(--ui-font);
+  color: #1a1612;
+  background: var(--warm);
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+.pc-close[hidden] {
+  display: none;
+}
+
+/* ── Old HP, 2018 ─────────────────────────────────────── */
+.hp {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 70% 30%, rgba(120, 200, 255, 0.55), transparent 60%),
+    linear-gradient(160deg, #0b3d78 0%, #1565b8 45%, #0a2e5c 100%);
+}
+.hp__desk {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  display: grid;
+  gap: 14px;
+}
+.hp__icon {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 104px;
+  padding: 8px 4px;
+  background: none;
+  border: 1px solid transparent;
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+.hp__icon svg {
+  width: 52px;
+  height: 52px;
+  color: #ffe78a;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+}
+.hp__icon:hover,
+.hp__icon:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.hp__win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #6b8fb8;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+.hp__win.is-front {
+  z-index: 2;
+}
+.hp__win[hidden] {
+  display: none;
+}
+.hp__win--py {
+  left: 150px;
+  top: 26px;
+  right: 40px;
+  bottom: 80px;
+}
+.hp__win--notes {
+  left: 230px;
+  top: 70px;
+  width: 520px;
+  bottom: 110px;
+}
+.hp__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding-left: 12px;
+  background: linear-gradient(#dfeaf7, #c5d7ee);
+  font-size: 15px;
+  color: #1b2a3b;
+}
+.hp__x {
+  height: 36px;
+  width: 48px;
+  border: 0;
+  background: transparent;
+  color: #1b2a3b;
+}
+.hp__x:hover,
+.hp__x:focus-visible {
+  background: #e81123;
+  color: #fff;
+}
+.hp__py {
+  flex: 1;
+  overflow: auto;
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+  font-size: 17px;
+}
+.hp__out {
+  margin: 0;
+  white-space: pre-wrap;
+  font: inherit;
+  color: #1626a8;
+}
+.hp__prompt {
+  display: flex;
+  gap: 8px;
+  color: #8b2c00;
+}
+.hp__prompt input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  font: inherit;
+  color: #111;
+  background: transparent;
+}
+.hp__notes {
+  flex: 1;
+  resize: none;
+  border: 0;
+  outline: 0;
+  padding: 12px 14px;
+  font: 17px/1.45 'Courier New', monospace;
+  color: #111;
+}
+.hp__menu {
+  position: absolute;
+  left: 0;
+  bottom: 48px;
+  z-index: 5;
+  display: grid;
+  min-width: 260px;
+  padding: 8px;
+  background: rgba(20, 30, 45, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.hp__menu[hidden] {
+  display: none;
+}
+.hp__menu button {
+  text-align: left;
+  padding: 10px 14px;
+  background: none;
+  border: 0;
+  color: #fff;
+}
+.hp__menu button:hover,
+.hp__menu button:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+}
+.hp__task {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  padding: 0 10px 0 0;
+  background: rgba(14, 22, 34, 0.88);
+  color: #fff;
+}
+.hp__start {
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(#2e8b3a, #1f6a2a);
+}
+.hp__tasks {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+.hp__tasks button {
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  color: #fff;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border-bottom: 2px solid #78b6ff;
+}
+.hp__clock {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── MacBook, today ───────────────────────────────────── */
+.mac {
+  position: absolute;
+  inset: 0;
+  color: #f4f1ec;
+  background:
+    radial-gradient(70% 55% at 50% 100%, rgba(255, 190, 120, 0.95), transparent 70%),
+    radial-gradient(90% 70% at 50% 110%, rgba(255, 120, 90, 0.7), transparent 75%),
+    linear-gradient(180deg, #121a33 0%, #2b3768 45%, #8a6a8e 75%, #f0a879 100%);
+}
+.mac__menubar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 32px;
+  padding: 0 16px;
+  font-size: 15px;
+  background: rgba(20, 20, 30, 0.35);
+  backdrop-filter: blur(16px);
+}
+.mac__logo {
+  font-size: 13px;
+}
+.mac__clock {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.mac__win {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 56px;
+  bottom: 104px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f6f5f3;
+  color: #1d1d1f;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.mac__win[hidden] {
+  display: none;
+}
+.mac__title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  background: #e9e7e4;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.mac__dot {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: #c9c7c3;
+}
+.mac__dot--close {
+  background: #ff5f57;
+}
+.mac__dot:first-child + .mac__dot {
+  background: #febc2e;
+}
+.mac__dot:first-child + .mac__dot + .mac__dot {
+  background: #28c840;
+}
+.mac__wintitle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #444;
+  pointer-events: none;
+}
+.mac__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.mac__win[data-app='terminal'] {
+  background: #1c1c1e;
+}
+.mac__win[data-app='terminal'] .mac__title {
+  background: #2c2c2e;
+  border-color: #000;
+}
+.mac__win[data-app='terminal'] .mac__wintitle {
+  color: #ccc;
+}
+.term {
+  height: 100%;
+  overflow: auto;
+  padding: 12px 16px;
+  font: 16px/1.45 'JetBrains Mono', ui-monospace, monospace;
+  color: #e8e8e8;
+}
+.term__out {
+  margin: 0;
+  white-space: pre-wrap;
+  font: inherit;
+}
+.term__prompt {
+  display: flex;
+  gap: 10px;
+  color: #7ee08a;
+}
+.term__prompt input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  caret-color: #fff;
+}
+.notes {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  height: 100%;
+}
+.notes__list {
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+  background: #ecebe8;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+}
+.notes__list button {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #1d1d1f;
+  font-weight: 600;
+}
+.notes__list button[aria-current] {
+  background: #ffd86b;
+}
+.notes__text {
+  padding: 18px 26px;
+  overflow: auto;
+}
+.notes__text h3 {
+  margin: 0 0 10px;
+  font-size: 26px;
+}
+.notes__text p {
+  margin: 0 0 10px;
+}
+.photos {
+  padding: 16px;
+}
+.photos--empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  color: #6b6b70;
+}
+.photos--empty p {
+  max-width: 440px;
+}
+.photos__count {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+.photos__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+.photos__grid button {
+  padding: 0;
+  border: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ddd;
+}
+.photos__grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photos--one {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  gap: 10px;
+}
+.photos--one img {
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+  background: #111;
+  border-radius: 6px;
+}
+.photos__back {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  color: #0a64d8;
+  font-weight: 600;
+}
+.music,
+.contactapp {
+  padding: 24px 30px;
+}
+.music__chords {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0;
+}
+.music__chords button {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  color: #1d1d1f;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.music__chords button:hover,
+.music__chords button.is-on {
+  background: #ffd9a6;
+  transform: translateY(-3px);
+}
+.music__play {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 0;
+  background: #1d1d1f;
+  color: #fff;
+  font-weight: 600;
+}
+.contactapp ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.contactapp a {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #0a64d8;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mac__dock {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.mac__app {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 15px;
+  color: #fff;
+  transition: transform 0.15s ease;
+}
+.mac__app svg {
+  width: 34px;
+  height: 34px;
+}
+.mac__app:hover,
+.mac__app:focus-visible {
+  transform: translateY(-6px) scale(1.08);
+}
+.mac__app.is-open::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+}
+.mac__app--terminal { background: linear-gradient(#3a3a3c, #1c1c1e); }
+.mac__app--notes { background: linear-gradient(#ffe27a, #f5b81c); color: #5a4300; }
+.mac__app--photos { background: conic-gradient(from 30deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #b266ff, #ff6b6b); }
+.mac__app--music { background: linear-gradient(#ff5e7a, #d81b48); }
+.mac__app--contact { background: linear-gradient(#5ab0ff, #1670e0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc {
+    transition: none;
+  }
+}
+
+/* the narrow (600 px) desktop used on phones */
+.pc[data-narrow] .hp__win--py { left: 112px; right: 14px; top: 14px; bottom: 62px; }
+.pc[data-narrow] .hp__win--notes { left: 120px; width: auto; right: 24px; top: 40px; bottom: 80px; }
+.pc[data-narrow] .hp__icon { width: 84px; font-size: 13px; }
+.pc[data-narrow] .hp__py,
+.pc[data-narrow] .term { font-size: 15px; }
+.pc[data-narrow] .mac__win { left: 3%; right: 3%; top: 44px; bottom: 92px; }
+.pc[data-narrow] .notes { grid-template-columns: 150px 1fr; }
+.pc[data-narrow] .mac__app { width: 52px; height: 52px; }
+.pc[data-narrow] .music__chords button { width: 72px; height: 72px; }

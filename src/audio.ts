@@ -18,7 +18,11 @@ export type SoundName =
   | 'lamp-click'
   | 'key'
   | 'paper'
-  | 'ui-tick';
+  | 'ui-tick'
+  | 'snare-rim'
+  | 'ball-hit'
+  | 'ball-bounce'
+  | 'button';
 
 /** Recordings that exist in public/sounds/ (name → file). Empty = all synthesized. */
 export const SOUND_FILES: Partial<Record<SoundName, string>> = {
@@ -181,18 +185,73 @@ export function strum(down = true): void {
   });
 }
 
+/** Chord shapes (fret per string, low E → high e; -1 = muted). */
+export const CHORDS: Record<string, number[]> = {
+  Am: [-1, 0, 2, 2, 1, 0],
+  F: [1, 3, 3, 2, 1, 1],
+  C: [-1, 3, 2, 0, 1, 0],
+  G: [3, 2, 0, 0, 0, 3],
+  Em: [0, 2, 2, 0, 0, 0],
+  D: [-1, -1, 0, 2, 3, 2],
+};
+
+export function strumChord(name: string, down = true): void {
+  if (!enabled) return;
+  const shape = CHORDS[name];
+  if (!shape) return;
+  const chain = guitarChain();
+  const order = down ? [0, 1, 2, 3, 4, 5] : [5, 4, 3, 2, 1, 0];
+  order.forEach((s, k) => {
+    if (shape[s] < 0) return;
+    playBuffer(ksBuffer(OPEN[s] * Math.pow(2, shape[s] / 12), 2.6, 0.45), chain, k * 0.018);
+  });
+}
+
+/** The chord sheet's progression: Am – F – C – G, one strum each. */
+export function playProgression(onChord?: (name: string | null) => void): void {
+  const seq = ['Am', 'F', 'C', 'G'];
+  seq.forEach((ch, i) =>
+    window.setTimeout(() => {
+      strumChord(ch, true);
+      onChord?.(ch);
+    }, i * 850),
+  );
+  window.setTimeout(() => onChord?.(null), seq.length * 850);
+}
+
+/** Snare with dynamics (recording if one exists, then velocity is ignored). */
+export function playSnare(vel: number, edge: number, rim: boolean): void {
+  if (!enabled) return;
+  if (SOUND_FILES[rim ? 'snare-rim' : 'snare']) return play(rim ? 'snare-rim' : 'snare');
+  if (rim) snareRim(vel);
+  else snare(vel, edge);
+}
+
+export function playBall(onFloor: boolean, power: number): void {
+  if (!enabled) return;
+  if (SOUND_FILES[onFloor ? 'ball-bounce' : 'ball-hit']) return play(onFloor ? 'ball-bounce' : 'ball-hit');
+  if (onFloor) ballBounce(power);
+  else ballHit(power);
+}
+
 // ── Synth voices ─────────────────────────────────────────
-function snare(): void {
+/**
+ * Snare hit. vel 0–1 (how hard), edge 0 (centre) – 1 (near the rim):
+ * the centre is fuller, the edge thinner and brighter.
+ */
+function snare(vel = 0.8, edge = 0.2): void {
   const c = ensure();
   const t = c.currentTime;
   const o = out(0.35);
+  const v = 0.25 + 0.75 * vel;
   // body
   const osc = c.createOscillator();
   osc.type = 'triangle';
-  osc.frequency.setValueAtTime(230, t);
-  osc.frequency.exponentialRampToValueAtTime(150, t + 0.08);
+  const f0 = 210 + edge * 90;
+  osc.frequency.setValueAtTime(f0, t);
+  osc.frequency.exponentialRampToValueAtTime(f0 * 0.66, t + 0.08);
   const og = c.createGain();
-  og.gain.setValueAtTime(0.7, t);
+  og.gain.setValueAtTime(0.7 * v * (1 - 0.45 * edge), t);
   og.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
   osc.connect(og).connect(o);
   osc.start(t);
@@ -200,13 +259,72 @@ function snare(): void {
   // wires
   const nf = c.createBiquadFilter();
   nf.type = 'highpass';
-  nf.frequency.value = 1500;
+  nf.frequency.value = 1300 + edge * 1200;
   const ng = c.createGain();
-  ng.gain.setValueAtTime(0.75, t);
-  ng.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+  ng.gain.setValueAtTime(0.75 * v, t);
+  ng.gain.exponentialRampToValueAtTime(0.001, t + 0.16 + 0.1 * vel);
   const src = playBuffer(noiseBuffer(0.3), nf);
   nf.connect(ng).connect(o);
   src.stop(t + 0.3);
+}
+
+/** Stick on the metal rim: a short, bright, pitched click. */
+function snareRim(vel = 0.8): void {
+  const c = ensure();
+  const t = c.currentTime;
+  const o = out(0.3);
+  for (const [f, g] of [[1650, 0.35], [2470, 0.22], [3900, 0.12]] as const) {
+    const osc = c.createOscillator();
+    osc.type = 'square';
+    osc.frequency.value = f;
+    const gg = c.createGain();
+    gg.gain.setValueAtTime(g * (0.3 + 0.7 * vel), t);
+    gg.gain.exponentialRampToValueAtTime(0.0005, t + 0.06);
+    const bp = c.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = f;
+    bp.Q.value = 8;
+    osc.connect(bp).connect(gg).connect(o);
+    osc.start(t);
+    osc.stop(t + 0.08);
+  }
+  click(0, 5000, 0.25 * vel, 0.006);
+}
+
+/** Tennis ball on the strings: a hollow "pock". */
+function ballHit(power = 0.7): void {
+  const c = ensure();
+  const t = c.currentTime;
+  const o = out(0.15);
+  const osc = c.createOscillator();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(820, t);
+  osc.frequency.exponentialRampToValueAtTime(380, t + 0.05);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.55 * (0.4 + 0.6 * power), t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+  osc.connect(g).connect(o);
+  osc.start(t);
+  osc.stop(t + 0.1);
+  click(0, 1900, 0.2 * power, 0.012);
+}
+
+/** Ball on the wooden floor: low thud. */
+function ballBounce(power = 0.7): void {
+  const c = ensure();
+  const t = c.currentTime;
+  const o = out(0.12);
+  const osc = c.createOscillator();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(180, t);
+  osc.frequency.exponentialRampToValueAtTime(90, t + 0.07);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.6 * power, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+  osc.connect(g).connect(o);
+  osc.start(t);
+  osc.stop(t + 0.14);
+  click(0, 700, 0.15 * power, 0.02);
 }
 
 function swell(seconds: number, from: number, to: number, gain: number, brown: boolean, send = 0.3): void {
@@ -306,7 +424,11 @@ function paper(): void {
 const SYNTH: Record<SoundName, () => void> = {
   'guitar-note': () => playString(3),
   'guitar-strum': () => strum(true),
-  snare,
+  snare: () => snare(),
+  'snare-rim': () => snareRim(),
+  'ball-hit': () => ballHit(),
+  'ball-bounce': () => ballBounce(),
+  button: () => click(0, 4200, 0.18, 0.008),
   wind,
   coins,
   shutter,
