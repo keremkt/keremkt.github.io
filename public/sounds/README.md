@@ -14,6 +14,10 @@ recording instead, put a file here with one of these names and add it to
 | `ball-bounce` | The tennis ball on the floor |
 | `button` | Pressing a button on the camera |
 | `wind` | The paraglider wing |
+| `gust` | Gusts while flying the wing |
+| `inflate` | The wing filling with air |
+| `vario` | The variometer beep (flying the wing, replaying a flight) |
+| `sip` | A sip of coffee |
 | `coins` | The tip jar |
 | `shutter` | The camera |
 | `waves` | The surfboard |

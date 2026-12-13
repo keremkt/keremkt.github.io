@@ -217,3 +217,162 @@
     transition: none;
   }
 }
+
+/* ── Wearing the helmet: a visor frame around the view ───── */
+.visor {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 84% 80% at 50% 58%, transparent 66%, rgba(6, 6, 8, 0.45) 84%, rgba(4, 4, 6, 0.9) 100%),
+    linear-gradient(168deg, rgba(255, 255, 255, 0.07) 0%, transparent 30%, transparent 70%, rgba(255, 255, 255, 0.04) 100%);
+}
+.visor::before {
+  /* the brim of the helmet at the top of the view */
+  content: '';
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: -62vh;
+  height: 76vh;
+  border-radius: 50%;
+  background: #0b0b0d;
+  box-shadow: 0 6px 22px 6px rgba(0, 0, 0, 0.7), inset 0 -3px 0 rgba(255, 255, 255, 0.08);
+}
+.visor::after {
+  /* a faint reflection on the visor */
+  content: '';
+  position: absolute;
+  left: 8%;
+  top: 16%;
+  width: 34%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.05), transparent);
+  transform: rotate(-12deg);
+}
+.is-helmet .visor {
+  display: block;
+  animation: visor-on 0.45s ease both;
+}
+@keyframes visor-on {
+  from { opacity: 0; transform: translateY(-8%); }
+}
+.visor-off {
+  position: fixed;
+  z-index: 75;
+  left: 14px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  font: 600 14px var(--ui-font);
+  color: #1a1612;
+  background: var(--warm);
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+.visor-off[hidden] {
+  display: none;
+}
+.is-helmet .site-header,
+.is-helmet .zoombar,
+.is-helmet .zoomselect,
+.is-helmet .zoomcap,
+.is-helmet .rail,
+.is-helmet .skip-link {
+  /* the UI stays readable over the brim */
+  z-index: 59;
+}
+
+/* ── A flight from the logbook ───────────────────────────── */
+.flight {
+  width: min(780px, 92vw);
+  max-height: 90vh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 26px 30px 24px;
+  border-radius: 6px;
+  color: #1d2b4a;
+  background: #f5f1e4;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  transform: translateY(16px) rotate(-0.6deg);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.overlay.is-open .flight {
+  transform: rotate(-0.6deg);
+}
+.flight__kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4a5a7a;
+}
+.flight__title {
+  margin: 4px 0 14px;
+  font-family: 'Caveat', cursive;
+  font-size: 34px;
+  font-weight: 600;
+  color: #19236e;
+}
+.flight__chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-top: 1px solid rgba(43, 62, 100, 0.3);
+  border-bottom: 1px solid rgba(43, 62, 100, 0.3);
+}
+.flight__stats {
+  display: flex;
+  gap: 28px;
+  margin: 14px 0;
+}
+.flight__stats div {
+  display: grid;
+  gap: 2px;
+}
+.flight__stats dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4a5a7a;
+}
+.flight__stats dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+.flight__note {
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 52ch;
+}
+.flight__replay,
+.flight__fly {
+  font: 600 14px var(--ui-font);
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  background: #1d4f91;
+}
+.flight__fly {
+  background: #f05a1a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-helmet .visor { animation: none; }
+  .flight { transition: none; }
+}
+@media (max-width: 640px) {
+  .visor-off {
+    bottom: auto;
+    top: max(62px, calc(env(safe-area-inset-top) + 54px));
+    font-size: 13px;
+    padding: 7px 13px;
+  }
+}

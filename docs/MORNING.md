@@ -47,6 +47,12 @@ Faydalı adresler:
     - Photos: makineyle çektiğin kareler burada görünür.
     - Contact.
 - **Akor kâğıdı** Am–F–C–G'yi çalıyor.
+- **Yamaç paraşütü** (`src/tools/wing-tool.ts`):
+  - "Fly the wing" ile kanat tavandan iner, yerde şişer ve önünde yaklaşık 45° yukarıda uçar. Rüzgâr pencereden gelir.
+  - Esintiler kanadı yana iter. Fareyi sağa sola oynatarak (A/D, telefonda ekranın bir yarısına basılı tutarak) frenlerle geri getirirsin. Fazla yatarsa kanat çöker; "Inflate" ile yeniden şişer.
+  - Birkaç saniye dengede kalınca ayakların yerden birkaç santim kesilir ve vario öter. Süre ve rekor tutulur.
+- **Kask** (`src/helmet.ts`): "Put on the helmet" ile kaskı takarsın. Ekranda vizör çerçevesi belirir, sesler boğuklaşır. Odada dolaşırken takılı kalır; "Take off the helmet" ile çıkar.
+- **Uçuş defteri** (`src/flightlog.ts`): yakın planda 1–8 numaralı düğmeler ya da defterdeki bir satır o uçuşun irtifa grafiğini çizer, tırmanışta vario öter. Grafikler defterdeki süre ve irtifadan üretiliyor, gerçek kayıt değil. Defterin satırları da benim yazdığım geçici örnekler; kendi uçuşlarınla `src/objects/logbook.ts` içindeki `FLIGHT_ROWS` listesini değiştirebilirsin. İlk satır (yer çalışması) seni kanadı uçurmaya davet ediyor.
 - **Kahve:** Masadaki kupada kahve ve hafif buhar var. Tıklayınca ya da "Take a sip" ile bir yudum alınıyor, bitince kupa yeniden doluyor.
 - Trampetin yakın planı artık standı aşağıdan değil, derisini yukarıdan gösteriyor; bagetler oradan tıklanabiliyor.
 - Giriş ipucu dokunmatik cihazlarda ayrı bir metinle ("Tap…") gösteriliyor.

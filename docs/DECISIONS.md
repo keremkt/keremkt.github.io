@@ -110,3 +110,15 @@
 - Trampet için özel yakın plan pozu: derinin 12 cm altına bakan, 0,95 m önden ve 0,5 m yukarıdan bir kamera. Uzun stand yüzünden otomatik kadraj trampeti ekranın tepesine itiyordu.
 - Giriş ipucunun fare ve dokunmatik için iki sürümü var. `.is-touch` sınıfına göre biri gösteriliyor.
 - Dubrovnik: Commons'taki `Dubrovnik-Sea.jpg` (fjaka, CC0) 4:3 kırpıldı.
+
+## Yamaç paraşütü: yer çalışması, kask, uçuş defteri
+- Yer çalışması bir sarkaç modeli: θ yana yatış, φ rüzgâr yönünde geriye düşme. Tepe noktası gerçekteki gibi kararsız (2,1·sinθ). Frenler ±3,2, sönüm 1,7.
+- Esintiler 1,8–4,4 sn arayla geliyor. Uçtukça sertleşiyor: 60 sn'de en yüksek seviyeye çıkıyor.
+- |θ| > 0,95 rad olursa kanat yattığı tarafa ve yere çöküyor.
+- İp boyu 2,2 m. Pilot pencerenin önünde (x = -3); rüzgâr pencereden geliyor. Kanat yaklaşık 45° yukarıda, önde uçuyor. İlk denemede kanat tam tepedeydi ve ekranı kaplıyordu.
+- Tavana asan ipler uçarken gizleniyor. Kanadın kendi ipleri modelden geliyor; tutuculardan ellere uzanan ipler ve kırmızı fren ipleri her karede çiziliyor. Fren çekilince o el 16 cm iniyor.
+- 3 sn dengede kalınca pilot en fazla 32 cm yükseliyor. Vario bipinin hızı ve perdesi tırmanışa bağlı. Sesler sentez: `vario`, `gust`, `inflate`.
+- Kask: model gizleniyor; CSS'le bir vizör çiziliyor (kenar karartması, siperlik, yansıma). Ana ses zincirine bir lowpass eklendi; kask takılıyken 900 Hz'e iniyor. Arayüz vizörün üstünde kalıyor. Kask, çıkarılana kadar takılı kalıyor.
+- Uçuş defteri: grafikler defterdeki süre ve en yüksek irtifadan, uçuşa göre sabit tohumlu bir rastgele yürüyüşle üretiliyor (termik, süzülüş, iniş). 6,5 sn'de çiziliyor.
+  - Defterdeki satıra tıklama dokunun UV koordinatından satırı buluyor.
+  - Overlay açılırken önceki görünüm kapatılıyor. Yeni görünüm overlay açıldıktan sonra kaydediliyor; yoksa animasyonu hemen duruyordu.

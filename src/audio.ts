@@ -23,7 +23,10 @@ export type SoundName =
   | 'ball-hit'
   | 'ball-bounce'
   | 'button'
-  | 'sip';
+  | 'sip'
+  | 'vario'
+  | 'gust'
+  | 'inflate';
 
 /** Recordings that exist in public/sounds/ (name → file). Empty = all synthesized. */
 export const SOUND_FILES: Partial<Record<SoundName, string>> = {
@@ -34,6 +37,14 @@ let ctx: AudioContext | null = null;
 let master: GainNode;
 let reverb: ConvolverNode;
 let enabled = false;
+let muffle: BiquadFilterNode | null = null;
+let muffled = false;
+
+/** Wearing the helmet: everything sounds a little muffled. */
+export function setMuffled(on: boolean): void {
+  muffled = on;
+  if (muffle && ctx) muffle.frequency.setTargetAtTime(on ? 900 : 20000, ctx.currentTime, 0.08);
+}
 const fileBuffers = new Map<string, Promise<AudioBuffer | null>>();
 
 function ensure(): AudioContext {
@@ -44,7 +55,11 @@ function ensure(): AudioContext {
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14;
     comp.ratio.value = 3;
-    master.connect(comp).connect(ctx.destination);
+    // muffled while the helmet is on
+    muffle = ctx.createBiquadFilter();
+    muffle.type = 'lowpass';
+    muffle.frequency.value = muffled ? 900 : 20000;
+    master.connect(muffle).connect(comp).connect(ctx.destination);
     // small room reverb from a synthetic impulse
     reverb = ctx.createConvolver();
     const len = Math.floor(ctx.sampleRate * 1.4);
@@ -218,6 +233,42 @@ export function playProgression(onChord?: (name: string | null) => void): void {
     }, i * 850),
   );
   window.setTimeout(() => onChord?.(null), seq.length * 850);
+}
+
+/** A paraglider variometer beep; climb 0–1 raises pitch (and the caller's rate). */
+function varioBeep(climb: number): void {
+  const c = ensure();
+  const t = c.currentTime;
+  const o = c.createOscillator();
+  o.type = 'square';
+  o.frequency.setValueAtTime(620 + climb * 520, t);
+  o.frequency.linearRampToValueAtTime(660 + climb * 560, t + 0.08);
+  const lp = c.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 2400;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.12, t + 0.008);
+  g.gain.setValueAtTime(0.12, t + 0.07);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+  o.connect(lp).connect(g).connect(out(0.05));
+  o.start(t);
+  o.stop(t + 0.1);
+}
+export function playVario(climb: number): void {
+  if (!enabled) return;
+  if (SOUND_FILES.vario) return play('vario');
+  varioBeep(Math.max(0, Math.min(1, climb)));
+}
+
+/** A gust of wind through the window; strength 0–1. */
+function gust(strength: number): void {
+  swell(0.9 + strength, 260, 600 + strength * 1200, 0.15 + strength * 0.35, false, 0.15);
+}
+export function playGust(strength: number): void {
+  if (!enabled) return;
+  if (SOUND_FILES.gust) return play('gust');
+  gust(Math.max(0, Math.min(1, strength)));
 }
 
 /** Snare with dynamics (recording if one exists, then velocity is ignored). */
@@ -430,6 +481,12 @@ const SYNTH: Record<SoundName, () => void> = {
   'ball-hit': () => ballHit(),
   'ball-bounce': () => ballBounce(),
   button: () => click(0, 4200, 0.18, 0.008),
+  vario: () => varioBeep(0.6),
+  gust: () => gust(0.7),
+  inflate: () => {
+    swell(1.6, 250, 2200, 0.45, false, 0.15);
+    swell(1.2, 120, 500, 0.3, true, 0);
+  },
   sip: () => {
     // a short slurp: noise through a band-pass that slides up
     const c = ensure();

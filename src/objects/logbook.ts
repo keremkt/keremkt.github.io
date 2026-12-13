@@ -5,7 +5,7 @@ import { FONTS, canvasTexture, paperBase, softShadow } from './paper';
  * Flight logbook lying open on the shelf. Origin at the bottom centre,
  * pages facing up, the long side along local x.
  */
-const ROWS: [string, string, string, string][] = [
+export const FLIGHT_ROWS: [string, string, string, string][] = [
   ['12.10.2024', 'Gölbaşı · ground', '—', 'kiting'],
   ['26.10.2024', 'Ayaş · training hill', '4 min', '60 m'],
   ['09.11.2024', 'Ayaş · training hill', '6 min', '85 m'],
@@ -45,7 +45,7 @@ function pageTexture(left: boolean): THREE.CanvasTexture {
     }
     ctx.fillStyle = 'rgba(25,35,110,0.9)';
     ctx.font = `400 30px ${FONTS.hand}`;
-    ROWS.forEach((row, i) => {
+    FLIGHT_ROWS.forEach((row, i) => {
       const y = 148 + i * 44;
       if (left) {
         ctx.fillText(row[0], cols[0], y);

@@ -14,6 +14,10 @@ import { setupHold } from './hold';
 import { createCameraTool } from './tools/camera-tool';
 import { createDrumTool } from './tools/drum-tool';
 import { createRacketTool } from './tools/racket-tool';
+import { createWingTool } from './tools/wing-tool';
+import { setupHelmet } from './helmet';
+import { buildFlightView, FLIGHTS, KITING_ROW, type FlightView } from './flightlog';
+import { FLIGHT_ROWS } from './objects/logbook';
 import { setupComputers, type ComputerId } from './computer';
 import type { Coffee } from './objects/coffee';
 
@@ -194,10 +198,26 @@ export function setupInteract(d: InteractDeps): Interact {
         list.appendChild(b);
       });
       caption.appendChild(list);
-    } else if (PRIMARY[zoomed]) {
+    } else if (zoomed === 'logbook') {
+      const list = document.createElement('div');
+      list.className = 'zoomcap__chips';
+      list.setAttribute('aria-label', t().ui.flightsLabel);
+      list.setAttribute('role', 'group');
+      [KITING_ROW, ...FLIGHTS.map((f) => f.index)].forEach((i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'zoomcap__chip';
+        b.textContent = String(i + 1);
+        b.setAttribute('aria-label', `${t().ui.flightTitle.replace('{n}', String(i + 1))}: ${FLIGHT_ROWS[i][0]}, ${FLIGHT_ROWS[i][1]}`);
+        b.addEventListener('click', () => openFlight(i));
+        list.appendChild(b);
+      });
+      caption.appendChild(list);
+    }
+    if (zoomed !== 'europe-map' && zoomed !== 'prints' && PRIMARY[zoomed]) {
       const [text, fn] = PRIMARY[zoomed]!;
       btn(text(), fn, 'zoomcap__pickup');
-    } else if (ACTIONS[zoomed]) {
+    } else if (zoomed !== 'europe-map' && zoomed !== 'prints' && zoomed !== 'logbook' && ACTIONS[zoomed]) {
       btn(t().ui.interact, () => ACTIONS[zoomed!]?.(null));
     }
     const done = btn(t().ui.done, () => unzoom(), 'zoomcap__done');
@@ -558,6 +578,9 @@ export function setupInteract(d: InteractDeps): Interact {
   const cameraTool = xs10 ? createCameraTool({ model: xs10, flashAt, dawn: () => d.lighting.dawn }) : null;
   const drumTool = drums ? createDrumTool(drums) : null;
   const racketTool = racket ? createRacketTool(racket) : null;
+  const wingObj = d.objects.get('wing');
+  const wingTool = wingObj ? createWingTool(wingObj) : null;
+  const helmet = setupHelmet(d.objects.get('helmet'), () => renderCaption());
   const computers = setupComputers({
     stage,
     objects: d.objects,
@@ -589,6 +612,8 @@ export function setupInteract(d: InteractDeps): Interact {
     macbook: [() => t().ui.useComputer, () => useComputer('macbook')],
     'chord-sheets': [() => t().ui.playProgression, () => playProgression()],
     mug: [() => t().ui.sip, () => sip()],
+    wing: [() => t().ui.pickWing, () => holdTool('wing', wingTool)],
+    helmet: [() => (helmet.worn ? t().ui.removeHelmet : t().ui.wearHelmet), () => helmet.toggle()],
   };
 
   /** Which string was hit: map the hit point across the guitar's neck. */
@@ -633,10 +658,23 @@ export function setupInteract(d: InteractDeps): Interact {
       if (!arrived) holdTool('racket', racketTool);
     },
     wing: () => {
+      if (!arrived) {
+        holdTool('wing', wingTool);
+        return;
+      }
       play('wind');
       rippleWing();
     },
-    logbook: () => play('paper'),
+    helmet: () => {
+      if (!arrived) helmet.toggle();
+    },
+    logbook: (hit) => {
+      play('paper');
+      // a row of the open logbook: replay that flight
+      if (arrived || !hit?.uv) return;
+      const row = Math.floor(((1 - hit.uv.y) * 760 - 115) / 44);
+      if (row >= 0 && row < FLIGHT_ROWS.length) openFlight(row);
+    },
     'tip-jar': () => {
       play('coins');
       wobble('tip-jar', 0.05);
@@ -699,6 +737,8 @@ export function setupInteract(d: InteractDeps): Interact {
     close.focus({ preventScroll: true });
   }
   function closeOverlay(): void {
+    flightView?.dispose();
+    flightView = null;
     if (!overlay) return;
     const o = overlay;
     overlay = null;
@@ -706,6 +746,17 @@ export function setupInteract(d: InteractDeps): Interact {
     window.setTimeout(() => o.remove(), REDUCED_MOTION ? 0 : 350);
     returnFocus?.focus({ preventScroll: true });
   }
+  let flightView: FlightView | null = null;
+  function openFlight(i: number): void {
+    closeOverlay();
+    const view = buildFlightView(i, () => {
+      closeOverlay();
+      holdTool('wing', wingTool);
+    });
+    openOverlay(view.el, t().ui.flightTitle.replace('{n}', String(i + 1)));
+    flightView = view; // after openOverlay, which closes (and disposes) the previous one
+  }
+
   function openPostcard(id: PhotoId): void {
     const p = PHOTOS[id];
     if (!p) return;
