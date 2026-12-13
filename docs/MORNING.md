@@ -99,6 +99,13 @@ Bütün kararlar tek satırlık maddeler halinde [DECISIONS.md](DECISIONS.md) i�
 - Her fazın kareleri `<faz>-<durak>.png` adıyla duruyor.
 - Son halin kareleri `final-<durak>.png` adlı. Tepeden görünüm `final-finale.png`, Türkçe mobil kareler de `final-*-mobile.png`.
 
+## Yayın (GitHub Pages)
+
+- Site https://keremkt.github.io/ adresinde yayında. Kaynak: https://github.com/keremkt/keremkt.github.io (herkese açık).
+- `main` dalına her push'ta GitHub Actions siteyi derleyip yayınlıyor (`.github/workflows/deploy.yml`). Güncellemek için: commit at, sonra `git push` yap. Bir-iki dakika içinde site güncellenir. Durumu depodaki Actions sekmesinden görebilirsin.
+- Commit e-postaları GitHub'ın no-reply adresine çevrildi ve bu projede `user.email` o adrese ayarlandı. Yerelde duran `backup-before-email-rewrite` dalında eski Gmail adresli commit'ler var; GitHub'a gönderilmedi. İstemezsen `git branch -D backup-before-email-rewrite` ile silebilirsin.
+- `keremkaratas.dev` alan adını alırsan: `index.html`, `public/robots.txt` ve `public/sitemap.xml` içindeki `https://keremkt.github.io/` adreslerini değiştir. `public/CNAME` dosyasına alan adını yaz; ardından depo ayarlarındaki Pages bölümünden alan adını ekle.
+
 ## Yayına alma için öneriler
 
 - **Şarkıların telif hakkı:** `public/musics/` içindeki şarkılar ve kapaklar sanatçılara/plak şirketlerine ait. Site yerelde çalışırken sorun yok; ama yayına alınca herkes bu mp3'leri indirebilir, bu da telif ihlali sayılabilir. Yayından önce ya izinli/lisanslı müzik koy ya da kısa bir önizleme kullan.
