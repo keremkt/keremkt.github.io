@@ -122,3 +122,5 @@
 - Uçuş defteri: grafikler defterdeki süre ve en yüksek irtifadan, uçuşa göre sabit tohumlu bir rastgele yürüyüşle üretiliyor (termik, süzülüş, iniş). 6,5 sn'de çiziliyor.
   - Defterdeki satıra tıklama dokunun UV koordinatından satırı buluyor.
   - Overlay açılırken önceki görünüm kapatılıyor. Yeni görünüm overlay açıldıktan sonra kaydediliyor; yoksa animasyonu hemen duruyordu.
+- Fren okları (◀ ▶) basılı tutulduğu sürece freni çekiyor (`HoldTool.press`); klavyeyle basınca 0,45 sn çekiş. Önceden tek basış 0,25 sn çekiyordu. Asıl sorun da şuydu: fare sağ üstteki düğmelere giderken "sağa yönlendirme" sayılıyordu ve oka üstün geliyordu. Artık fare oyun alanından çıkınca fareyle yönlendirme duruyor.
+- Fren gücü 3,2 → 4,8, sönüm 1,7 → 2,3. Esintiler 1,2–2,8 → 0,9–2,2. Fren, yerçekimiyle en sert esintinin toplamını her zaman yenebiliyor.

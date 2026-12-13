@@ -376,3 +376,10 @@
     padding: 7px 13px;
   }
 }
+.hold__btn.is-held {
+  background: rgba(255, 217, 166, 0.35);
+  border-color: rgba(255, 217, 166, 0.7);
+}
+.hold__btn {
+  touch-action: none;
+}

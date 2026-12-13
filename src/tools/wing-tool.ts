@@ -125,7 +125,7 @@ export function createWingTool(wing: THREE.Object3D): HoldTool {
     // steering input
     const ku = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
     const want = ku || touchHold || (pointerActive ? pointerU : 0);
-    u += (want - u) * (1 - Math.exp(-12 * dt));
+    u += (want - u) * (1 - Math.exp(-18 * dt));
 
     if (phase === 'rising') {
       tRise += dt / (REDUCED_MOTION ? 0.3 : 1.7);
@@ -156,13 +156,14 @@ export function createWingTool(wing: THREE.Object3D): HoldTool {
     const wander = (Math.sin(time * 0.7 + phases[0]) + 0.6 * Math.sin(time * 1.9 + phases[1]) + 0.3 * Math.sin(time * 3.7 + phases[2])) * 0.55;
     nextGust -= dt;
     if (nextGust <= 0) {
-      gustF = (Math.random() < 0.5 ? -1 : 1) * (1.2 + Math.random() * 1.6) * level;
+      gustF = (Math.random() < 0.5 ? -1 : 1) * (0.9 + Math.random() * 1.3) * level;
       gustDecay = 0.6 + Math.random() * 0.6;
       nextGust = 1.8 + Math.random() * 2.6;
       playGust(Math.min(1, Math.abs(gustF) / 2.5));
     }
     gustF *= Math.exp(-dt / gustDecay);
-    const alpha = 2.1 * Math.sin(theta) + (wander * level + gustF) + 3.2 * u - 1.7 * omega;
+    // the brakes must always be able to win against gravity + the worst gust
+    const alpha = 2.1 * Math.sin(theta) + (wander * level + gustF) + 4.8 * u - 2.3 * omega;
     omega += alpha * dt;
     theta += omega * dt;
     // banked wings drop back downwind; centred they climb overhead
@@ -320,10 +321,21 @@ export function createWingTool(wing: THREE.Object3D): HoldTool {
     action(act) {
       if (act === 'inflate') inflate();
       else if (act === 'left' || act === 'right') {
-        // a short pull on one brake
+        // keyboard / screen reader: a firm pull on one brake
+        pointerActive = false;
         touchHold = act === 'left' ? -1 : 1;
-        window.setTimeout(() => (touchHold = 0), 250);
+        window.setTimeout(() => (touchHold = 0), 450);
       }
+    },
+    press(act, down) {
+      if (act !== 'left' && act !== 'right') return false;
+      // held for as long as the button is pressed
+      pointerActive = false;
+      touchHold = down ? (act === 'left' ? -1 : 1) : 0;
+      return true;
+    },
+    pointerLeave() {
+      pointerActive = false;
     },
   };
 }

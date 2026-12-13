@@ -34,6 +34,10 @@ export interface HoldTool {
   /** Return true if the key was used. */
   key?(e: KeyboardEvent, down: boolean): boolean;
   action?(act: string): void;
+  /** Press-and-hold on a bar button (pointer down / up). Return true to skip the click action. */
+  press?(act: string, down: boolean): boolean;
+  /** The pointer left the play area (e.g. went to the bar). */
+  pointerLeave?(): void;
 }
 
 export interface HoldContext {
@@ -199,8 +203,34 @@ export function setupHold(stage: Stage, onStop: (tool: HoldTool) => void): HoldM
       buttonsEl.appendChild(el);
     }
   }
+  // Buttons can be held down (e.g. a brake); a held press skips the click.
+  let held: string | null = null;
+  let skipClick = false;
+  buttonsEl.addEventListener('pointerdown', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
+    if (!el || !tool?.press) return;
+    if (tool.press(el.dataset.act!, true)) {
+      held = el.dataset.act!;
+      skipClick = true;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add('is-held');
+    }
+  });
+  const release = (e: Event) => {
+    if (!held || !tool) return;
+    tool.press?.(held, false);
+    held = null;
+    (e.target as HTMLElement).closest?.('[data-act]')?.classList.remove('is-held');
+  };
+  buttonsEl.addEventListener('pointerup', release);
+  buttonsEl.addEventListener('pointercancel', release);
+  buttonsEl.addEventListener('lostpointercapture', release);
   buttonsEl.addEventListener('click', (e) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
+    if (skipClick) {
+      skipClick = false;
+      return;
+    }
     if (el && tool) tool.action?.(el.dataset.act!);
   });
   exitBtn.addEventListener('click', () => stop());
@@ -214,6 +244,7 @@ export function setupHold(stage: Stage, onStop: (tool: HoldTool) => void): HoldM
   layer.addEventListener('pointermove', (e) => tool?.pointerMove?.(e));
   layer.addEventListener('pointerup', (e) => tool?.pointerUp?.(e));
   layer.addEventListener('pointercancel', (e) => tool?.pointerUp?.(e));
+  layer.addEventListener('pointerleave', () => tool?.pointerLeave?.());
   root.addEventListener(
     'wheel',
     (e) => {
