@@ -1,0 +1,622 @@
+/* "Pick up the camera": the back of a mirrorless camera around a live view.
+   The screen area (--sx/--sy/--sw/--sh) is a hole: the 3D canvas shows through. */
+
+.is-shooting,
+.is-shooting body {
+  overflow: hidden;
+}
+.is-shooting .site-header,
+.is-shooting .rail,
+.is-shooting .zoombar,
+.is-shooting .zoomselect,
+.is-shooting .zoomcap,
+.is-shooting .skip-link {
+  visibility: hidden;
+}
+/* Story documents set their own visibility, so hide them explicitly. */
+.is-shooting main,
+.is-shooting .doc {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.vf {
+  --body: #1a1918;
+  --lcd-text: #f2f2ea;
+  --lcd-accent: #ffd23f;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+}
+.vf[hidden] {
+  display: none;
+}
+.vf.is-open {
+  opacity: 1;
+}
+
+/* Body: leatherette texture, clipped around the screen. */
+.vf__body {
+  position: absolute;
+  inset: 0;
+  background-color: var(--body);
+  background-image:
+    radial-gradient(ellipse at 50% -20%, rgba(255, 255, 255, 0.07), transparent 60%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.65);
+}
+
+/* Screen: bezel, glass, HUD. */
+.vf__screen {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: var(--sw);
+  height: var(--sh);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 9px #070707,
+    0 0 0 10px rgba(255, 255, 255, 0.08),
+    0 0 0 11px rgba(0, 0, 0, 0.6),
+    0 6px 30px 10px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  color: var(--lcd-text);
+  font-size: clamp(11px, 1.05vw, 14px);
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.9), 0 1px 1px rgba(0, 0, 0, 0.8);
+}
+.vf__screen:active {
+  cursor: grabbing;
+}
+.vf__glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 32%, transparent 33%);
+  z-index: 5;
+}
+
+/* 3×3 grid */
+.vf__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+.vf.show-grid .vf__grid {
+  display: block;
+}
+.vf__grid i {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.28);
+}
+.vf__grid i:nth-child(1),
+.vf__grid i:nth-child(2) {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.vf__grid i:nth-child(1) { left: 33.333%; }
+.vf__grid i:nth-child(2) { left: 66.666%; }
+.vf__grid i:nth-child(3),
+.vf__grid i:nth-child(4) {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.vf__grid i:nth-child(3) { top: 33.333%; }
+.vf__grid i:nth-child(4) { top: 66.666%; }
+
+/* Electronic level: a bar that moves with the tilt, green when level. */
+.vf__level {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  height: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.vf__level::before,
+.vf__level::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  width: 14%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.vf__level::before { left: 0; }
+.vf__level::after { right: 0; }
+.vf__level span {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: -1px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.75);
+  transition: background 0.2s;
+}
+.vf__level span.is-level {
+  background: #49e06a;
+}
+
+/* AF frame */
+.vf__af {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--lcd-text), var(--lcd-text)) left top / 12px 2px,
+    linear-gradient(var(--lcd-text), var(--lcd-text)) left top / 2px 12px,
+    linear-gradient(var(--lcd-text), var(--lcd-text)) right top / 12px 2px,
+    linear-gradient(var(--lcd-text), var(--lcd-text)) right top / 2px 12px,
+    linear-gradient(var(--lcd-text), var(--lcd-text)) left bottom / 12px 2px,
+    linear-gradient(var(--lcd-text), var(--lcd-text)) left bottom / 2px 12px,
+    linear-gradient(var(--lcd-text), var(--lcd-text)) right bottom / 12px 2px,
+    linear-gradient(var(--lcd-text), var(--lcd-text)) right bottom / 2px 12px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+.vf__af.is-locked {
+  --lcd-text: #49e06a;
+  animation: af-lock 0.35s ease;
+}
+@keyframes af-lock {
+  0% { transform: translate(-50%, -50%) scale(1.35); opacity: 0.4; }
+  60% { transform: translate(-50%, -50%) scale(0.94); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* HUD rows */
+.vf__hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.8em 1em;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  z-index: 2;
+}
+.vf__hud--top {
+  top: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), transparent);
+}
+.vf__hud--bottom {
+  bottom: 0;
+  font-size: 1.18em;
+  font-weight: 600;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.4));
+}
+.vf__spacer {
+  flex: 1;
+}
+.vf__mode {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  border: 1.5px solid var(--lcd-text);
+  border-radius: 3px;
+  font-weight: 700;
+}
+.vf__chip {
+  font-weight: 600;
+  opacity: 0.95;
+}
+.vf__count {
+  font-weight: 600;
+}
+.vf__batt {
+  position: relative;
+  width: 1.9em;
+  height: 0.95em;
+  border: 1.5px solid var(--lcd-text);
+  border-radius: 2px;
+}
+.vf__batt::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 25%;
+  width: 2px;
+  height: 50%;
+  background: var(--lcd-text);
+}
+.vf__batt i {
+  position: absolute;
+  inset: 1.5px;
+  right: 22%;
+  background: var(--lcd-text);
+}
+.vf__shut,
+.vf__ap {
+  color: var(--lcd-accent);
+}
+.vf__ev {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.42em;
+  height: 0.9em;
+  margin: 0 0.4em;
+}
+.vf__ev i {
+  width: 1.5px;
+  height: 50%;
+  background: var(--lcd-text);
+}
+.vf__ev i.c {
+  height: 100%;
+  background: var(--lcd-accent);
+}
+.vf__clock {
+  font-weight: 500;
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+
+/* Zoom bar (W…T) on the left of the screen */
+.vf__zoom {
+  position: absolute;
+  left: 1em;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  pointer-events: none;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+.vf__zoombar {
+  position: relative;
+  width: 4px;
+  height: 7em;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 3px;
+}
+.vf__zoombar i {
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 4px;
+  margin-bottom: -2px;
+  transform: translateX(-50%);
+  background: var(--lcd-accent);
+  border-radius: 1px;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.7);
+}
+.vf__mm {
+  font-style: normal;
+  margin-top: 0.3em;
+  color: var(--lcd-accent);
+}
+
+/* Shutter blackout */
+.vf__blackout {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.vf__blackout.is-on {
+  animation: blackout 0.22s steps(1, end);
+}
+@keyframes blackout {
+  0% { opacity: 1; }
+  45% { opacity: 1; }
+  46% { opacity: 0; }
+}
+
+/* Thumbnail that flies to the playback button after a shot */
+.vf__thumbfly {
+  position: absolute;
+  right: 1em;
+  bottom: 3.6em;
+  width: 22%;
+  border: 2px solid #fff;
+  border-radius: 2px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.vf__thumbfly.is-on {
+  animation: thumbfly 1.6s ease forwards;
+}
+@keyframes thumbfly {
+  0% { opacity: 0; transform: scale(1.6); }
+  12% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: translateX(40%) scale(0.5); }
+}
+
+/* Playback */
+.vf__review {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+.vf__review[hidden] {
+  display: none;
+}
+.vf__review img {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+.vf__review.is-empty img,
+.vf__review.is-empty .vf__rbtn:not(.vf__rback) {
+  display: none;
+}
+.vf__empty {
+  display: none;
+  margin: 0;
+  font-size: 1.1em;
+  opacity: 0.85;
+}
+.vf__review.is-empty .vf__empty {
+  display: block;
+}
+.vf__rbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7em 0.9em;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+.vf__rcount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.vf__rbtn {
+  font: inherit;
+  font-size: 0.95em;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 0.4em 0.9em;
+  cursor: pointer;
+  text-decoration: none;
+  text-shadow: none;
+}
+.vf__rbtn:hover,
+.vf__rbtn:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+}
+.vf__save {
+  background: var(--lcd-accent);
+  color: #111;
+  border-color: transparent;
+  font-weight: 600;
+}
+.vf__save:hover,
+.vf__save:focus-visible {
+  background: #ffe27a;
+}
+
+/* ── Controls on the body ───────────────────────────── */
+.vf__controls {
+  position: absolute;
+  top: var(--sy);
+  bottom: calc(100% - var(--sy) - var(--sh));
+  left: calc(var(--sx) + var(--sw) + 26px);
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vf__shutter {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  background: conic-gradient(from 30deg, #8d8f92, #e9eaec, #9a9c9f, #f4f4f5, #8d8f92, #d6d7d9, #8d8f92);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+}
+.vf__shutter span {
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #4a4a4c, #121213 70%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.15), 0 1px 2px rgba(0, 0, 0, 0.8);
+  transition: transform 0.08s;
+}
+.vf__shutter:active span {
+  transform: scale(0.92);
+}
+.vf__rocker {
+  display: flex;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.vf__rocker button {
+  width: 40px;
+  height: 32px;
+  border: 0;
+  font: 700 13px/1 'Inter Variable', sans-serif;
+  color: #e9e9e9;
+  background: linear-gradient(#2e2d2c, #1c1b1a);
+  cursor: pointer;
+}
+.vf__rocker button + button {
+  border-left: 1px solid #0c0c0c;
+}
+.vf__rocker button:active {
+  background: #111;
+}
+.vf__dial {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #232221 0 54%, transparent 55%),
+    repeating-conic-gradient(#3a3938 0 4deg, #121212 4deg 8deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.vf__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #ededed;
+  padding: 0;
+}
+.vf__btn .vf__sym {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #3b3a39, #161615 75%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  font-size: 15px;
+}
+.vf__btn small {
+  font: 600 9px/1 'Inter Variable', sans-serif;
+  letter-spacing: 0.12em;
+  color: #cfcfcf;
+}
+.vf__btn:hover .vf__sym,
+.vf__btn:focus-visible .vf__sym {
+  background: radial-gradient(circle at 40% 35%, #4a4948, #1d1d1c 75%);
+}
+.vf__btn:active .vf__sym {
+  transform: scale(0.94);
+}
+.vf__joy {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #2b2a29 0 2px, #151514 2px 4px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+}
+.vf__shutter:focus-visible,
+.vf__rocker button:focus-visible,
+.vf__btn:focus-visible .vf__sym,
+.vf__exit:focus-visible {
+  outline: 2px solid var(--lcd-accent);
+  outline-offset: 3px;
+}
+
+.vf__exit {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font: 600 13px/1 'Inter Variable', sans-serif;
+  color: #f1ede6;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.vf__exit:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.vf__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(10px, calc((100% - var(--sy) - var(--sh)) / 2 - 10px));
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(241, 237, 230, 0.62);
+  pointer-events: none;
+}
+
+/* Portrait (phones held upright): controls in a row under the screen. */
+.vf.is-portrait .vf__controls {
+  top: calc(var(--sy) + var(--sh) + 22px);
+  bottom: 34px;
+  left: 14px;
+  right: 14px;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+}
+.vf.is-portrait .vf__dial,
+.vf.is-portrait .vf__joy {
+  display: none;
+}
+.vf.is-portrait .vf__shutter {
+  order: 3;
+  width: 70px;
+  height: 70px;
+}
+.vf.is-portrait .vf__rocker {
+  order: 1;
+}
+.vf.is-portrait .vf__btn[data-act='play'] { order: 0; }
+.vf.is-portrait .vf__btn[data-act='flash'] { order: 4; }
+.vf.is-portrait .vf__btn[data-act='grid'] { order: 5; }
+.vf.is-portrait .vf__hint {
+  bottom: 8px;
+  font-size: 11px;
+  padding: 0 12px;
+}
+.vf.is-portrait .vf__screen {
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vf { transition: none; }
+  .vf__af.is-locked,
+  .vf__thumbfly.is-on { animation: none; }
+}
+
+/* Short landscape screens (phones on their side): fewer decorations. */
+@media (max-height: 520px) {
+  .vf__dial,
+  .vf__joy {
+    display: none;
+  }
+  .vf__shutter {
+    width: 56px;
+    height: 56px;
+  }
+  .vf__shutter span {
+    inset: 10px;
+  }
+  .vf__btn .vf__sym {
+    width: 32px;
+    height: 32px;
+  }
+}

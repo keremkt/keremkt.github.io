@@ -308,7 +308,8 @@ export function createPhysical(shelfTop: Record<string, number>, codeScreen: Cod
       const g = new THREE.Group();
       r.rotation.x = -0.17; // leaning back against the wall
       g.add(r);
-      put('racket', nearSlot(g, 'racket', 0, 0, 0.075));
+      // base out from the wall so the leaning head rests on it instead of passing through
+      put('racket', nearSlot(g, 'racket', 0, 0, 0.145));
     }),
   );
   later(

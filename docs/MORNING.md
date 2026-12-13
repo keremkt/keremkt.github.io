@@ -29,6 +29,18 @@ Faydalı adresler:
 8. **Mobil, performans, erişilebilirlik, SEO:** Uyarlanabilir kalite, shader'ların önceden derlenmesi, OG görseli, Twitter card, JSON-LD, robots/sitemap. Lighthouse Accessibility, Best Practices ve SEO puanları 100.
 9. **Son kontrol:** Otomatik QA'da 11 durak, 26 yakınlaştırma, EN/TR, ses, `#/obje` bağlantısı, `?debug`, azaltılmış hareket ve klavye gezintisi test edildi; konsol hatası ve kırık istek yok.
 
+## Sonradan eklenenler
+
+- **Fotoğraf makinesi modu:** Kamera durağında makineye tıkla ya da yakın plandaki "Pick up the camera" düğmesine bas. Oda, makinenin arka ekranından görünür (`src/camera-mode.ts`, `src/styles/camera.css`).
+  - Sürükleyerek nişan al. Zoom için tekerlek, iki parmak ya da W/T düğmeleri (16–120 mm).
+  - WASD ile yürü.
+  - Boşluk tuşu ya da deklanşörle çek. Karanlıkta flaş otomatik patlar.
+  - ▶ ile çektiklerine bak, "Save" ile JPEG indir.
+  - Esc makineyi bırakır.
+  - Ekran görüntüleri: `final-camera-mode*.png`, `final-camera-playback.png`.
+- Tenis raketi artık duvarın içine girmiyor.
+- Objelere tıklama düzeltildi: paraşüt kanadının ipleri tıklamaları yakalıyordu.
+
 ## Kararlar
 
 Bütün kararlar tek satırlık maddeler halinde [DECISIONS.md](DECISIONS.md) içinde, faz faz.

@@ -10,6 +10,7 @@ import { PHOTOS, type PhotoId } from './content/photos';
 import { asset } from './scene/assets';
 import { play, playString, strum } from './audio';
 import { t, getLang } from './i18n';
+import { setupCameraMode } from './camera-mode';
 
 /**
  * Zoom, picking and object interactions.
@@ -24,7 +25,7 @@ export interface InteractDeps {
   stage: Stage;
   objects: Map<string, THREE.Object3D>;
   codeScreen: CodeScreen;
-  lighting: { lampOn: boolean; setLampOn(on: boolean): void };
+  lighting: { lampOn: boolean; setLampOn(on: boolean): void; dawn: number };
   lamp: THREE.Object3D;
   activeStop(): number;
   goToStop(i: number, smooth: boolean): void;
@@ -188,6 +189,8 @@ export function setupInteract(d: InteractDeps): Interact {
         list.appendChild(b);
       });
       caption.appendChild(list);
+    } else if (zoomed === 'xs10') {
+      btn(t().ui.pickUp, () => cameraMode.enter(), 'zoomcap__pickup');
     } else if (ACTIONS[zoomed]) {
       btn(t().ui.interact, () => ACTIONS[zoomed!]?.(null));
     }
@@ -498,22 +501,32 @@ export function setupInteract(d: InteractDeps): Interact {
     });
   }
 
-  const flashLight = new THREE.PointLight(0xffffff, 0, 6, 2);
+  // One flash light, always in the scene (adding or hiding lights recompiles
+  // every shader); it only changes intensity.
+  const flashLight = new THREE.PointLight(0xfff6ea, 0, 7, 2);
   stage.scene.add(flashLight);
-  function cameraFlash(): void {
-    flash.classList.remove('is-on');
-    void flash.offsetWidth;
-    flash.classList.add('is-on');
-    if (REDUCED_MOTION) return;
-    const cam = d.objects.get('xs10');
-    if (cam) cam.getWorldPosition(flashLight.position).add(new THREE.Vector3(0, 0.12, -0.15));
+  function flashAt(p: THREE.Vector3, peak: number): void {
+    flashLight.position.copy(p);
+    flashLight.intensity = peak;
     let tt = 0;
     animate((dt) => {
       tt += dt;
-      flashLight.intensity = Math.max(0, 1 - tt / 0.18) * 40;
-      return tt < 0.18;
+      flashLight.intensity = Math.max(0, 1 - tt / 0.2) * peak;
+      return tt < 0.2;
     });
   }
+
+  // "Pick up the camera": look at the room through the camera's screen.
+  const cameraMode = setupCameraMode({
+    stage,
+    model: d.objects.get('xs10'),
+    flashAt,
+    dawn: () => d.lighting.dawn,
+    onExit: () => {
+      renderCaption();
+      (caption.querySelector('.zoomcap__pickup') as HTMLElement | null)?.focus({ preventScroll: true });
+    },
+  });
 
   /** Which string was hit: map the hit point across the guitar's neck. */
   function pluckAt(hit: THREE.Intersection | null): void {
@@ -554,10 +567,7 @@ export function setupInteract(d: InteractDeps): Interact {
       play('coins');
       wobble('tip-jar', 0.05);
     },
-    xs10: () => {
-      play('shutter');
-      cameraFlash();
-    },
+    xs10: () => cameraMode.enter(),
     tickets: () => play('paper'),
     timecards: () => play('paper'),
     surfboard: () => play('waves'),

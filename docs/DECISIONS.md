@@ -76,3 +76,15 @@
 
 ## Sonradan düzeltilen
 - Objelere tıklama: Raycaster çizgileri varsayılan 1 m toleransla test ediyordu, paraşüt kanadının askı ipleri bu yüzden pek çok tıklamayı yakalıyordu. Tolerans 4 mm yapıldı, çizgiler ve gizli objeler tıklamada yok sayılıyor.
+- Tenis raketi duvarın 5.6 cm içine giriyordu; tabanı duvardan 14.5 cm öne alındı, başı duvara yaslanıyor.
+
+## Fotoğraf makinesi modu
+- Makineye tıklamak (ya da yakın plandaki "Pick up the camera") makineyi "ele alır": raftaki model gizlenir, oda makinenin arka ekranından görülür.
+- Ekran HTML bir gövdedeki şeffaf bir delik; 3D görünüm tam canvas'ta çizilmeye devam eder, projeksiyon (fov + view offset) seçilen odak uzaklığı tam ekranı dolduracak şekilde ayarlanır.
+- Odak uzaklığı 16–120 mm (tam kare eşdeğeri), varsayılan 23 mm (X-S10 + XC15-45 kitinin geniş ucu gibi).
+- Yatay ekranda 3:2, dikey telefonda 2:3 (makine dik tutulmuş gibi).
+- Sürükleme "dünyayı tutar" (sokak görünümü gibi); zoom yapınca hassasiyet azalır. WASD/oklar ile yürüme, duvarlardan 40 cm uzakta sınırlandı.
+- Flaş "otomatik": karanlıkta (dawn < 0.45) çekim anında odadaki flaş ışığı yanar. Kapatılabilir.
+- Fotoğraflar `toDataURL` ile alınır (toBlob geri çağrısı bazen saniyelerce gecikip sonraki çekimleri yutuyordu), sadece bu ziyaret boyunca bellekte tutulur, "Save" ile JPEG indirilir. Sunucuya hiçbir şey gönderilmez.
+- Çekim bilgileri (enstantane, diyafram, ISO) ışık hikâyesine göre değişir: gece 1/30 F2.8 ISO 3200, gün doğumunda 1/250 F8 ISO 160.
+- Marka logosu kullanılmadı; ekran genel bir aynasız makine arayüzü.
