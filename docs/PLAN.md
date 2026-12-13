@@ -75,7 +75,7 @@ Kurallar için `CLAUDE.md`'ye, içerik için `docs/STORY.md`'ye bak. Başladıkt
 
 ## Faz 9: Son kontrol ve sabah raporu
 
-- [ ] Siteyi baştan sona gez: bütün duraklar, EN/TR, ses açık/kapalı, yakınlaştırmalar, `?debug`. Bulduğun hataları düzelt.
-- [ ] Son ekran görüntülerini `docs/screenshots/final-<durak>.png` olarak kaydet.
-- [ ] `docs/MORNING.md`'yi tamamla: yapılanlar, `npm run dev` ile nasıl açılacağı, alınan kararlar (DECISIONS.md'ye bağlantı), TODO'lar, revize edilmesi önerilen asset'ler, değiştirilmesi gereken geçici fotoğraflar (PHOTOS.md'ye bağlantı) ve yayına alma için önerilen adımlar.
-- [ ] Son commit. `git status` temiz olsun.
+- [x] Siteyi baştan sona gez: bütün duraklar, EN/TR, ses açık/kapalı, yakınlaştırmalar, `?debug`. Bulduğun hataları düzelt.
+- [x] Son ekran görüntülerini `docs/screenshots/final-<durak>.png` olarak kaydet.
+- [x] `docs/MORNING.md`'yi tamamla: yapılanlar, `npm run dev` ile nasıl açılacağı, alınan kararlar (DECISIONS.md'ye bağlantı), TODO'lar, revize edilmesi önerilen asset'ler, değiştirilmesi gereken geçici fotoğraflar (PHOTOS.md'ye bağlantı) ve yayına alma için önerilen adımlar.
+- [x] Son commit. `git status` temiz olsun.
