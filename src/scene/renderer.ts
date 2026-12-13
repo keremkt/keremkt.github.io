@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 
 export const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
-export const IS_SMALL = Math.min(window.innerWidth, window.innerHeight) < 700;
+/** Phone-sized screen (short side under 500 CSS px). */
+export const IS_SMALL = Math.min(window.innerWidth, window.innerHeight) < 500;
 export const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function createRenderer(canvas: HTMLCanvasElement): THREE.WebGLRenderer {

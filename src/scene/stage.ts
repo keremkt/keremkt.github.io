@@ -87,8 +87,13 @@ export class Stage {
     this.scrollCurrent = this.scrollTarget;
   }
 
+  /** While true (loading screen up), frames are not drawn: saves main-thread time. */
+  paused = false;
+
   start(): void {
-    this.renderer.setAnimationLoop(() => this.tick());
+    this.renderer.setAnimationLoop(() => {
+      if (!this.paused) this.tick();
+    });
   }
 
   private tick(): void {

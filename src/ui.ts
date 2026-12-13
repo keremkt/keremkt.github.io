@@ -173,7 +173,8 @@ export function renderChrome(soundOn: boolean): void {
   });
   const langBtn = document.getElementById('lang-toggle')!;
   langBtn.innerHTML = `<span class="${lang === 'en' ? 'is-on' : ''}">EN</span><span class="sep">/</span><span class="${lang === 'tr' ? 'is-on' : ''}">TR</span>`;
-  langBtn.setAttribute('aria-label', c.ui.langAria);
+  // The accessible name starts with the visible text ("EN / TR").
+  langBtn.setAttribute('aria-label', `EN / TR. ${c.ui.langAria}`);
   renderSoundButton(soundOn);
 }
 

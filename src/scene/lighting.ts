@@ -102,7 +102,7 @@ export function createLighting(): Lighting {
     if (s.wall === 2) p.x = HALF_W - OFF;
     if (s.wall === 3) p.z = HALF_D - OFF;
     p.y = ceilY - 0.12;
-    if (!lowEnd) {
+    {
       const sl = new THREE.SpotLight(TRACK_COLOR, PARAMS.track, 0, 0.4, 0.75, 2);
       sl.position.copy(p);
       sl.target.position.copy(f).add(new THREE.Vector3(0, s.id === 'sky' ? 0.2 : -0.05, 0));
@@ -267,7 +267,9 @@ export function createLighting(): Lighting {
       lampK += ((lampOn ? 1 : 0) - lampK) * 0.15;
       lamp.intensity = PARAMS.lamp * lampK;
       lampFill.intensity = PARAMS.lampFill * lampK;
-      lamp.visible = lampFill.visible = lampK > 0.01;
+      // Lights stay in the scene (toggling `visible` would recompile every
+      // shader); a dark light only stops updating its shadow map.
+      lamp.shadow.autoUpdate = lampK > 0.01;
       if (lampMat) lampMat.emissiveIntensity = 6 * lampK;
 
       // Track spots dim slightly as daylight takes over.
@@ -275,7 +277,7 @@ export function createLighting(): Lighting {
 
       // Street light fades out at blue hour.
       street.intensity = PARAMS.street * (1 - blue);
-      street.visible = street.intensity > 0.01;
+      street.shadow.autoUpdate = street.intensity > 0.01;
 
       // Window glow.
       const wc = NIGHT_WINDOW.clone().lerp(BLUE_WINDOW, blue).lerp(GOLD_WINDOW, gold);
@@ -285,7 +287,7 @@ export function createLighting(): Lighting {
       // Sun.
       sun.intensity = PARAMS.sun * gold;
       sun.color.copy(SUN_LOW).lerp(SUN_HIGH, full);
-      sun.visible = sun.intensity > 0.01;
+      sun.shadow.autoUpdate = sun.intensity > 0.01;
       bounce.intensity = 0.45 * gold;
       shaftMat.uniforms.uOpacity.value = 0.11 * gold;
       shaft.visible = gold > 0.01;

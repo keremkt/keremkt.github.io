@@ -64,3 +64,12 @@
 - Finalde görünüm kaydırması kalıyor: oda son belgenin yanında duruyor, altında değil. Dikey ekranlarda kamera en-boy oranına göre daha yükseğe çıkıyor.
 - CC BY model yazarları son duraktaki iletişim bağlantılarının altında, açılır "Credits" bölümünde listeleniyor.
 - "Skip to contact" son durağa kaydırıp odağı ilk iletişim bağlantısına veriyor.
+
+## Faz 8
+- "Küçük ekran" eşiği kısa kenar < 500 px'e indi (önce 700'dü ve 1200×630 gibi masaüstü pencerelerde spot ışıklarını kapatıyordu). Spot ışıkları artık her cihazda var (gölgesiz).
+- Uyarlanabilir kalite: 2 ardışık 2 sn'lik pencerede FPS < 38 olursa önce piksel oranı 0.5 düşer, sonra gölgeler kapanır, en son piksel oranı 0.75 olur. Kalite bir ziyaret içinde geri yükselmez.
+- Işıklar `visible` ile gizlenmiyor (shader yeniden derlemesi); karanlık ışığın sadece gölge haritası güncellenmiyor.
+- Yükleme ekranı açıkken sahne çizilmiyor; `compileAsync` + `initTexture` ile her şey önceden hazırlanıyor.
+- OG görseli (`public/og.jpg`) son durağın gün doğumu karesinden üretildi, üzerine isim yazıldı. JSON-LD Person'da e-posta yok (spam koruması), sadece sameAs bağlantıları.
+- `robots.txt` ve `sitemap.xml` (EN/TR hreflang) eklendi.
+- Ses ve dil düğmelerinin aria-label'ları görünen metinle başlıyor (WCAG "label in name").

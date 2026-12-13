@@ -68,10 +68,10 @@ Kurallar için `CLAUDE.md`'ye, içerik için `docs/STORY.md`'ye bak. Başladıkt
 
 ## Faz 8: Mobil, performans, erişilebilirlik, SEO
 
-- [ ] Mobil: dokunmatik kontroller, devicePixelRatio sınırı, küçük gölge haritası, düşük FPS'de kalite düşürme; 375px genişlikte metinler okunaklı.
-- [ ] `prefers-reduced-motion`, klavyeyle gezinme, aria-label'lar.
-- [ ] SEO: title, description, Open Graph görseli (odanın güzel bir karesinden 1200×630), Twitter card, canonical, Person JSON-LD (STORY.md'deki bağlantılarla).
-- [ ] Lighthouse çalıştır (mümkünse); sonuçları `docs/MORNING.md`'ye yaz.
+- [x] Mobil: dokunmatik kontroller, devicePixelRatio sınırı, küçük gölge haritası, düşük FPS'de kalite düşürme; 375px genişlikte metinler okunaklı.
+- [x] `prefers-reduced-motion`, klavyeyle gezinme, aria-label'lar.
+- [x] SEO: title, description, Open Graph görseli (odanın güzel bir karesinden 1200×630), Twitter card, canonical, Person JSON-LD (STORY.md'deki bağlantılarla).
+- [x] Lighthouse çalıştır (mümkünse); sonuçları `docs/MORNING.md`'ye yaz.
 
 ## Faz 9: Son kontrol ve sabah raporu
 

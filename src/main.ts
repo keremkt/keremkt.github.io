@@ -23,6 +23,7 @@ import { REDUCED_MOTION } from './scene/renderer';
 import { setupInteract, type Interact } from './interact';
 import { play, setSoundEnabled } from './audio';
 import { setupLoader } from './loader';
+import { setupAdaptiveQuality } from './scene/quality';
 
 const canvas = document.getElementById('scene') as HTMLCanvasElement;
 const main = document.getElementById('stops') as HTMLElement;
@@ -56,6 +57,8 @@ document.getElementById('sound-toggle')!.addEventListener('click', () => {
 // ── 3D ─────────────────────────────────────────────────
 const loader = setupLoader();
 const stage = new Stage(canvas);
+// Nothing is drawn behind the loading screen until everything is in place.
+stage.paused = !DEBUG;
 setMaxAnisotropy(Math.min(8, stage.renderer.capabilities.getMaxAnisotropy()));
 const room = createRoom();
 stage.scene.add(room.group);
@@ -202,14 +205,30 @@ Promise.all([furniture.ready, envReady, paper.ready, physical.ready]).then(() =>
     goToStop,
   });
   (window as unknown as { __kk: { interact: Interact } }).__kk.interact = interact;
-  // Let one frame render with everything in place, then reveal the room.
-  requestAnimationFrame(() => {
+  // Compile every shader and upload every texture while the loading screen
+  // is still up, so later stops don't stutter the first time they're seen.
+  const textures = new Set<THREE.Texture>();
+  stage.scene.traverse((o) => {
+    const m = (o as THREE.Mesh).material;
+    if (!m) return;
+    for (const mat of Array.isArray(m) ? m : [m])
+      for (const v of Object.values(mat)) if ((v as THREE.Texture)?.isTexture) textures.add(v as THREE.Texture);
+  });
+  const warm = stage.renderer
+    .compileAsync(stage.scene, stage.camera)
+    .catch(() => undefined)
+    .then(() => textures.forEach((tx) => stage.renderer.initTexture(tx)));
+  // Then let one frame render with everything in place and reveal the room.
+  void warm.then(() => requestAnimationFrame(() => {
+    stage.paused = false;
+    stage.snap();
     void loader.done().then(() => {
       (window as unknown as { __kk: { ready: boolean } }).__kk.ready = true;
     });
     revealing = true;
+    if (!DEBUG) setupAdaptiveQuality(stage, (msg) => console.info(msg));
     // the lamp switches on with a small flicker, like an old bulb
     const flick = REDUCED_MOTION ? [0] : [250, 330, 420];
     flick.forEach((ms, i) => window.setTimeout(() => (lighting.lampOn = i % 2 === 0), ms));
-  });
+  }));
 });

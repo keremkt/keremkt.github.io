@@ -9,8 +9,8 @@ const en: Content = {
   ui: {
     soundOn: 'Sound on',
     soundOff: 'Sound off',
-    soundOnAria: 'Sound is on. Turn sound off',
-    soundOffAria: 'Sound is off. Turn sound on',
+    soundOnAria: 'Sound on. Turn sound off',
+    soundOffAria: 'Sound off. Turn sound on',
     langAria: 'Türkçeye geç',
     skip: 'Skip to contact',
     timelineAria: 'Timeline',
