@@ -40,13 +40,13 @@ Kurallar için `CLAUDE.md`'ye, içerik için `docs/STORY.md`'ye bak. Başladıkt
 
 ## Faz 4: Fiziksel objeler
 
-- [ ] Duvar 1: Fender Telecaster ve gitar sehpası, gitar kablosu, kapo ve penalar, çakıl kavanozu, eski HP laptop.
-- [ ] Duvar 2: bateri ya da pratik pedi ve bagetler, yamaç paraşütü kanadı (tavandan sarkan), kask, kanat çantası, iş önlüğü, bahşiş kavanozu (içinde dolarlar).
-- [ ] Duvar 3: Fujifilm X-S10 ve hafıza kartı, Alman çikolatası, şehir magnetleri, tırmanış ayakkabısı ve tebeşir torbası, Wilson tenis raketi, soft-top sörf tahtası (odadaki en büyük obje), wetsuit.
-- [ ] Köşe: MacBook Pro, kahve kupası (masa ve lamba Faz 2'de varsa iyileştir).
-- [ ] Her obje için CLAUDE.md'deki asset kurallarına göre CC0 model bul, kendin seç, indir, GLB'ye çevir, optimize et, doğru ölçek ve konumda yerleştir, `ASSETS.md`'ye yaz.
-- [ ] Duvar 4'e kesinlikle obje koyma.
-- [ ] İlk yükleme boyutunu ölç; 15 MB'ın üstündeyse en ağır dosyaları küçült.
+- [x] Duvar 1: Fender Telecaster ve gitar sehpası, gitar kablosu, kapo ve penalar, çakıl kavanozu, eski HP laptop.
+- [x] Duvar 2: bateri ya da pratik pedi ve bagetler, yamaç paraşütü kanadı (tavandan sarkan), kask, kanat çantası, iş önlüğü, bahşiş kavanozu (içinde dolarlar).
+- [x] Duvar 3: Fujifilm X-S10 ve hafıza kartı, Alman çikolatası, şehir magnetleri, tırmanış ayakkabısı ve tebeşir torbası, Wilson tenis raketi, soft-top sörf tahtası (odadaki en büyük obje), wetsuit.
+- [x] Köşe: MacBook Pro, kahve kupası (masa ve lamba Faz 2'de varsa iyileştir).
+- [x] Her obje için CLAUDE.md'deki asset kurallarına göre CC0 model bul, kendin seç, indir, GLB'ye çevir, optimize et, doğru ölçek ve konumda yerleştir, `ASSETS.md`'ye yaz.
+- [x] Duvar 4'e kesinlikle obje koyma.
+- [x] İlk yükleme boyutunu ölç; 15 MB'ın üstündeyse en ağır dosyaları küçült.
 
 ## Faz 5: Yazı kutularının belge stilleri
 

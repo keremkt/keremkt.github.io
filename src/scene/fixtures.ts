@@ -80,7 +80,7 @@ export function createFixtures(): Fixtures {
     ['logbook', 0.6, 0.25, -0.05],
     ['tip-jar', 0.55, 0.24, 0.05],
     ['xs10', 0.75, 0.24, -0.12],
-    ['tickets', 1.0, 0.24, 0],
+    ['tickets', 1.4, 0.24, 0],
   ];
   const TH = 0.032;
   for (const [id, w, d, off] of shelves) {

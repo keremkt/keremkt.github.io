@@ -79,6 +79,14 @@ export interface ModelOptions {
   center?: boolean;
   castShadow?: boolean;
   receiveShadow?: boolean;
+  /** Target height (y) or width (x) after rotation (m). */
+  height?: number;
+  width?: number;
+  /** Rotation applied to the model before normalizing (radians). */
+  rotate?: [number, number, number];
+  order?: THREE.EulerOrder;
+  /** Per-axis stretch in the model's own axes, applied before rotate. */
+  stretch?: [number, number, number];
 }
 
 /**
@@ -88,10 +96,16 @@ export interface ModelOptions {
 export async function loadModel(path: string, opts: ModelOptions = {}): Promise<THREE.Group> {
   const gltf = await loadGLTF(path);
   const inner = gltf.scene.clone(true);
+  // Optional re-orientation (and per-axis stretch in model space) before normalizing.
+  if (opts.stretch) inner.scale.multiply(new THREE.Vector3(...opts.stretch));
+  if (opts.rotate) inner.rotation.set(opts.rotate[0], opts.rotate[1], opts.rotate[2], opts.order ?? 'XYZ');
+  inner.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(inner);
   const size = box.getSize(new THREE.Vector3());
   let s = opts.scale ?? 1;
   if (opts.fit) s = opts.fit / Math.max(size.x, size.y, size.z);
+  if (opts.height) s = opts.height / size.y;
+  if (opts.width) s = opts.width / size.x;
   inner.scale.multiplyScalar(s);
   box.setFromObject(inner);
   const c = box.getCenter(new THREE.Vector3());

@@ -6,7 +6,7 @@ import { createFramedPhoto } from './framed-photo';
 import { createChordSheets } from './chord-sheets';
 import { createIdCards } from './id-cards';
 import { createLogbook } from './logbook';
-import { createNameTag, createTimecards } from './timecards';
+import { createTimecards } from './timecards';
 import { createContactSheet, createPrints } from './prints';
 import { createEuropeMap } from './europe-map';
 import { createTickets } from './tickets';
@@ -91,13 +91,6 @@ export function createPaperObjects(shelfTop: Record<string, number>): PaperObjec
     contact.rotation.y += -0.1;
     group.add(contact);
     bySlot.set('contact-sheet', contact);
-
-    // Name tag hangs on its nail until the apron arrives (phase 4).
-    const tag = createNameTag();
-    atSlot(tag, 'name-tag', 0, 0.36, 0.006);
-    tag.rotation.z = 0.04;
-    group.add(tag);
-    bySlot.set('name-tag-badge', tag);
   });
 
   return { group, bySlot, codeScreen, ready };

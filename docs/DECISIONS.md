@@ -36,3 +36,10 @@
 - Faz 3: Uçuş defteri satırları, biletlerdeki uçuş/tren numaraları temsili; gerçek bilgilerle `src/objects/logbook.ts` ve `tickets.ts` içinden değiştirilebilir.
 - Faz 3: Kâğıt yazıları için Caveat (el yazısı), JetBrains Mono, Special Elite (daktilo) fontları Fontsource ile site içinde barındırılıyor (OFL).
 - Faz 3: Mantar panolar gerçek ölçülü kâğıtlara göre küçültüldü (akor 0,74×0,5 m, kimlik 0,6×0,44 m).
+- Faz 4: Poly Haven'da uygun eşya modeli yoktu; tüm fiziksel eşyalar Sketchfab'den yalnızca CC0/CC BY lisanslı modellerden seçildi. CC BY yazarları ASSETS.md'de ve `src/content/credits.ts`'te (sitede credits olarak gösterilecek).
+- Faz 4: X-S10 modeli bulunamadı; en yakın retro Fujifilm gövdesi (X-T2) kullanıldı.
+- Faz 4: Trampet modeli eğik ve bagetlere gömülüydü; trampet ve sehpası kodla (PBR) yapıldı, bagetler model.
+- Faz 4: Yamaç paraşütü kanadı için uygun model yoktu; hücreli kanat profili, ipler ve kayışlarla kodla yapıldı. Kumaşın ışık geçirmesi hafif bir emissive ile taklit edildi.
+- Faz 4: Sörf tahtası modeli soft-top oranlarına esnetildi ve malzemesi kodda çizilen köpük güverte + kaygan alt yüzle değiştirildi.
+- Faz 4: İlk yükleme 15 MB altında tutmak için HDR 512 px'e, kask %20'ye sadeleştirildi; ölçülen ilk yükleme ≈ 13,9 MB (sıkıştırmasız).
+- Faz 4: Gitar, Ankara, yamaç paraşütü, Lincoln, Münster ve sörf duraklarının kamera pozları yeni objelere göre yeniden kadrajlandı.
