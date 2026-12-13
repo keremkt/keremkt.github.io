@@ -65,6 +65,8 @@ const en: Content = {
     stickRim: 'Rim shot (D / K)',
     putBack: 'Put it back',
     sip: 'Take a sip',
+    dragRecordHint: 'Drag a record onto the gramophone',
+    dragBackHint: 'Drag the record back to the shelf to take it off',
     recordsLabel: 'Records on the shelf',
     putOnRecord: 'Put on {title}',
     nowPlaying: 'Now playing',

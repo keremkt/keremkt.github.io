@@ -22,6 +22,12 @@ export type MusicStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'nosong';
 
 export interface Music {
   put(id: string): void;
+  /** Lift a record by hand (from the shelf or the platter); returns its disc. */
+  grab(id: string): THREE.Object3D | null;
+  /** Let go of a lifted record: on the gramophone, back on the shelf, or anywhere else (it goes back). */
+  drop(id: string, where: 'player' | 'shelf' | 'none'): void;
+  /** World position of the record seat on the platter. */
+  seatWorld(): THREE.Vector3 | null;
   toggle(): void;
   next(): void;
   takeOff(): void;
@@ -233,6 +239,47 @@ export function setupMusic(stage: Stage, gramophone: THREE.Object3D | undefined,
     else land();
   }
 
+  /** The record on the platter, lifted by hand: needle up, music stops. */
+  let lifted: { id: string; wasPlaying: boolean } | null = null;
+  function grab(id: string): THREE.Object3D | null {
+    const disc = shelf?.discs.get(id);
+    if (!disc) return null;
+    const i = flights.findIndex((f) => f.disc === disc);
+    if (i >= 0) flights.splice(i, 1);
+    if (current?.id === id) {
+      lifted = { id, wasPlaying: status === 'playing' || status === 'loading' };
+      landed = false;
+      if (status !== 'nosong') status = 'paused';
+      el.pause();
+      setCrackle(false);
+      changed();
+    }
+    stage.scene.attach(disc);
+    return disc;
+  }
+  function drop(id: string, where: 'player' | 'shelf' | 'none'): void {
+    const disc = shelf?.discs.get(id);
+    if (!disc) return;
+    if (current?.id === id) {
+      const was = lifted?.wasPlaying ?? false;
+      lifted = null;
+      if (where === 'shelf') {
+        takeOff();
+        return;
+      }
+      // back onto the platter: the needle goes down again if it was playing
+      fly(disc, toPlatter, () => {
+        if (current?.id !== id) return;
+        landed = true;
+        if (was) startSong();
+        else changed();
+      });
+      return;
+    }
+    if (where === 'player') put(id);
+    else fly(disc, toHome(id), () => {});
+  }
+
   function toggle(): void {
     if (!current) return;
     if (status === 'nosong') return;
@@ -379,6 +426,9 @@ export function setupMusic(stage: Stage, gramophone: THREE.Object3D | undefined,
 
   return {
     put,
+    grab,
+    drop,
+    seatWorld: () => (player ? player.pivot.localToWorld(player.seat.clone()) : null),
     toggle,
     next,
     takeOff,

@@ -204,6 +204,9 @@ export function setupInteract(d: InteractDeps): Interact {
       caption.appendChild(list);
     } else if (zoomed === 'records' || zoomed === 'gramophone') {
       const cur = music.current();
+      const hint = document.createElement('p');
+      hint.className = 'zoomcap__note zoomcap__hint';
+      hint.textContent = cur && zoomed === 'gramophone' ? t().ui.dragBackHint : t().ui.dragRecordHint;
       if (cur) {
         const st = music.status();
         const line = document.createElement('p');
@@ -212,8 +215,11 @@ export function setupInteract(d: InteractDeps): Interact {
           st === 'nosong' ? `${cur.artist} · ${cur.title}: ${t().ui.noSong}` : st === 'loading' ? t().ui.loadingRecord : `${t().ui.nowPlaying}: ${cur.title} · ${cur.artist}`;
         caption.appendChild(line);
       }
+      caption.appendChild(hint);
+      // For the keyboard only (records are dragged with the mouse or a finger):
+      // hidden until one of them gets focus.
       const list = document.createElement('div');
-      list.className = 'zoomcap__chips zoomcap__chips--records';
+      list.className = 'zoomcap__chips zoomcap__chips--records kbd-only';
       list.setAttribute('aria-label', t().ui.recordsLabel);
       list.setAttribute('role', 'group');
       for (const r of RECORDS) {
@@ -228,8 +234,7 @@ export function setupInteract(d: InteractDeps): Interact {
       }
       caption.appendChild(list);
       if (zoomed === 'gramophone' && cur) {
-        btn(t().ui.nextRecord, () => music.next());
-        btn(t().ui.liftNeedle, () => music.takeOff());
+        btn(t().ui.liftNeedle, () => music.takeOff(), 'kbd-only');
       }
     } else if (zoomed === 'logbook') {
       const list = document.createElement('div');
@@ -325,6 +330,7 @@ export function setupInteract(d: InteractDeps): Interact {
     stage.override = pose;
     stage.lookTarget.set(0, 0);
     html.classList.add('is-zoomed');
+    html.classList.toggle('is-record-zoom', id === 'records' || id === 'gramophone');
     if (!fromHash) history.replaceState(history.state, '', `#/${id}`);
     renderBar();
     renderCaption();
@@ -340,7 +346,7 @@ export function setupInteract(d: InteractDeps): Interact {
     if (hold.active) hold.stop();
     if (computers.active()) computers.close();
     stage.override = null;
-    html.classList.remove('is-zoomed');
+    html.classList.remove('is-zoomed', 'is-record-zoom');
     if (!fromHash) history.replaceState(history.state, '', `${location.pathname}${location.search}#${STOPS[d.activeStop()].id}`);
     closeOverlay();
     renderBar();
@@ -420,11 +426,22 @@ export function setupInteract(d: InteractDeps): Interact {
   let strumLastX = 0;
   canvas.style.touchAction = 'pan-y';
   canvas.addEventListener('pointerdown', (e) => {
+    // a record (on the shelf or on the platter): pick it up and drag it
+    const recHit = recordAt(e.clientX, e.clientY);
+    if (recHit) {
+      recDrag = { id: recHit, pointerId: e.pointerId, x: e.clientX, y: e.clientY, disc: null };
+      canvas.setPointerCapture(e.pointerId);
+      return;
+    }
     down = { x: e.clientX, y: e.clientY, t: performance.now(), yaw: stage.lookTarget.x, pitch: stage.lookTarget.y, id: e.pointerId };
     dragging = false;
     strumLastX = e.clientX;
   });
   window.addEventListener('pointermove', (e) => {
+    if (recDrag && e.pointerId === recDrag.pointerId) {
+      moveRecord(e);
+      return;
+    }
     if (down && e.pointerId === down.id) {
       const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (!dragging && Math.hypot(dx, dy) > 6) {
@@ -451,6 +468,10 @@ export function setupInteract(d: InteractDeps): Interact {
     if (e.pointerType === 'mouse') hover(e.clientX, e.clientY);
   });
   const release = (e: PointerEvent) => {
+    if (recDrag && e.pointerId === recDrag.pointerId) {
+      dropRecord(e);
+      return;
+    }
     if (!down || e.pointerId !== down.id) return;
     const wasDrag = dragging;
     down = null;
@@ -467,14 +488,124 @@ export function setupInteract(d: InteractDeps): Interact {
     if (slot && slot !== zoomed && slotById.get(slot)?.zoomable) zoom(slot);
   });
 
+  // ── Dragging records between the shelf and the gramophone ──
+  let recDrag: { id: string; pointerId: number; x: number; y: number; disc: THREE.Object3D | null } | null = null;
+  const dragPlane = new THREE.Plane();
+  const dragHit = new THREE.Vector3();
+  const upright = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0));
+  /** The record under the pointer, if records can be handled from here (the Bartın stop). */
+  function recordAt(x: number, y: number): string | null {
+    if (zoomed && zoomed !== 'records' && zoomed !== 'gramophone') return null;
+    if (!zoomed && STOPS[d.activeStop()]?.id !== 'intro') return null;
+    const { slot, hit } = pick(x, y);
+    if (!hit || (slot !== 'records' && slot !== 'gramophone')) return null;
+    const r = findUp(hit.object, (o) => !!o.userData.record);
+    if (r) return r.userData.record as string;
+    // the spindle or platter under the record count as the record too
+    const cur = music.current();
+    if (slot === 'gramophone' && cur && findUp(hit.object, (o) => o.name === 'platter-pivot')) return cur.id;
+    return null;
+  }
+  /** A view with both the shelf and the gramophone, for carrying a record across. */
+  function benchPose(): { pos: THREE.Vector3; target: THREE.Vector3 } | null {
+    const box = new THREE.Box3();
+    for (const id of ['records', 'gramophone']) {
+      const o = d.objects.get(id);
+      o?.updateMatrixWorld(true);
+      o?.traverse((m) => {
+        if ((m as THREE.Mesh).isMesh && m.visible && !m.userData.record) box.expandByObject(m, false);
+      });
+    }
+    if (box.isEmpty()) return null;
+    const c = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const tanV = Math.tan(THREE.MathUtils.degToRad(stage.camera.fov) / 2);
+    const dist = Math.max(size.y / (2 * tanV), size.x / (2 * tanV * stage.camera.aspect)) * 1.35 + size.z / 2;
+    return { pos: new THREE.Vector3(c.x, c.y + dist * 0.3, c.z + dist), target: c };
+  }
+  function placeDragged(e: PointerEvent): void {
+    if (!recDrag?.disc) return;
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, stage.camera);
+    if (!ray.ray.intersectPlane(dragPlane, dragHit)) return;
+    dragHit.y = Math.max(dragHit.y, 0.25);
+    const disc = recDrag.disc;
+    disc.position.lerp(dragHit, 0.6);
+    disc.quaternion.slerp(upright, 0.3);
+    disc.scale.setScalar(disc.scale.x + (1 - disc.scale.x) * 0.3);
+    const where = dropTarget(disc.position);
+    canvas.style.cursor = 'grabbing';
+    html.classList.toggle('is-over-player', where === 'player');
+  }
+  function moveRecord(e: PointerEvent): void {
+    if (!recDrag) return;
+    if (!recDrag.disc) {
+      if (Math.hypot(e.clientX - recDrag.x, e.clientY - recDrag.y) < 6) return;
+      // start carrying: lift the record and step back so both ends are in view
+      const disc = music.grab(recDrag.id);
+      if (!disc) {
+        recDrag = null;
+        return;
+      }
+      recDrag.disc = disc;
+      play('paper');
+      if (!zoomed) zoom('records');
+      const bench = benchPose();
+      if (bench) stage.override = bench;
+      // carry it in a plane just in front of the shelf and the gramophone
+      const seat = music.seatWorld();
+      const z = (seat?.z ?? -2.7) + 0.12;
+      dragPlane.set(new THREE.Vector3(0, 0, 1), -z);
+      html.classList.add('is-carrying');
+    }
+    placeDragged(e);
+  }
+  function dropTarget(p: THREE.Vector3): 'player' | 'shelf' | 'none' {
+    const seat = music.seatWorld();
+    if (seat && Math.hypot(p.x - seat.x, p.y - seat.y) < 0.3) return 'player';
+    const shelf = d.objects.get('records');
+    if (shelf) {
+      const b = new THREE.Box3().setFromObject(shelf).expandByScalar(0.18);
+      if (p.x > b.min.x && p.x < b.max.x && p.y > b.min.y && p.y < b.max.y) return 'shelf';
+    }
+    return 'none';
+  }
+  function dropRecord(e: PointerEvent): void {
+    const drag = recDrag!;
+    recDrag = null;
+    html.classList.remove('is-carrying', 'is-over-player');
+    canvas.style.cursor = '';
+    if (!drag.disc) {
+      // a plain tap on a record: the usual click behaviour (zoom in, a hint)
+      if (e.type === 'pointerup') tap(e.clientX, e.clientY);
+      return;
+    }
+    const where = dropTarget(drag.disc.position);
+    music.drop(drag.id, where);
+    if (where === 'player') {
+      if (zoomed !== 'gramophone') zoom('gramophone');
+      else {
+        const pose = poseFor('gramophone');
+        if (pose) stage.override = pose;
+      }
+    } else if (where === 'shelf' && zoomed !== 'records') {
+      zoom('records');
+    } else if (zoomed) {
+      const pose = poseFor(zoomed);
+      if (pose) stage.override = pose;
+    }
+  }
+
   let hoverQueued = false;
   function hover(x: number, y: number): void {
     if (hoverQueued) return;
     hoverQueued = true;
     requestAnimationFrame(() => {
       hoverQueued = false;
+      if (recDrag) return;
       const { slot } = pick(x, y);
-      canvas.style.cursor = slot ? 'pointer' : 'grab';
+      canvas.style.cursor = recordAt(x, y) ? 'grab' : slot ? 'pointer' : 'grab';
     });
   }
 
@@ -700,10 +831,9 @@ export function setupInteract(d: InteractDeps): Interact {
   }
 
   const ACTIONS: Record<string, ((hit: THREE.Intersection | null) => void) | undefined> = {
-    records: (hit) => {
-      if (arrived || !hit) return;
-      const r = findUp(hit.object, (o) => !!o.userData.record);
-      if (r) putRecord(r.userData.record as string);
+    records: () => {
+      // records are carried by dragging (see moveRecord); a click only shows the hint
+      if (!arrived) play('paper');
     },
     gramophone: () => {
       if (arrived) return;

@@ -123,3 +123,27 @@
   .zoomcap__chip--record span { display: none; }
   .zoomcap__chip--record img { width: 34px; height: 34px; }
 }
+
+/* Keyboard-only controls: records are carried by dragging. These appear when tabbed to. */
+.kbd-only:not(:focus):not(:focus-within) {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0 !important;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0 !important;
+}
+.zoomcap__hint {
+  color: rgba(255, 217, 166, 0.85);
+}
+/* fingers drag records instead of scrolling the page here */
+.is-record-zoom #scene {
+  touch-action: none;
+}
+.is-carrying,
+.is-carrying * {
+  cursor: grabbing !important;
+}

@@ -136,3 +136,6 @@
 - Şarkı bitince sıradaki plak konuyor. Şarkı dosyası olmayan plaklar atlanıyor; dosya yoksa tarayıcının `error` olayı yakalanıp plak "henüz şarkısı yok" olarak işaretleniyor.
 - Media Session'da play ve pause ayrı işleniyor. İlk sürümde ikisi de aç/kapa yapıyordu; tarayıcı zaten çalarken "play" gönderince müzik duruyordu.
 - Header'da "now playing" çalar var. Telefonda header'a sığmadığı için header'ın altında, solda küçük bir düğme olarak duruyor. Kaskı çıkarma düğmesi telefonda bunun altına kaydırıldı.
+- Plak alma ve geri koyma sürükle-bırakla yapılıyor (Kerem'in isteği). Plak sürüklenirken duvara paralel, gramofonun hemen önündeki bir düzlemde taşınıyor. Kamera, raf ve gramofon birlikte görünecek şekilde geri çekiliyor. Bırakma hedefleri: tablaya 30 cm'den yakınsa gramofon; rafın 18 cm genişletilmiş kutusunun içindeyse raf; ikisi de değilse plak geldiği yere dönüyor. Tablanın mili ve tablanın kendisi de "plak" sayılıyor; ortadan tutulabilsin diye.
+- Tıklamayla plak koyan düğmeler klavye erişilebilirliği için kaldırılmadı; görsel olarak gizli, Tab ile odaklanınca görünüyorlar. Caption'daki "Next record" düğmesi kaldırıldı (header'daki çalarda duruyor).
+- Telefonda gramofon ve raf yakın planındayken canvas'ın `touch-action`'ı `none` yapılıyor; parmakla sürüklemek sayfayı kaydırmasın diye.

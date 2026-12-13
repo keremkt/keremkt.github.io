@@ -49,11 +49,12 @@ Faydalı adresler:
 - **Akor kâğıdı** Am–F–C–G'yi çalıyor.
 - **Gramofon ve plaklar** (`src/music.ts`, `src/objects/records.ts`, `src/content/records.ts`):
   - Bartın duvarında küçük bir dolabın üstünde gramofon, yanındaki rafta 4 plak. Kılıfların ön yüzü `public/musics/covers/` içindeki resimler; plağın kâğıt etiketinde de aynı resim var.
-  - Rafa yaklaşıp bir plağa tıklayınca (ya da alttaki kapak düğmelerinden birine basınca) plak raftan uçup gramofona iniyor, tabla dönmeye başlıyor, iğne sesi ve hafif cızırtıyla şarkı çalıyor. Kamera da gramofona geçiyor.
+  - Plaklar sürükle-bırakla taşınıyor (fare ya da parmakla). Raftaki bir plağı tutup sürükleyince kamera geri çekiliyor, raf ve gramofon birlikte görünüyor. Plağı gramofonun üstüne bırakınca tablaya oturuyor, tabla dönmeye başlıyor, iğne sesi ve hafif cızırtıyla şarkı çalıyor. Tabladaki plağı tutunca müzik duruyor; rafa bırakırsan plak kalkıyor, başka bir yere bırakırsan tablaya geri dönüp kaldığı yerden çalıyor. Boşluğa bırakılan raf plağı rafına geri dönüyor. Plağa sadece tıklamak bir şey yapmıyor; altta "Drag a record onto the gramophone" ipucu çıkıyor.
+  - Klavyeyle gezenler için plak düğmeleri ve "Take the record off" hâlâ var ama gizli; Tab ile üstlerine gelince görünüyorlar.
   - Müzik siteyi gezerken çalmaya devam ediyor. Header'da küçük bir çalar beliriyor: dönen plak simgesi (tıklayınca gramofona götürür), duraklat/çal, sonraki plak. Telefonda sadece plak simgesi ve duraklat/çal var, header'ın altında duruyor.
   - Şarkı bitince sıradaki plak kendiliğinden konuyor. "Take the record off" plağı rafa geri koyar. Telefonun kilit ekranı ve klavyedeki medya tuşları da çalışıyor (Media Session).
   - Plak koymak sesi açıyor; "Sound off" müziği de duraklatıyor, ses tekrar açılınca kaldığı yerden devam ediyor. Kask takılıyken müzik de boğuklaşıyor.
-  - **John Mayer plağının şarkısı yok:** `public/musics/` içinde 3 şarkı, `covers/` içinde 4 kapak vardı. Plak rafta duruyor; konunca "This record has no song yet" diyor. `public/musics/John Mayer - Where the Light Is.mp3` adıyla bir dosya eklersen çalar. Yeni plak eklemek ya da adını değiştirmek için `src/content/records.ts`.
+  - Dört plak da çalıyor (John Mayer – In Your Atmosphere sonradan eklendi). Şarkı dosyası eksik bir plak konursa "This record has no song yet" diyor. Yeni plak eklemek ya da adını değiştirmek için `src/content/records.ts`.
 - **Yamaç paraşütü** (`src/tools/wing-tool.ts`):
   - "Fly the wing" ile kanat tavandan iner, yerde şişer ve önünde yaklaşık 45° yukarıda uçar. Rüzgâr pencereden gelir.
   - Esintiler kanadı yana iter. Fareyi sağa sola oynatarak (A/D, telefonda ekranın bir yarısına basılı tutarak) frenlerle geri getirirsin. Fazla yatarsa kanat çöker; "Inflate" ile yeniden şişer.

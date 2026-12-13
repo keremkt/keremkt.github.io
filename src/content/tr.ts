@@ -65,6 +65,8 @@ const tr: Content = {
     stickRim: 'Jant vuruşu (D / K)',
     putBack: 'Yerine koy',
     sip: 'Bir yudum al',
+    dragRecordHint: 'Bir plağı sürükleyip gramofona bırak',
+    dragBackHint: 'Kaldırmak için plağı rafa geri sürükle',
     recordsLabel: 'Raftaki plaklar',
     putOnRecord: '{title} plağını koy',
     nowPlaying: 'Şimdi çalıyor',

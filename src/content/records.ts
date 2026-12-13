@@ -45,9 +45,8 @@ export const RECORDS: RecordDef[] = [
   {
     id: 'john-mayer',
     artist: 'John Mayer',
-    title: 'Where the Light Is',
-    // No song file yet: add one with this name to make the record play.
-    song: 'musics/John Mayer - Where the Light Is.mp3',
+    title: 'In Your Atmosphere',
+    song: 'musics/John Mayer - In Your Atmosphere.mp3',
     cover: 'musics/covers/john-mayer.avif',
     label: '#d9b25a',
   },

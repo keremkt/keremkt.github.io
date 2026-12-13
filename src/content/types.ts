@@ -69,6 +69,8 @@ export interface Content {
     sticksHintTouch: string;
     pickSticks: string;
     recordsLabel: string;
+    dragRecordHint: string;
+    dragBackHint: string;
     putOnRecord: string;
     nowPlaying: string;
     playMusic: string;
