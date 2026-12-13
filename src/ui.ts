@@ -35,7 +35,13 @@ export function renderStopTexts(sections: HTMLElement[]): void {
   sections.forEach((section) => {
     const id = section.dataset.stop as StopId;
     const doc = section.querySelector<HTMLElement>('.doc')!;
-    doc.innerHTML = `<div class="doc__inner">${c.stops[id].html}</div>`;
+    const d = c.stops[id].doc;
+    const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const label = d?.label ? `<div class="doc__label" aria-hidden="true">${esc(d.label)}</div>` : '';
+    const meta = d?.meta?.length
+      ? `<div class="doc__meta" aria-hidden="true">${d.meta.map((m) => `<span>${esc(m)}</span>`).join('')}</div>`
+      : '';
+    doc.innerHTML = `<div class="doc__inner">${label}<div class="doc__body">${c.stops[id].html}</div>${meta}</div>`;
     const h = doc.querySelector('h1, h2');
     if (h) h.id = `${id}-title`;
     const contact = doc.querySelector<HTMLElement>('[data-contact]');

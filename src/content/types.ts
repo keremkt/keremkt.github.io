@@ -23,6 +23,8 @@ export interface StopText {
   year: string;
   /** Trusted HTML for the document box. */
   html: string;
+  /** Decorative text printed on the period "document" (header line and small print). */
+  doc?: { label?: string; meta?: string[] };
 }
 
 export interface Content {

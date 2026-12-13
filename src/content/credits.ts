@@ -1,4 +1,4 @@
-/** 3D model credits (CC BY models must be attributed). Generated from assets-src/models/*/meta.json. */
+/** 3D model credits (CC BY models must be attributed). Generated from the meta.json files in assets-src/models. */
 export const MODEL_CREDITS = [
   {
     "name": "Fender Telecaster",

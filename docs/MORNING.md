@@ -8,6 +8,7 @@
 - Faz 2 (oda ve ışık): tamamlandı.
 - Faz 3 (kâğıt objeler ve geçici fotoğraflar): tamamlandı.
 - Faz 4 (fiziksel objeler): tamamlandı.
+- Faz 5 (belge stilleri): tamamlandı.
 
 ## TODO
 

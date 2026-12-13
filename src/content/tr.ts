@@ -38,18 +38,21 @@ const tr: Content = {
     code: {
       rail: 'İlk kod',
       year: '2018',
+      doc: { label: "kerem@hp-laptop: ~/ilk-kod", meta: ["$ python hello.py", "Hello, world!"] },
       html: `<h2>9. sınıf.</h2>
 <p>İlk kod satırlarımı yazdım ve bir şey yerine oturdu. O günden beri bilgisayarda bir şeyler yapıyorum.</p>`,
     },
     guitar: {
       rail: 'Gitar',
       year: '2018–2022',
+      doc: { label: "Am · F · C · G", meta: ["e|----7---5------|", "B|--8------8-----|"] },
       html: `<h2>Sonra gitar.</h2>
 <p>Lisede gitara tutuldum. Müzik hâlâ en büyük tutkum.</p>`,
     },
     ankara: {
       rail: 'Ankara',
       year: '2024',
+      doc: { label: "ANKARA ÜNİVERSİTESİ · ÖĞRENCİ KİMLİĞİ", meta: ["BÖTE · Bilgisayar ve Öğretim Teknolojileri Eğitimi", "2024'ten beri"] },
       html: `<h2>Sonra Ankara.</h2>
 <ul>
 <li><strong>2024:</strong> 19 yaşında, Ankara Üniversitesi'nde Bilgisayar ve Öğretim Teknolojileri Eğitimi okumak için Ankara'ya geldim.</li>
@@ -60,12 +63,14 @@ const tr: Content = {
     sky: {
       rail: 'Yamaç paraşütü',
       year: '2024',
+      doc: { label: "UÇUŞ DEFTERİ", meta: ["TARİH", "KALKIŞ", "SÜRE", "İRTİFA"] },
       html: `<h2>Sonra gökyüzü.</h2>
 <p>Ankara'nın denizi yok, ben de yukarı çıktım. Üniversitenin topluluğuyla yamaç paraşütüne başladım.</p>`,
     },
     lincoln: {
       rail: 'Lincoln, NH',
       year: '2025 yazı',
+      doc: { label: "MESAİ KARTI · RIVERWALK RESORT", meta: ["GİRİŞ 06:52", "ÇIKIŞ 15:04", "GİRİŞ 17:30", "ÇIKIŞ 23:11"] },
       html: `<h2>Sonra Amerika.</h2>
 <p>İlk yılın sonunda Work and Travel ile Lincoln, New Hampshire'a gittim. Housekeeping, busser, houseman, aşçı. Biraz her şeyi yaptım.</p>
 <p>Kazandığım her doların bir planı vardı: Avrupa.</p>`,
@@ -73,6 +78,7 @@ const tr: Content = {
     camera: {
       rail: 'Fotoğraf makinesi',
       year: '2026',
+      doc: { label: "FUJI ▸ RULO 01 ▸ 400", meta: ["12", "12A", "13", "13A"] },
       html: `<h2>Sonra bir fotoğraf makinesi.</h2>
 <p>Erasmus'tan önce bir fotoğraf makinesi aldım. Beni heyecanlandıran yeni hobiler denemek ve anılarımı saklamak istiyordum.</p>
 <p>İki ay sonra arkadaşlarımın düğün fotoğrafçısıydım.</p>`,
@@ -80,6 +86,7 @@ const tr: Content = {
     munster: {
       rail: 'Münster',
       year: 'Nisan 2026',
+      doc: { label: "BİNİŞ KARTI", meta: ["FMO → CDG · DBV · BRI · FCO · NAP · BCN → SDR", "KOLTUK 17C", "KAPI B4"] },
       html: `<h2>Sonra Münster.</h2>
 <p>Nisan 2026'da Erasmus için Almanya'da Münster'e gittim. Oradan Paris, Dubrovnik, Bari, Roma, Napoli, Barselona ve daha fazlası.</p>
 <p>Yeni sporlar da denedim: bouldering, tenis ve sörf. Hayatımın en güzel zamanıydı.</p>`,
@@ -87,12 +94,14 @@ const tr: Content = {
     surf: {
       rail: 'San Vicente',
       year: '2026 yazı',
+      doc: { label: "SAN VICENTE SÖRF KAMPI · 2026", meta: ["MED 06:12 · 3,4 m", "CEZİR 12:31 · 0,8 m", "MED 18:40 · 3,6 m"] },
       html: `<h2>Sonra okyanus.</h2>
 <p>Erasmus'un sonunda İspanya'da San Vicente'de bir sörf kampına gittim. Karadeniz'de doğdum, Atlantik'te dalga yakaladım. İnanılmazdı.</p>`,
     },
     now: {
       rail: 'Şimdi',
       year: 'Bugün',
+      doc: { label: "now.ts", meta: [] },
       html: `<h2>Şimdi.</h2>
 <p>Ankara'ya, evime döndüm ve yeniden yazılıma, özellikle mobil ve web programlamaya odaklandım. Hedefim: işimde gerçekten iyi olmak ve şimdiye kadar sahip olduğum özgürlüğü katlamak.</p>`,
     },

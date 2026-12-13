@@ -293,17 +293,39 @@ main {
   :root {
     --doc-w: auto;
   }
+  /* Small screens: only the active stop's document is shown, pinned to the
+     bottom of the screen; the 3D view is shifted up so the object stays
+     visible above it. Sections still give the page its scroll length. */
   .stop {
-    padding: 0 14px;
+    padding: 0;
   }
   .doc {
+    position: fixed;
+    left: 12px;
+    right: 12px;
     top: auto;
-    bottom: max(14px, env(safe-area-inset-bottom));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    margin: 0;
+    transform: translateY(14px);
+    max-height: 56svh;
+    overflow: auto;
+    border-radius: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease,
+      visibility 0s linear 0.35s;
+  }
+  .stop.is-active .doc {
+    opacity: 1;
+    visibility: visible;
     transform: none;
-    margin-top: 80vh;
+    transition-delay: 0s;
   }
   .stop:first-child .doc {
-    margin-top: 55vh;
+    margin-top: 0;
   }
   .rail {
     right: 8px;

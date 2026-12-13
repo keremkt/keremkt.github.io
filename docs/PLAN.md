@@ -50,8 +50,8 @@ Kurallar için `CLAUDE.md`'ye, içerik için `docs/STORY.md`'ye bak. Başladıkt
 
 ## Faz 5: Yazı kutularının belge stilleri
 
-- [ ] STORY.md'deki her durağın "Belge" alanına göre yazı kutusunu tasarla: kareli defter + el yazısı, terminal, akor/tab kâğıdı, öğrenci kimliği, uçuş defteri, isim kartı + mesai kartı, kontakt baskı, biniş kartı/tren bileti, sörf bilekliği/gelgit tablosu, modern kod editörü. Son durak (future) belge değil; sade ve aydınlık.
-- [ ] Metin her zaman okunaklı olsun; EN ve TR metinler sığsın; 375px genişlikte de düzgün dursun. El yazısı fontlarını sadece başlıklarda ve kısa yerlerde kullan.
+- [x] STORY.md'deki her durağın "Belge" alanına göre yazı kutusunu tasarla: kareli defter + el yazısı, terminal, akor/tab kâğıdı, öğrenci kimliği, uçuş defteri, isim kartı + mesai kartı, kontakt baskı, biniş kartı/tren bileti, sörf bilekliği/gelgit tablosu, modern kod editörü. Son durak (future) belge değil; sade ve aydınlık.
+- [x] Metin her zaman okunaklı olsun; EN ve TR metinler sığsın; 375px genişlikte de düzgün dursun. El yazısı fontlarını sadece başlıklarda ve kısa yerlerde kullan.
 
 ## Faz 6: Yakınlaştırma, etkileşimler ve ses
 

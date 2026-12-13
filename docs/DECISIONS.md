@@ -43,3 +43,6 @@
 - Faz 4: Sörf tahtası modeli soft-top oranlarına esnetildi ve malzemesi kodda çizilen köpük güverte + kaygan alt yüzle değiştirildi.
 - Faz 4: İlk yükleme 15 MB altında tutmak için HDR 512 px'e, kask %20'ye sadeleştirildi; ölçülen ilk yükleme ≈ 13,9 MB (sıkıştırmasız).
 - Faz 4: Gitar, Ankara, yamaç paraşütü, Lincoln, Münster ve sörf duraklarının kamera pozları yeni objelere göre yeniden kadrajlandı.
+- Faz 5: Belge kutularındaki dekoratif yazılar (terminal başlığı, biniş kartı, mesai kartı saatleri, gelgit tablosu vb.) `src/content/*.ts` içinde `doc.label` / `doc.meta` olarak duruyor; ekran okuyuculardan gizli (aria-hidden), asıl metin HTML'de.
+- Faz 5: El yazısı (Caveat) ve daktilo (Special Elite) fontları sadece başlık ve etiketlerde; gövde metni her zaman Inter veya JetBrains Mono.
+- Faz 5: Mobilde (≤899 px) yalnızca aktif durağın belgesi ekranın altına sabitleniyor ve duraklar arasında yumuşak geçişle değişiyor; sticky konumlama mobil tarayıcı çubuklarıyla tutarsızdı.

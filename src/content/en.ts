@@ -38,18 +38,21 @@ const en: Content = {
     code: {
       rail: 'First code',
       year: '2018',
+      doc: { label: "kerem@hp-laptop: ~/first-code", meta: ["$ python hello.py", "Hello, world!"] },
       html: `<h2>9th grade.</h2>
 <p>I wrote my first lines of code and something clicked. I've been building things on computers ever since.</p>`,
     },
     guitar: {
       rail: 'Guitar',
       year: '2018–2022',
+      doc: { label: "Am · F · C · G", meta: ["e|----7---5------|", "B|--8------8-----|"] },
       html: `<h2>Then the guitar.</h2>
 <p>In high school I fell for the guitar. Music is still my biggest passion.</p>`,
     },
     ankara: {
       rail: 'Ankara',
       year: '2024',
+      doc: { label: "ANKARA UNIVERSITY · STUDENT ID", meta: ["CEIT · Computer Education & Instructional Technology", "Since 2024"] },
       html: `<h2>Then Ankara.</h2>
 <ul>
 <li><strong>2024:</strong> Moved to Ankara at 19 to study Computer Education and Instructional Technology at Ankara University.</li>
@@ -60,12 +63,14 @@ const en: Content = {
     sky: {
       rail: 'Paragliding',
       year: '2024',
+      doc: { label: "FLIGHT LOG", meta: ["DATE", "LAUNCH", "TIME", "ALT."] },
       html: `<h2>Then the sky.</h2>
 <p>Ankara has no sea, so I went up instead. I started paragliding with the university club.</p>`,
     },
     lincoln: {
       rail: 'Lincoln, NH',
       year: 'Summer 2025',
+      doc: { label: "TIME CARD · RIVERWALK RESORT", meta: ["IN 06:52", "OUT 15:04", "IN 17:30", "OUT 23:11"] },
       html: `<h2>Then America.</h2>
 <p>After my first year, I went to Lincoln, New Hampshire on Work and Travel. Housekeeper, busser, houseman, cook. I did a bit of everything.</p>
 <p>Every dollar had a plan: Europe.</p>`,
@@ -73,6 +78,7 @@ const en: Content = {
     camera: {
       rail: 'Camera',
       year: '2026',
+      doc: { label: "FUJI ▸ ROLL 01 ▸ 400", meta: ["12", "12A", "13", "13A"] },
       html: `<h2>Then a camera.</h2>
 <p>Before Erasmus I bought a camera. I wanted new hobbies that excite me, and a way to keep my memories.</p>
 <p>Two months later, I was the photographer at my friends' wedding.</p>`,
@@ -80,6 +86,7 @@ const en: Content = {
     munster: {
       rail: 'Münster',
       year: 'April 2026',
+      doc: { label: "BOARDING PASS", meta: ["FMO → CDG · DBV · BRI · FCO · NAP · BCN → SDR", "SEAT 17C", "GATE B4"] },
       html: `<h2>Then Münster.</h2>
 <p>In April 2026 I moved to Münster, Germany for Erasmus. From there: Paris, Dubrovnik, Bari, Rome, Naples, Barcelona, and more.</p>
 <p>I tried new sports too: bouldering, tennis, and surfing. It was the best time of my life.</p>`,
@@ -87,12 +94,14 @@ const en: Content = {
     surf: {
       rail: 'San Vicente',
       year: 'Summer 2026',
+      doc: { label: "SAN VICENTE SURF CAMP · 2026", meta: ["HIGH 06:12 · 3.4 m", "LOW 12:31 · 0.8 m", "HIGH 18:40 · 3.6 m"] },
       html: `<h2>Then the ocean.</h2>
 <p>At the end of Erasmus I went to a surf camp in San Vicente, Spain. Born on the Black Sea, catching waves on the Atlantic. Unbelievable.</p>`,
     },
     now: {
       rail: 'Now',
       year: 'Now',
+      doc: { label: "now.ts", meta: [] },
       html: `<h2>Now.</h2>
 <p>I'm back home in Ankara, focused on software again, mainly mobile and web development. My goal: get really good at what I do, and turn the freedom I've had so far into much more of it.</p>`,
     },
