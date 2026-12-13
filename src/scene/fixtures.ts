@@ -9,10 +9,10 @@ import { pbrMaterial } from './assets';
  * slots in layout.ts so moving a slot moves its shelf too.
  */
 
-type WallId = 1 | 2 | 3 | 4;
+export type WallId = 1 | 2 | 3 | 4;
 
 /** Local wall frame → world: u along the wall (left→right seen from inside), y up, n out from the wall. */
-function wallPoint(wall: WallId, u: number, y: number, n: number): THREE.Vector3 {
+export function wallPoint(wall: WallId, u: number, y: number, n: number): THREE.Vector3 {
   switch (wall) {
     case 1: return new THREE.Vector3(u, y, -HALF_D + n);
     case 2: return new THREE.Vector3(HALF_W - n, y, u);
@@ -21,13 +21,13 @@ function wallPoint(wall: WallId, u: number, y: number, n: number): THREE.Vector3
   }
 }
 
-function slot(id: string) {
+export function slot(id: string) {
   const s = SLOTS.find((x) => x.id === id);
   if (!s) throw new Error(`slot ${id}`);
   return s;
 }
 
-function wallOf(id: string): WallId {
+export function wallOf(id: string): WallId {
   const r = slot(id).rotY;
   const eq = (a: number, b: number) => Math.abs(a - b) < 0.01;
   if (eq(r, WALL_ROT[2])) return 2;
@@ -37,7 +37,7 @@ function wallOf(id: string): WallId {
 }
 
 /** Position of a slot measured along its wall. */
-function along(id: string): number {
+export function along(id: string): number {
   const s = slot(id);
   const w = wallOf(id);
   return w === 1 ? s.pos[0] : w === 2 ? s.pos[2] : w === 3 ? -s.pos[0] : -s.pos[2];
@@ -103,8 +103,8 @@ export function createFixtures(): Fixtures {
 
   // ── Cork boards ──────────────────────────────────
   const boards: [string, number, number][] = [
-    ['chord-sheets', 0.92, 0.62],
-    ['student-id', 0.82, 0.58],
+    ['chord-sheets', 0.74, 0.5],
+    ['student-id', 0.6, 0.44],
     ['timecards', 0.34, 0.5],
   ];
   for (const [id, w, h] of boards) {

@@ -28,3 +28,11 @@
 - Masa duvar 4'e yaslı değil, köşede ve uzun kenarı duvar 4'e paralel; oturan kişi boş duvara/pencereye bakıyor. Duvar 4'e asılı hiçbir şey yok (sadece 3 boş çivi).
 - Şafak eğrisi: duvar 1–2 gece, duvar 3'te mavi saat, "now" durağında altın saatin başı (lamba hâlâ belirgin), boş duvarda tam gün doğumu.
 - Güneş fiziksel yönden bağımsız olarak batı penceresinden giriyor (oda pusulası hikâye için önemsiz).
+- Faz 3: Kâğıt objeler ortak bir yardımcıdan (`src/objects/paper.ts`) türüyor: kâğıt dokusu, sadece dışa doğru kıvrım/dalga (yüzeye gömülmesin), yumuşak temas gölgesi, raptiye/bant/mandal.
+- Faz 3: Avrupa haritası, Natural Earth (kamu malı) verisinden `scripts/render-map.mjs` ile çizildi; raptiye konumları `src/objects/map-data.ts`'e otomatik yazılıyor. Haritada rota dışında Ankara'ya beyaz "ev" raptiyesi kondu.
+- Faz 3: Öğrenci kimliği ve personel kartı uydurma tasarım; gerçek logo yok. Yüz yerine silüet kullanıldı, öğrenci numarası maskeli.
+- Faz 3: Eski laptop ekranı 2018 dönemine uygun Windows 10 + Python 3.6 IDLE görünümünde; `type(t)` ile harf harf yazma Faz 6'da tıklamaya bağlanacak.
+- Faz 3: Lincoln mesai kartları her işyeri için bir tane (Riverwalk Resort, Rhythm Tap & Grill, Pemi Public House); isim kartında "KEREM" ve Riverwalk Resort yazıyor. Saatler ve tarihler temsili.
+- Faz 3: Uçuş defteri satırları, biletlerdeki uçuş/tren numaraları temsili; gerçek bilgilerle `src/objects/logbook.ts` ve `tickets.ts` içinden değiştirilebilir.
+- Faz 3: Kâğıt yazıları için Caveat (el yazısı), JetBrains Mono, Special Elite (daktilo) fontları Fontsource ile site içinde barındırılıyor (OFL).
+- Faz 3: Mantar panolar gerçek ölçülü kâğıtlara göre küçültüldü (akor 0,74×0,5 m, kimlik 0,6×0,44 m).

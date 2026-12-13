@@ -9,6 +9,9 @@ import { createFixtures } from './scene/fixtures';
 import { createFurniture } from './scene/furniture';
 import { setMaxAnisotropy } from './scene/assets';
 import { createAllPlaceholders } from './objects/placeholders';
+import { createPaperObjects, PAPER_SLOTS } from './objects/paper-objects';
+import { setPaperAnisotropy } from './objects/paper';
+import { SLOTS } from './scene/layout';
 import { STOPS } from './scene/layout';
 import { LAST_STOP } from './scene/camera-path';
 import { readScrollProgress, scrollToStop } from './scroll';
@@ -55,7 +58,18 @@ const furniture = createFurniture();
 stage.scene.add(furniture.group);
 const lighting = createLighting();
 stage.scene.add(lighting.group);
-for (const p of createAllPlaceholders()) stage.scene.add(p);
+setPaperAnisotropy(Math.min(8, stage.renderer.capabilities.getMaxAnisotropy()));
+const paper = createPaperObjects(fixtures.shelfTop);
+stage.scene.add(paper.group);
+for (const p of createAllPlaceholders(PAPER_SLOTS)) stage.scene.add(p);
+// Temporary screen on the old-laptop placeholder until the model lands (phase 4).
+{
+  const s = SLOTS.find((x) => x.id === 'old-laptop')!;
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.19), paper.codeScreen.material);
+  scr.position.set(s.pos[0], s.pos[1] + 0.01, s.pos[2] + s.size[2] / 2 + 0.002);
+  scr.name = 'old-laptop-screen';
+  stage.scene.add(scr);
+}
 furniture.ready.then(() => lighting.attachLamp(furniture.bulb, furniture.bulbDir, furniture.bulbMaterial));
 const envReady = lighting.loadEnvironment(stage.renderer, stage.scene);
 
@@ -150,6 +164,6 @@ if (DEBUG)
   },
 };
 
-Promise.all([furniture.ready, envReady]).then(() => {
+Promise.all([furniture.ready, envReady, paper.ready]).then(() => {
   (window as unknown as { __kk: { ready: boolean } }).__kk.ready = true;
 });

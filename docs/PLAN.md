@@ -33,10 +33,10 @@ Kurallar için `CLAUDE.md`'ye, içerik için `docs/STORY.md`'ye bak. Başladıkt
 
 ## Faz 3: Kâğıt objeler ve geçici fotoğraflar
 
-- [ ] STORY.md'deki tüm kâğıt/düz objeleri düz geometri + CanvasTexture ile yap: fotoğraf çerçeveleri, isim kartı ve mesai kartları, akor kâğıtları, öğrenci kimliği ve yaka kartı, uçuş defteri, kontakt baskı, ipe mandallarla asılı baskılar, Avrupa haritası (raptiyeler ve kırmızı iple rota), tren biletleri ve biniş kartları, eski laptopun ekranındaki kod.
-- [ ] Kâğıtlar gerçekçi görünsün: hafif kıvrım, kenar gölgesi, kâğıt dokusu, raptiye/bant/mandal detayları.
-- [ ] Her fotoğraf alanına uygun, lisansı serbest geçici bir fotoğraf indir (ör. Paris için Paris, Bartın için Karadeniz kıyısı, Lincoln için White Mountains, Münster için Münster).
-- [ ] `public/photos/<durak>/<slot>.jpg` yapısını, `src/content/photos.ts` manifestini ve `docs/PHOTOS.md` listesini CLAUDE.md'de anlatıldığı gibi kur. Aynı isimle değiştirilen dosya sitede başka bir değişiklik gerekmeden görünsün.
+- [x] STORY.md'deki tüm kâğıt/düz objeleri düz geometri + CanvasTexture ile yap: fotoğraf çerçeveleri, isim kartı ve mesai kartları, akor kâğıtları, öğrenci kimliği ve yaka kartı, uçuş defteri, kontakt baskı, ipe mandallarla asılı baskılar, Avrupa haritası (raptiyeler ve kırmızı iple rota), tren biletleri ve biniş kartları, eski laptopun ekranındaki kod.
+- [x] Kâğıtlar gerçekçi görünsün: hafif kıvrım, kenar gölgesi, kâğıt dokusu, raptiye/bant/mandal detayları.
+- [x] Her fotoğraf alanına uygun, lisansı serbest geçici bir fotoğraf indir (ör. Paris için Paris, Bartın için Karadeniz kıyısı, Lincoln için White Mountains, Münster için Münster).
+- [x] `public/photos/<durak>/<slot>.jpg` yapısını, `src/content/photos.ts` manifestini ve `docs/PHOTOS.md` listesini CLAUDE.md'de anlatıldığı gibi kur. Aynı isimle değiştirilen dosya sitede başka bir değişiklik gerekmeden görünsün.
 
 ## Faz 4: Fiziksel objeler
 

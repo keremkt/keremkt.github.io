@@ -82,11 +82,11 @@ export const SLOTS: ObjectSlot[] = [
   { id: 'pebble-jar', stop: 'intro', zoomable: true, pos: [-1.75, 1.26, W1 + 0.15], rotY: WALL_ROT[1], size: [0.12, 0.17, 0.12] },
   { id: 'old-laptop', stop: 'code', zoomable: true, pos: [-0.1, 1.2, W1 + 0.2], rotY: WALL_ROT[1], size: [0.37, 0.24, 0.25] },
   { id: 'telecaster', stop: 'guitar', zoomable: true, pos: [2.15, 0.52, W1 + 0.25], rotY: WALL_ROT[1], size: [0.33, 1.0, 0.1] },
-  { id: 'chord-sheets', stop: 'guitar', zoomable: true, pos: [2.25, 1.72, W1 + 0.02], rotY: WALL_ROT[1], size: [0.9, 0.6, 0.03] },
+  { id: 'chord-sheets', stop: 'guitar', zoomable: true, pos: [2.25, 1.72, W1 + 0.02], rotY: WALL_ROT[1], size: [0.74, 0.5, 0.03] },
   { id: 'picks-capo', stop: 'guitar', zoomable: true, pos: [2.95, 1.2, W1 + 0.12], rotY: WALL_ROT[1], size: [0.2, 0.06, 0.1] },
 
   // ── Wall 2 ────────────────────────────────────────────
-  { id: 'student-id', stop: 'ankara', zoomable: true, pos: [W2 - 0.02, 1.62, -1.75], rotY: WALL_ROT[2], size: [0.8, 0.55, 0.03] },
+  { id: 'student-id', stop: 'ankara', zoomable: true, pos: [W2 - 0.02, 1.62, -1.75], rotY: WALL_ROT[2], size: [0.6, 0.44, 0.03] },
   { id: 'drums', stop: 'ankara', zoomable: true, pos: [W2 - 0.55, 0.45, -2.35], rotY: WALL_ROT[2] + 0.5, size: [0.4, 0.9, 0.4] },
   { id: 'wing', stop: 'sky', zoomable: true, pos: [W2 - 0.6, 2.55, 0.0], rotY: WALL_ROT[2], size: [2.4, 0.5, 0.9] },
   { id: 'helmet', stop: 'sky', zoomable: true, pos: [W2 - 0.14, 1.55, 0.55], rotY: WALL_ROT[2], size: [0.26, 0.22, 0.3] },
