@@ -1,0 +1,25 @@
+# Kararlar
+
+## Başlangıçta Kerem'in verdiği cevaplar (2026-12-13)
+
+- **Modeller:** Sketchfab kullanılabilir. Token `SKETCHFAB_API_TOKEN` ortam değişkeninde; hiçbir dosyaya yazılmaz, koda gömülmez, commit edilmez, ekrana yazdırılmaz. Sadece CC0 ve CC-BY indirilir; CC-BY yazarları credits'e eklenir. Sketchfab'de de iyi model yoksa Blender'da script ile modellenir ve ASSETS.md'de "TODO: daha iyi model" diye işaretlenir.
+- **Bartın durağı:** Zaman çizelgesinde yıl yok, sadece "Bartın".
+- **E-posta:** STORY.md'deki adres doğru.
+- **Öncelik:** Sırayı koru ve bütün fazları bitir; ama hiçbir şey gelişigüzel olmasın, kalite çıtası yüksek.
+- **Oda:** Sıcak kırık beyaz sıva duvarlar (gün doğumu ışığı duvarlarda net görünmeli). Pencereden genel bir gece şehir silueti. Ton ve his referansı: fka.dev.
+- **Fotoğraflar:** Hepsi geçici; Kerem sonra değiştirecek.
+- **Lincoln işyerleri:** Riverwalk Resort, Rhythm Tap & Grill, Pemi Public House. Logo kullanılmaz; sade, uydurma tasarım. İsim kartında "KEREM" ve Riverwalk Resort; panoda her işyeri için bir delgili mesai kartı.
+
+## Claude'un kararları
+
+- Commit'ler mevcut `master` dalına atılır.
+- Ekran görüntüleri Playwright + sistemdeki Chrome (GPU açık) ile alınır.
+- Fontlar self-host edilir ve Türkçe karakter (ş, ğ, ı, İ) desteği olanlardan seçilir.
+- Final kuş bakışı sahnede tavan gizlenir.
+- Sesler önce `public/sounds/` altındaki dosyaya bakar, yoksa Web Audio ile sentezlenir.
+- Oda ölçüsü 7 m × 6 m × 3 m. Duvar 1 kuzey (kamera başta buna bakar), duvar 2 doğu, duvar 3 güney, duvar 4 batı (pencere). Masa güneybatı köşesinde. Tüm konumlar `src/scene/layout.ts` içinde.
+- Kamera yolu kaydırmayı "durak" biriminde okur (0 = intro, 10 = future, 11 = tepeden görünüm). Duvar değiştirirken `x.5` ara noktalarında oda ortasına çekilir. Duraklarda kamera kısa bir süre durur (dwell), aralarda yumuşak geçiş yapar.
+- Yazı kutusu masaüstünde solda, mobilde altta; kamera projeksiyonu `setViewOffset` ile kaydırılarak obje boş alana yerleştirilir (zoom ve finalde ortalanır).
+- Sahne/three.js `THREE.Timer` kullanıyor (Clock kullanımdan kalktı); three r187'de PCFSoftShadowMap kaldırıldığı için PCFShadowMap + shadow.radius kullanılır.
+- Ekran görüntüleri entegre GPU (Intel Arc, ANGLE D3D11) ile headless Chrome'da alınır: `npm run shots -- <önek>`.
+- Ses tercihi her ziyarette kapalı başlar (kaydedilmez); dil tercihi localStorage'da saklanır.

@@ -1,0 +1,40 @@
+/* Document boxes. Phase 1: one neutral style; per-stop styles come in phase 5. */
+.doc__inner {
+  background: rgba(22, 20, 18, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(243, 236, 226, 0.1);
+  border-radius: 10px;
+  padding: 22px 24px;
+  font-size: 16px;
+  line-height: 1.55;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.doc h1,
+.doc h2 {
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.doc h1 { font-size: 30px; }
+.doc h2 { font-size: 24px; }
+.doc p { margin: 0 0 10px; }
+.doc p:last-child { margin-bottom: 0; }
+.doc ul { margin: 0; padding-left: 18px; }
+.doc li { margin-bottom: 6px; }
+.doc .hint { color: var(--ink-dim); font-size: 14px; }
+.contact__list {
+  list-style: none;
+  padding: 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.contact__link {
+  color: inherit;
+}
+.contact__addr {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 8px !important;
+}

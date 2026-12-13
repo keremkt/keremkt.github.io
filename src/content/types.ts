@@ -1,0 +1,55 @@
+export const STOP_IDS = [
+  'intro',
+  'code',
+  'guitar',
+  'ankara',
+  'sky',
+  'lincoln',
+  'camera',
+  'munster',
+  'surf',
+  'now',
+  'future',
+] as const;
+
+export type StopId = (typeof STOP_IDS)[number];
+
+export type Lang = 'en' | 'tr';
+
+export interface StopText {
+  /** Short label for the timeline rail. */
+  rail: string;
+  /** Year shown on the rail (empty = none). */
+  year: string;
+  /** Trusted HTML for the document box. */
+  html: string;
+}
+
+export interface Content {
+  meta: {
+    title: string;
+    description: string;
+  };
+  ui: {
+    soundOn: string;
+    soundOff: string;
+    soundOnAria: string;
+    soundOffAria: string;
+    langAria: string;
+    skip: string;
+    timelineAria: string;
+    loading: string[];
+    loadingAria: string;
+    enter: string;
+    zoomBarAria: string;
+    zoomSelect: string;
+    done: string;
+    doneAria: string;
+    emailLabel: string;
+    dragHint: string;
+    zoomHint: string;
+  };
+  stops: Record<StopId, StopText>;
+  /** Labels for zoomable objects, keyed by object id. */
+  objects: Record<string, string>;
+}

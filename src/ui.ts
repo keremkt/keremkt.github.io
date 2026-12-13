@@ -1,0 +1,149 @@
+import { STOP_IDS, type StopId } from './content/types';
+import { getLang, t } from './i18n';
+
+export const LINKS = {
+  github: 'https://github.com/keremkt',
+  instagram: 'https://instagram.com/keremktas',
+  linkedin: 'https://www.linkedin.com/in/kerem-karatas/',
+};
+
+/** The address is assembled at runtime so it never appears in the HTML. */
+function email(): string {
+  const user = ['kerem', 'karatas', '888'].join('');
+  const host = ['gmail', 'com'].join('.');
+  return `${user}@${host}`;
+}
+
+export function buildStops(main: HTMLElement): HTMLElement[] {
+  main.innerHTML = '';
+  return STOP_IDS.map((id) => {
+    const section = document.createElement('section');
+    section.className = `stop stop--${id}`;
+    section.id = id;
+    section.dataset.stop = id;
+    section.setAttribute('aria-labelledby', `${id}-title`);
+    const doc = document.createElement('article');
+    doc.className = `doc doc--${id}`;
+    section.appendChild(doc);
+    main.appendChild(section);
+    return section;
+  });
+}
+
+export function renderStopTexts(sections: HTMLElement[]): void {
+  const c = t();
+  sections.forEach((section) => {
+    const id = section.dataset.stop as StopId;
+    const doc = section.querySelector<HTMLElement>('.doc')!;
+    doc.innerHTML = `<div class="doc__inner">${c.stops[id].html}</div>`;
+    const h = doc.querySelector('h1, h2');
+    if (h) h.id = `${id}-title`;
+    const contact = doc.querySelector<HTMLElement>('[data-contact]');
+    if (contact) renderContact(contact);
+  });
+}
+
+function renderContact(el: HTMLElement): void {
+  const c = t();
+  const mail = email();
+  el.innerHTML = '';
+  const items: [string, string, string][] = [
+    ['GitHub', LINKS.github, 'github'],
+    ['Instagram', LINKS.instagram, 'instagram'],
+    ['LinkedIn', LINKS.linkedin, 'linkedin'],
+  ];
+  const list = document.createElement('ul');
+  list.className = 'contact__list';
+  for (const [label, href, key] of items) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener me';
+    a.className = `contact__link contact__link--${key}`;
+    a.textContent = label;
+    li.appendChild(a);
+    list.appendChild(li);
+  }
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = `mailto:${mail}`;
+  a.className = 'contact__link contact__link--email';
+  a.textContent = c.ui.emailLabel;
+  a.title = mail;
+  li.appendChild(a);
+  list.appendChild(li);
+  el.appendChild(list);
+  const addr = document.createElement('p');
+  addr.className = 'contact__addr';
+  addr.textContent = mail;
+  el.appendChild(addr);
+}
+
+export function buildRail(nav: HTMLElement, onSelect: (i: number) => void): HTMLAnchorElement[] {
+  nav.innerHTML = '';
+  const ol = document.createElement('ol');
+  const links = STOP_IDS.map((id, i) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = `#${id}`;
+    a.className = 'rail__item';
+    a.dataset.index = String(i);
+    a.innerHTML = '<span class="rail__dot" aria-hidden="true"></span><span class="rail__year"></span><span class="rail__name"></span>';
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      onSelect(i);
+    });
+    li.appendChild(a);
+    ol.appendChild(li);
+    return a;
+  });
+  nav.appendChild(ol);
+  return links;
+}
+
+export function renderRail(nav: HTMLElement, links: HTMLAnchorElement[]): void {
+  const c = t();
+  nav.setAttribute('aria-label', c.ui.timelineAria);
+  links.forEach((a, i) => {
+    const s = c.stops[STOP_IDS[i]];
+    a.querySelector('.rail__year')!.textContent = s.year;
+    a.querySelector('.rail__name')!.textContent = s.rail;
+    a.setAttribute('aria-label', s.year ? `${s.rail}, ${s.year}` : s.rail);
+  });
+}
+
+export function setActiveRail(links: HTMLAnchorElement[], active: number): void {
+  links.forEach((a, i) => {
+    const on = i === active;
+    a.classList.toggle('is-active', on);
+    a.classList.toggle('is-past', i < active);
+    if (on) a.setAttribute('aria-current', 'step');
+    else a.removeAttribute('aria-current');
+  });
+}
+
+export function renderChrome(soundOn: boolean): void {
+  const c = t();
+  const lang = getLang();
+  document.documentElement.lang = lang;
+  document.title = c.meta.title;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', c.meta.description);
+  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n as keyof typeof c.ui;
+    const val = c.ui[key];
+    if (typeof val === 'string') el.textContent = val;
+  });
+  const langBtn = document.getElementById('lang-toggle')!;
+  langBtn.innerHTML = `<span class="${lang === 'en' ? 'is-on' : ''}">EN</span><span class="sep">/</span><span class="${lang === 'tr' ? 'is-on' : ''}">TR</span>`;
+  langBtn.setAttribute('aria-label', c.ui.langAria);
+  renderSoundButton(soundOn);
+}
+
+export function renderSoundButton(on: boolean): void {
+  const c = t();
+  const btn = document.getElementById('sound-toggle')!;
+  btn.innerHTML = `<span class="sound-icon ${on ? 'is-on' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>${on ? c.ui.soundOn : c.ui.soundOff}</span>`;
+  btn.setAttribute('aria-pressed', String(on));
+  btn.setAttribute('aria-label', on ? c.ui.soundOnAria : c.ui.soundOffAria);
+}
