@@ -353,3 +353,96 @@ main {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ── Loading screen ────────────────────────────────── */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 42%, #1a1612 0%, #0d0c0b 55%, #080706 100%);
+  color: var(--ink);
+  transition: opacity 0.9s ease, visibility 0s linear 0.9s;
+}
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+.loader__inner {
+  width: min(320px, 78vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.loader__lamp {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #3a2f24;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+.loader__glow {
+  position: absolute;
+  inset: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 217, 166, 0.35) 0%, rgba(255, 217, 166, 0) 65%);
+  opacity: 0.15;
+  animation: loader-breathe 2.4s ease-in-out infinite;
+}
+.loader.is-done .loader__lamp {
+  background: #ffe7c2;
+  box-shadow: 0 0 24px 6px rgba(255, 217, 166, 0.7);
+}
+.loader.is-done .loader__glow {
+  opacity: 1;
+  animation: none;
+}
+@keyframes loader-breathe {
+  50% { opacity: 0.45; }
+}
+.loader__name {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 15px;
+}
+.loader__bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(243, 236, 226, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.loader__fill {
+  display: block;
+  height: 100%;
+  background: var(--warm);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.loader__text {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.loader__msg {
+  transition: opacity 0.2s ease;
+}
+.loader__msg.is-out {
+  opacity: 0;
+}
+.loader__pct {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader__glow { animation: none; }
+  .loader { transition: none; }
+}

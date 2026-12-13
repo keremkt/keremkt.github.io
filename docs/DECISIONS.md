@@ -56,3 +56,11 @@
 - Sesler tamamen sentez (Karplus-Strong gitar, gürültü tabanlı trampet/rüzgâr/dalga, metalik bozuk para, deklanşör). `public/sounds/` + `SOUND_FILES` ile kayıtla değiştirilir.
 - Tebeşir torbası modeli yakın planda kötü göründüğü için kodla yeniden yapıldı; tırmanış ayakkabısı tabanı yere oturacak şekilde döndürüldü, ikinci tek yana devrik.
 - Ayakkabı modeli tabanı düz olacak şekilde X'te 0.35 rad döndürüldü.
+
+## Faz 7
+- Yükleme ekranı: gerçek LoadingManager yüzdesi (geri gitmez); indirmeler bittikten sonra yerleştirme için %96'ya kadar yavaşça ilerler. Bitince lamba hafifçe titreyerek yanar ve pozlama 2.2 sn'de açılır.
+- "Enter the room" düğmesi kullanılmadı; fka.dev gibi yükleme bitince oda kendiliğinden beliriyor.
+- Finalde tavan, ray spotları ve tavana asılı paraşüt kanadı tepeden görünümde gizleniyor (kesit görünümü mantığı), böylece duvar 2 kapanmıyor.
+- Finalde görünüm kaydırması kalıyor: oda son belgenin yanında duruyor, altında değil. Dikey ekranlarda kamera en-boy oranına göre daha yükseğe çıkıyor.
+- CC BY model yazarları son duraktaki iletişim bağlantılarının altında, açılır "Credits" bölümünde listeleniyor.
+- "Skip to contact" son durağa kaydırıp odağı ilk iletişim bağlantısına veriyor.

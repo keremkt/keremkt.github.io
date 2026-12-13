@@ -43,6 +43,7 @@ export interface Lighting {
   group: THREE.Group;
   setDawn(d: number): void;
   setLampOn(on: boolean): void;
+  ceilingParts: THREE.Object3D[];
   lampOn: boolean;
   /** Called once the furniture is loaded and the bulb position is known. */
   attachLamp(bulb: THREE.Vector3, dir: THREE.Vector3, bulbMat: THREE.MeshStandardMaterial | null): void;
@@ -87,6 +88,8 @@ export function createLighting(): Lighting {
 
   // ── Ceiling track spots aimed at each memory ──────
   const trackLights: THREE.SpotLight[] = [];
+  /** Ceiling-mounted meshes, hidden with the ceiling in the view from above. */
+  const ceilingParts: THREE.Object3D[] = [];
   const railGeos: THREE.BufferGeometry[] = [];
   const headGeos: THREE.BufferGeometry[] = [];
   const ceilY = ROOM.height;
@@ -127,6 +130,7 @@ export function createLighting(): Lighting {
   const fixtures = new THREE.Mesh(mergeGeometries([...railGeos.map((g) => g.toNonIndexed()), ...headGeos]), black);
   fixtures.castShadow = false;
   group.add(fixtures);
+  ceilingParts.push(fixtures);
   // Small glowing lens at the end of each head.
   const lensMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: TRACK_COLOR, emissiveIntensity: 2.5 });
   for (const sl of trackLights.length ? trackLights : []) {
@@ -135,6 +139,7 @@ export function createLighting(): Lighting {
     lens.position.copy(sl.position).addScaledVector(dir, 0.064);
     lens.lookAt(lens.position.clone().add(dir));
     group.add(lens);
+    ceilingParts.push(lens);
   }
 
   // ── Window: soft area light (night blue → golden) ─
@@ -219,6 +224,7 @@ export function createLighting(): Lighting {
 
   const api: Lighting = {
     group,
+    ceilingParts,
     sun,
     dawn: 0,
     dawnOverride: -1,

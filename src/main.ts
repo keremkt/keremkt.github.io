@@ -22,6 +22,7 @@ import { DEBUG, setupDebug } from './debug';
 import { REDUCED_MOTION } from './scene/renderer';
 import { setupInteract, type Interact } from './interact';
 import { play, setSoundEnabled } from './audio';
+import { setupLoader } from './loader';
 
 const canvas = document.getElementById('scene') as HTMLCanvasElement;
 const main = document.getElementById('stops') as HTMLElement;
@@ -53,6 +54,7 @@ document.getElementById('sound-toggle')!.addEventListener('click', () => {
 });
 
 // ── 3D ─────────────────────────────────────────────────
+const loader = setupLoader();
 const stage = new Stage(canvas);
 setMaxAnisotropy(Math.min(8, stage.renderer.capabilities.getMaxAnisotropy()));
 const room = createRoom();
@@ -65,6 +67,11 @@ const furniture = createFurniture();
 stage.scene.add(furniture.group);
 const lighting = createLighting();
 stage.scene.add(lighting.group);
+// The room starts dark; the lamp is switched on when loading finishes.
+lighting.lampOn = false;
+/** 0 → 1 as the room appears after loading. */
+let reveal = REDUCED_MOTION ? 1 : 0;
+let revealing = false;
 setPaperAnisotropy(Math.min(8, stage.renderer.capabilities.getMaxAnisotropy()));
 const paper = createPaperObjects(fixtures.shelfTop);
 stage.scene.add(paper.group);
@@ -97,6 +104,13 @@ function goToStop(i: number, smooth = !REDUCED_MOTION): void {
   updateScroll();
   if (!smooth) stage.snap();
 }
+
+// "Skip to contact": go to the last stop and put focus on the first contact link.
+document.querySelector<HTMLAnchorElement>('.skip-link')!.addEventListener('click', (e) => {
+  e.preventDefault();
+  goToStop(LAST_STOP);
+  window.setTimeout(() => document.querySelector<HTMLElement>('.contact__link')?.focus({ preventScroll: true }), REDUCED_MOTION ? 0 : 900);
+});
 
 // Initial position: honour #stop in the URL.
 const initialHash = location.hash.replace('#', '');
@@ -131,11 +145,16 @@ stage.onFrame((_dt, t) => {
   lighting.update();
   sky.uniforms.uDawn.value = lighting.dawnOverride >= 0 ? lighting.dawnOverride : dawn;
   sky.uniforms.uTime.value = t;
-  stage.renderer.toneMappingExposure = PARAMS.exposure;
+  if (revealing && reveal < 1) reveal = Math.min(1, reveal + _dt / 2.2);
+  const r = 1 - Math.pow(1 - reveal, 3);
+  stage.renderer.toneMappingExposure = PARAMS.exposure * (0.12 + 0.88 * r);
   // From above (finale) the ceiling and the outside backdrop are hidden.
   const above = stage.camera.position.y > 2.95;
   room.ceiling.visible = !above;
   sky.mesh.visible = !above;
+  for (const o of lighting.ceilingParts) o.visible = !above;
+  const wing = physical.bySlot.get('wing');
+  if (wing) wing.visible = !above;
 });
 
 stage.start();
@@ -183,5 +202,14 @@ Promise.all([furniture.ready, envReady, paper.ready, physical.ready]).then(() =>
     goToStop,
   });
   (window as unknown as { __kk: { interact: Interact } }).__kk.interact = interact;
-  (window as unknown as { __kk: { ready: boolean } }).__kk.ready = true;
+  // Let one frame render with everything in place, then reveal the room.
+  requestAnimationFrame(() => {
+    void loader.done().then(() => {
+      (window as unknown as { __kk: { ready: boolean } }).__kk.ready = true;
+    });
+    revealing = true;
+    // the lamp switches on with a small flicker, like an old bulb
+    const flick = REDUCED_MOTION ? [0] : [250, 330, 420];
+    flick.forEach((ms, i) => window.setTimeout(() => (lighting.lampOn = i % 2 === 0), ms));
+  });
 });

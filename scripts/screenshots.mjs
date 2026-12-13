@@ -56,7 +56,7 @@ const dawn = opt('--dawn');
 for (const [name, p] of targets) {
   await page.evaluate((p) => window.__kk.jump(p), p);
   if (dawn !== undefined) await page.evaluate((d) => (window.__kk.lighting.dawnOverride = d), Number(dawn));
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(2400);
   const file = `${outDir}/${prefix}-${name}${mobile ? '-mobile' : ''}.png`;
   await page.screenshot({ path: file });
   console.log('saved', file);

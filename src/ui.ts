@@ -1,3 +1,4 @@
+import { MODEL_CREDITS } from './content/credits';
 import { STOP_IDS, type StopId } from './content/types';
 import { getLang, t } from './i18n';
 
@@ -84,6 +85,36 @@ function renderContact(el: HTMLElement): void {
   addr.className = 'contact__addr';
   addr.textContent = mail;
   el.appendChild(addr);
+  el.appendChild(renderCredits());
+}
+
+/** CC BY models must be credited; the list lives under the contact links. */
+function renderCredits(): HTMLElement {
+  const c = t();
+  const det = document.createElement('details');
+  det.className = 'credits';
+  const sum = document.createElement('summary');
+  sum.textContent = c.ui.credits;
+  det.appendChild(sum);
+  const p = document.createElement('p');
+  p.textContent = c.ui.creditsModels;
+  det.appendChild(p);
+  const ul = document.createElement('ul');
+  for (const m of MODEL_CREDITS) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = m.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = m.name;
+    li.append(a, ` ${c.ui.by} ${m.author} (${m.license})`);
+    ul.appendChild(li);
+  }
+  det.appendChild(ul);
+  const o = document.createElement('p');
+  o.textContent = c.ui.creditsOther;
+  det.appendChild(o);
+  return det;
 }
 
 export function buildRail(nav: HTMLElement, onSelect: (i: number) => void): HTMLAnchorElement[] {

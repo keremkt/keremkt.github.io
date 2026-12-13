@@ -29,6 +29,10 @@ const en: Content = {
     postcardNote: 'Wish you were here.',
     mapCities: 'Cities on the map',
     printsList: 'Prints on the line',
+    credits: 'Credits',
+    creditsModels: '3D models used under CC BY 4.0:',
+    creditsOther: 'Textures and lighting from Poly Haven and ambientCG (CC0). Map data from Natural Earth (public domain). Photos are CC0 placeholders from Wikimedia Commons, StockSnap and Flickr.',
+    by: 'by',
   },
   stops: {
     intro: {

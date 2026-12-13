@@ -55,6 +55,10 @@ export interface Content {
     postcardNote: string;
     mapCities: string;
     printsList: string;
+    credits: string;
+    creditsModels: string;
+    creditsOther: string;
+    by: string;
   };
   stops: Record<StopId, StopText>;
   /** Labels for zoomable objects, keyed by object id. */

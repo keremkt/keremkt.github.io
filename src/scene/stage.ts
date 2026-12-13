@@ -104,6 +104,13 @@ export class Stage {
     if (!this.freeCamera) {
       const p = this.progress;
       this.path.evaluate(p, this.pathPos, this.pathTarget);
+      // Portrait screens: the room seen from above is wider than the view,
+      // so the finale camera rises higher.
+      if (p > LAST_STOP && this.camera.aspect < 1) {
+        const f = THREE.MathUtils.smoothstep(p, LAST_STOP + 0.4, FINALE_END);
+        const lift = THREE.MathUtils.clamp(0.64 / this.camera.aspect, 1, 1.7);
+        this.pathPos.y *= 1 + (lift - 1) * f;
+      }
 
       // Look around: rotate the view direction by a small yaw/pitch.
       this.look.lerp(this.lookTarget, 1 - Math.exp(-6 * dt));
@@ -127,9 +134,9 @@ export class Stage {
         this.pathTarget.lerp(this.override.target, b);
       }
 
-      // Centre the subject during zoom and the finale.
-      const finale = THREE.MathUtils.clamp((p - LAST_STOP) / (FINALE_END - LAST_STOP), 0, 1);
-      const shift = (1 - this.overrideBlend) * (1 - THREE.MathUtils.smoothstep(finale, 0.3, 0.9));
+      // Centre the subject during zoom. In the finale the shift stays, so the
+      // room seen from above sits beside the last document, not under it.
+      const shift = 1 - this.overrideBlend;
       this.applyViewShift(shift);
 
       this.camera.position.copy(this.pathPos);

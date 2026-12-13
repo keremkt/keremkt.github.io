@@ -62,9 +62,9 @@ Kurallar için `CLAUDE.md`'ye, içerik için `docs/STORY.md`'ye bak. Başladıkt
 
 ## Faz 7: Açılış ve kapanış
 
-- [ ] Yükleme ekranı: LoadingManager yüzdesi, sade bir ilerleme çubuğu ve "Turning on the lamp…" gibi kısa bir metin. Yükleme bitince lamba yanıyor ve oda beliriyor.
-- [ ] Final: son durakta güneş tamamen doğuyor; ardından kamera yavaşça yukarı çekilip odayı tepeden gösteriyor (üç dolu duvar, bir boş duvar).
-- [ ] Son durakta STORY.md'deki bağlantılar (GitHub, Instagram, LinkedIn, e-posta). "Skip to contact" bağlantısı buraya gelsin.
+- [x] Yükleme ekranı: LoadingManager yüzdesi, sade bir ilerleme çubuğu ve "Turning on the lamp…" gibi kısa bir metin. Yükleme bitince lamba yanıyor ve oda beliriyor.
+- [x] Final: son durakta güneş tamamen doğuyor; ardından kamera yavaşça yukarı çekilip odayı tepeden gösteriyor (üç dolu duvar, bir boş duvar).
+- [x] Son durakta STORY.md'deki bağlantılar (GitHub, Instagram, LinkedIn, e-posta). "Skip to contact" bağlantısı buraya gelsin.
 
 ## Faz 8: Mobil, performans, erişilebilirlik, SEO
 

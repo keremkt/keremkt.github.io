@@ -32,7 +32,7 @@ export const KEYFRAMES: Keyframe[] = [
   { at: 9.5, note: 'pull back, turn to wall 4', pos: [-0.6, 1.6, 0.6], target: [-3.5, 1.4, 1.3] },
   { at: 10, note: 'future', pos: [2.0, 1.55, -0.35], target: [-3.5, 1.35, 0.25] },
   { at: 10.5, note: 'rise', pos: [1.6, 4.2, 0.3], target: [-1.0, 0.8, 0.1] },
-  { at: 11, note: 'from above', pos: [0.0, 9.0, 1.4], target: [0.0, 0.0, 0.15] },
+  { at: 11, note: 'from above', pos: [0.05, 13.0, 1.2], target: [0.05, 0.0, -0.25] },
 ];
 
 export const LAST_STOP = 10;

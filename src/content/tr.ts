@@ -29,6 +29,10 @@ const tr: Content = {
     postcardNote: 'Keşke sen de burada olsaydın.',
     mapCities: 'Haritadaki şehirler',
     printsList: 'İpteki baskılar',
+    credits: 'Emeği geçenler',
+    creditsModels: 'CC BY 4.0 lisansıyla kullanılan 3D modeller:',
+    creditsOther: 'Dokular ve ortam ışığı Poly Haven ve ambientCG’den (CC0). Harita verisi Natural Earth’ten (kamu malı). Fotoğraflar Wikimedia Commons, StockSnap ve Flickr’dan alınmış geçici CC0 görseller.',
+    by: '—',
   },
   stops: {
     intro: {
