@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { addCoffee } from './coffee';
 import { DESK, WALL_ROT } from '../scene/layout';
 import { loadModel, type ModelOptions } from '../scene/assets';
 import { along, slot, wallOf, wallPoint, type WallId } from '../scene/fixtures';
@@ -52,6 +53,9 @@ export interface Physical {
 }
 
 /** Place an object in a wall's frame: u along the wall, y up, n out from it. */
+/** How far the helmet is turned from facing the room (radians). */
+const HELMET_TURN = -2.3;
+
 function onWall<T extends THREE.Object3D>(obj: T, wall: WallId, u: number, y: number, n: number, extraRotY = 0): T {
   obj.position.copy(wallPoint(wall, u, y, n));
   obj.rotation.y = WALL_ROT[wall] + extraRotY;
@@ -247,6 +251,8 @@ export function createPhysical(shelfTop: Record<string, number>, codeScreen: Cod
       // hanging from the hook by its chin strap, tilted forward a little
       const g = new THREE.Group();
       h.rotation.x = 0.18;
+      // turned three-quarters away: the scan's open face has ragged inner edges
+      h.rotation.y = HELMET_TURN;
       h.position.y = -0.25;
       g.add(h);
       const strap = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.004, 6, 24), new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.8 }));
@@ -350,6 +356,7 @@ export function createPhysical(shelfTop: Record<string, number>, codeScreen: Cod
     model('mug', { height: 0.095 }).then((m) => {
       m.position.set(-2.88, DESK.top, 1.88);
       m.rotation.y = 2.4;
+      m.userData.coffee = addCoffee(m);
       put('mug', m);
     }),
   );

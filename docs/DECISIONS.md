@@ -102,3 +102,11 @@
   - Metinler `src/content/computers.ts` içinde (EN/TR). Hikâyede olmayan bir bilgi eklenmedi.
 - Akor kâğıdı artık STORY'deki ilerlemeyi çalıyor: Am–F–C–G.
 - Sahne kamerası yakın planlar arasında artık süzülüyor (override pozu yumuşatıldı). Bir aracı bırakınca kamera 0,7 sn'de hikâyeye geri kayar.
+
+## Kalan TODO'lar
+- Sketchfab'da yeniden arandı (CC0/CC-BY, indirilebilir): X-S10, yamaç paraşütü kaskı, wetsuit, tebeşir torbası. Uygun yeni aday çıkmadı; mevcutlar kaldı. Tebeşir torbası adayı telifli bir karakter peluşuydu, kask adayı sarı bir iş kaskıydı.
+- Kask 2,3 rad döndürüldü: taramanın pürüzlü açık yüzü yerine temiz kabuk ve logo görünüyor.
+- Kupa: kahve yüzeyi (koyu, parlak disk) ve 5 buhar sprite'ı eklendi. Işık eklenmedi. Yakın plan kadrajı artık sadece mesh'lerden hesaplanıyor; sprite'lar ve kahve yüzeyi (`userData.noBounds`) hesaba girmiyor.
+- Trampet için özel yakın plan pozu: derinin 12 cm altına bakan, 0,95 m önden ve 0,5 m yukarıdan bir kamera. Uzun stand yüzünden otomatik kadraj trampeti ekranın tepesine itiyordu.
+- Giriş ipucunun fare ve dokunmatik için iki sürümü var. `.is-touch` sınıfına göre biri gösteriliyor.
+- Dubrovnik: Commons'taki `Dubrovnik-Sea.jpg` (fjaka, CC0) 4:3 kırpıldı.

@@ -621,3 +621,8 @@
 .credits p {
   margin: 6px 0;
 }
+
+/* the intro hint has a mouse and a touch wording */
+.hint--touch { display: none; }
+.is-touch .hint--touch { display: block; }
+.is-touch .hint--mouse { display: none; }

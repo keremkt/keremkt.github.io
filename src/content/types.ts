@@ -68,6 +68,7 @@ export interface Content {
     sticksHint: string;
     sticksHintTouch: string;
     pickSticks: string;
+    sip: string;
     putBack: string;
     stickLeft: string;
     stickRight: string;

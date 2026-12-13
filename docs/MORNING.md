@@ -47,7 +47,11 @@ Faydalı adresler:
     - Photos: makineyle çektiğin kareler burada görünür.
     - Contact.
 - **Akor kâğıdı** Am–F–C–G'yi çalıyor.
-- Ekran görüntüleri: `docs/screenshots/hold-*.png`.
+- **Kahve:** Masadaki kupada kahve ve hafif buhar var. Tıklayınca ya da "Take a sip" ile bir yudum alınıyor, bitince kupa yeniden doluyor.
+- Trampetin yakın planı artık standı aşağıdan değil, derisini yukarıdan gösteriyor; bagetler oradan tıklanabiliyor.
+- Giriş ipucu dokunmatik cihazlarda ayrı bir metinle ("Tap…") gösteriliyor.
+- Filigranlı geçici Dubrovnik fotoğrafı, Commons'tan CC0 bir fotoğrafla değiştirildi.
+- Ekran görüntüleri: `docs/screenshots/hold-*.png`, `extra-*.png`.
 - Tenis raketi artık duvarın içine girmiyor.
 - Objelere tıklama düzeltildi: paraşüt kanadının ipleri tıklamaları yakalıyordu.
 
@@ -57,11 +61,9 @@ Bütün kararlar tek satırlık maddeler halinde [DECISIONS.md](DECISIONS.md) i�
 
 ## TODO
 
-- Geçici Dubrovnik fotoğrafının (`public/photos/munster/dubrovnik.jpg`) köşesinde küçük bir filigran var; kendi fotoğrafınla değiştirirken düzelecek.
-- Kask (`public/models/helmet.glb`) fotogrametri taraması; iç kenarları pürüzlü. Daha iyi bir model bulunabilir.
-- Wetsuit modeli sade; tebeşir torbası kodla yapıldı. İkisi için de daha iyi model bulunabilir.
-- Fotoğraf makinesi X-S10 değil, X-T2 modeli.
-- Giriş metnindeki "Drag to look around. Click an object to zoom in." ipucu dokunmatik cihazlarda da aynı; istersen "Tap" diye ayrı bir metin eklenebilir.
+- Kask (`public/models/helmet.glb`) fotogrametri taraması. Pürüzlü iç kenarlar görünmesin diye kask artık arkası dönük asılı (PLUSMAX logosu görünüyor). Sketchfab'da daha iyi bir yamaç paraşütü kaskı yok.
+- Wetsuit modeli sade; tebeşir torbası kodla yapıldı. Sketchfab'da yeniden arandı, uygun aday çıkmadı (tek "chalk bag" sonucu bir çizgi film karakterinin peluşu).
+- Fotoğraf makinesi X-S10 değil, X-T2 modeli. Sketchfab'da X-S10 yok; X-T20/X-T30 modelleri 0,5–1 milyon üçgen ve bu modelden daha uzak.
 
 ## Revize edilmesi önerilen asset'ler
 

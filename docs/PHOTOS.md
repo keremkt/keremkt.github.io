@@ -19,7 +19,7 @@ Fotoğraflar alana "cover" mantığıyla yerleşir: en-boy oranı farklıysa ort
 | `public/photos/camera/travel-2.jpg` | A train station in Europe | 3:2 yatay | Duvar 3, ipteki baskı 5 | Leeroy — CC0 1.0 ([kaynak](https://stocksnap.io/photo/train-station-A618B01675)) |
 | `public/photos/munster/munster.jpg` | Prinzipalmarkt and St. Lamberti, Münster | 4:3 yatay | Haritada Münster kartpostalı | Mitumial — CC0 1.0 ([kaynak](https://commons.wikimedia.org/w/index.php?curid=167738782)) |
 | `public/photos/munster/paris.jpg` | Paris at night | 3:2 yatay | Haritada Paris kartpostalı | Joe deSousa — CC0 1.0 ([kaynak](https://stocksnap.io/photo/paris-aerial-WMH53WWA3J)) |
-| `public/photos/munster/dubrovnik.jpg` | The rooftops of Dubrovnik | 4:3 yatay | Haritada Dubrovnik kartpostalı | Bartlomiej Mostek — CC0 1.0 ([kaynak](https://www.flickr.com/photos/118509905@N07/15472037395)) |
+| `public/photos/munster/dubrovnik.jpg` | Dubrovnik's old town and walls from the sea | 4:3 yatay | Haritada Dubrovnik kartpostalı | fjaka — CC0 1.0 ([kaynak](https://commons.wikimedia.org/wiki/File:Dubrovnik-Sea.jpg)), 4:3 kırpıldı |
 | `public/photos/munster/bari.jpg` | The seafront in Bari | 3:2 yatay | Haritada Bari kartpostalı | MDT95 — CC0 1.0 ([kaynak](https://commons.wikimedia.org/w/index.php?curid=53444679)) |
 | `public/photos/munster/rome.jpg` | The Colosseum, Rome | 3:2 yatay | Haritada Roma kartpostalı | Jace Grandinetti — CC0 1.0 ([kaynak](https://stocksnap.io/photo/architecture-building-PMPZ3QCY0U)) |
 | `public/photos/munster/naples.jpg` | Naples harbour and Vesuvius | 4:3 yatay | Haritada Napoli kartpostalı | Pizzaemandolino — CC0 ([kaynak](https://commons.wikimedia.org/wiki/File:Naples_Vesuvius.JPG)) |

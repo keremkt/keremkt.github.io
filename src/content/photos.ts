@@ -89,10 +89,10 @@ export const PHOTOS = {
   },
   'dubrovnik': {
     src: 'photos/munster/dubrovnik.jpg',
-    alt: { en: "The rooftops of Dubrovnik", tr: "Dubrovnik’in çatıları" },
+    alt: { en: "Dubrovnik's old town and walls from the sea", tr: "Denizden Dubrovnik’in eski şehri ve surları" },
     placeholder: true,
-    source: "https://www.flickr.com/photos/118509905@N07/15472037395",
-    author: "Bartlomiej Mostek",
+    source: "https://commons.wikimedia.org/wiki/File:Dubrovnik-Sea.jpg",
+    author: "fjaka",
     license: "CC0 1.0",
   },
   'bari': {

@@ -22,7 +22,8 @@ export type SoundName =
   | 'snare-rim'
   | 'ball-hit'
   | 'ball-bounce'
-  | 'button';
+  | 'button'
+  | 'sip';
 
 /** Recordings that exist in public/sounds/ (name → file). Empty = all synthesized. */
 export const SOUND_FILES: Partial<Record<SoundName, string>> = {
@@ -429,6 +430,23 @@ const SYNTH: Record<SoundName, () => void> = {
   'ball-hit': () => ballHit(),
   'ball-bounce': () => ballBounce(),
   button: () => click(0, 4200, 0.18, 0.008),
+  sip: () => {
+    // a short slurp: noise through a band-pass that slides up
+    const c = ensure();
+    const t = c.currentTime;
+    const bp = c.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.Q.value = 3;
+    bp.frequency.setValueAtTime(500, t);
+    bp.frequency.exponentialRampToValueAtTime(1600, t + 0.35);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.35, t + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+    const src = playBuffer(noiseBuffer(0.5), bp);
+    bp.connect(g).connect(out(0.1));
+    src.stop(t + 0.5);
+  },
   wind,
   coins,
   shutter,

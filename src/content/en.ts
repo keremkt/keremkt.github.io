@@ -64,6 +64,7 @@ const en: Content = {
     stickRight: 'Right stick (J)',
     stickRim: 'Rim shot (D / K)',
     putBack: 'Put it back',
+    sip: 'Take a sip',
     pickSticks: 'Pick up the sticks',
     tempo: 'Tempo',
     racketTitle: 'Tennis racket',
@@ -89,7 +90,8 @@ const en: Content = {
 <p>I'm a developer based in Ankara, Turkey, focused on mobile and web development.</p>
 <p>This room holds the things I've done so far. Three of its walls are full. The fourth is still empty.</p>
 <p>It starts in Bartın, a small town on the Black Sea coast, where I was born.</p>
-<p class="hint"><em>Scroll to walk around the room. Drag to look around. Click an object to zoom in.</em></p>`,
+<p class="hint hint--mouse"><em>Scroll to walk around the room. Drag to look around. Click an object to zoom in. Some things you can pick up and use.</em></p>
+<p class="hint hint--touch"><em>Swipe up to walk around the room. Drag to look around. Tap an object to zoom in. Some things you can pick up and use.</em></p>`,
     },
     code: {
       rail: 'First code',

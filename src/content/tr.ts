@@ -64,6 +64,7 @@ const tr: Content = {
     stickRight: 'Sağ baget (J)',
     stickRim: 'Jant vuruşu (D / K)',
     putBack: 'Yerine koy',
+    sip: 'Bir yudum al',
     pickSticks: 'Bagetleri eline al',
     tempo: 'Tempo',
     racketTitle: 'Tenis raketi',
@@ -89,7 +90,8 @@ const tr: Content = {
 <p>Ankara'da yaşayan, mobil ve web programlamaya odaklanan bir yazılım geliştiriciyim.</p>
 <p>Bu oda şimdiye kadar yaptıklarımı saklıyor. Üç duvarı dolu. Dördüncüsü hâlâ boş.</p>
 <p>Hikâye, doğduğum yerde, Karadeniz kıyısındaki Bartın'da başlıyor.</p>
-<p class="hint"><em>Odada dolaşmak için kaydır. Etrafa bakmak için sürükle. Yakınlaşmak için bir objeye tıkla.</em></p>`,
+<p class="hint hint--mouse"><em>Odada dolaşmak için kaydır. Etrafa bakmak için sürükle. Yakınlaşmak için bir objeye tıkla. Bazı eşyaları eline alıp kullanabilirsin.</em></p>
+<p class="hint hint--touch"><em>Odada dolaşmak için yukarı kaydır. Etrafa bakmak için sürükle. Yakınlaşmak için bir objeye dokun. Bazı eşyaları eline alıp kullanabilirsin.</em></p>`,
     },
     code: {
       rail: 'İlk kod',

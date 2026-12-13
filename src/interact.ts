@@ -15,6 +15,7 @@ import { createCameraTool } from './tools/camera-tool';
 import { createDrumTool } from './tools/drum-tool';
 import { createRacketTool } from './tools/racket-tool';
 import { setupComputers, type ComputerId } from './computer';
+import type { Coffee } from './objects/coffee';
 
 /**
  * Zoom, picking and object interactions.
@@ -210,7 +211,12 @@ export function setupInteract(d: InteractDeps): Interact {
     const obj = id === 'lamp' ? d.lamp : d.objects.get(id);
     const slot = slotById.get(id);
     if (!obj || !slot) return null;
-    tmpBox.setFromObject(obj);
+    // meshes only: sprites (steam) and helpers must not change the framing
+    tmpBox.makeEmpty();
+    obj.updateMatrixWorld(true);
+    obj.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh && o.visible && !o.userData.noBounds) tmpBox.expandByObject(o, false);
+    });
     if (tmpBox.isEmpty()) return null;
     const center = tmpBox.getCenter(new THREE.Vector3());
     const size = tmpBox.getSize(new THREE.Vector3());
@@ -227,6 +233,13 @@ export function setupInteract(d: InteractDeps): Interact {
     dist = Math.max(dist, 0.32);
     const pos = center.clone().addScaledVector(n, dist);
     const target = center.clone();
+    if (id === 'drums') {
+      // the snare on its tall stand: look at the drum, a little from above
+      target.set(center.x, tmpBox.max.y - 0.12, center.z);
+      pos.copy(target).addScaledVector(n, 0.95);
+      pos.y = target.y + 0.5;
+      return { pos, target };
+    }
     if (id === 'wing') {
       pos.copy(center).addScaledVector(n, 2.3);
       pos.y = 1.45;
@@ -437,10 +450,17 @@ export function setupInteract(d: InteractDeps): Interact {
 
   // ── Object interactions ─────────────────────────────────
   const anims: ((dt: number) => boolean)[] = [];
+  const coffee = d.objects.get('mug')?.userData.coffee as Coffee | undefined;
+  function sip(): void {
+    if (!coffee) return;
+    play('sip');
+    coffee.sip();
+  }
   const animate = (fn: (dt: number) => boolean) => anims.push(fn);
   stage.onFrame((dt, time) => {
     for (let i = anims.length - 1; i >= 0; i--) if (!anims[i](dt)) anims.splice(i, 1);
     d.codeScreen.tick(time);
+    coffee?.tick(dt, time);
   });
 
   function wobble(id: string, amount = 0.04, dur = 0.5): void {
@@ -568,6 +588,7 @@ export function setupInteract(d: InteractDeps): Interact {
     'old-laptop': [() => t().ui.useComputer, () => useComputer('old-laptop')],
     macbook: [() => t().ui.useComputer, () => useComputer('macbook')],
     'chord-sheets': [() => t().ui.playProgression, () => playProgression()],
+    mug: [() => t().ui.sip, () => sip()],
   };
 
   /** Which string was hit: map the hit point across the guitar's neck. */
@@ -626,6 +647,9 @@ export function setupInteract(d: InteractDeps): Interact {
     tickets: () => play('paper'),
     timecards: () => play('paper'),
     surfboard: () => play('waves'),
+    mug: () => {
+      if (!arrived) sip();
+    },
     macbook: () => {
       if (!arrived) useComputer('macbook');
       else play('key');
