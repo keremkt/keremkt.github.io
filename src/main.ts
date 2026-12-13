@@ -1,5 +1,6 @@
 import './styles/main.css';
 import './styles/docs.css';
+import './styles/interact.css';
 import * as THREE from 'three';
 import { Stage } from './scene/stage';
 import { createRoom } from './scene/room';
@@ -19,6 +20,8 @@ import { onLangChange, setLang, getLang } from './i18n';
 import { buildRail, buildStops, renderChrome, renderRail, renderSoundButton, renderStopTexts, setActiveRail } from './ui';
 import { DEBUG, setupDebug } from './debug';
 import { REDUCED_MOTION } from './scene/renderer';
+import { setupInteract, type Interact } from './interact';
+import { play, setSoundEnabled } from './audio';
 
 const canvas = document.getElementById('scene') as HTMLCanvasElement;
 const main = document.getElementById('stops') as HTMLElement;
@@ -28,6 +31,8 @@ const nav = document.getElementById('rail') as HTMLElement;
 const sections = buildStops(main);
 const railLinks = buildRail(nav, (i) => goToStop(i));
 let soundOn = false;
+/** Set up after all objects have loaded (see the end of this file). */
+let interact: Interact | null = null;
 
 function renderAll(): void {
   renderChrome(soundOn);
@@ -42,7 +47,9 @@ document.getElementById('lang-toggle')!.addEventListener('click', () => {
 });
 document.getElementById('sound-toggle')!.addEventListener('click', () => {
   soundOn = !soundOn;
+  setSoundEnabled(soundOn);
   renderSoundButton(soundOn);
+  if (soundOn) play('ui-tick');
 });
 
 // ── 3D ─────────────────────────────────────────────────
@@ -77,14 +84,18 @@ function updateScroll(): void {
     setActiveRail(railLinks, active);
     sections.forEach((s, i) => s.classList.toggle('is-active', i === active));
     document.documentElement.dataset.stop = STOPS[active].id;
+    interact?.refresh();
   }
 }
 window.addEventListener('scroll', updateScroll, { passive: true });
 window.addEventListener('resize', updateScroll);
 
-function goToStop(i: number): void {
-  scrollToStop(sections, i, !REDUCED_MOTION);
+function goToStop(i: number, smooth = !REDUCED_MOTION): void {
+  interact?.unzoom();
+  scrollToStop(sections, i, smooth);
   history.replaceState(history.state, '', `#${sections[i].id}`);
+  updateScroll();
+  if (!smooth) stage.snap();
 }
 
 // Initial position: honour #stop in the URL.
@@ -158,6 +169,19 @@ if (DEBUG)
   },
 };
 
+// Zoom and interactions start once every object is in place.
+onLangChange(() => interact?.refresh());
 Promise.all([furniture.ready, envReady, paper.ready, physical.ready]).then(() => {
+  const objects = new Map<string, THREE.Object3D>([...paper.bySlot, ...physical.bySlot]);
+  interact = setupInteract({
+    stage,
+    objects,
+    codeScreen: paper.codeScreen,
+    lighting,
+    lamp: furniture.lamp,
+    activeStop: () => Math.max(0, activeStop),
+    goToStop,
+  });
+  (window as unknown as { __kk: { interact: Interact } }).__kk.interact = interact;
   (window as unknown as { __kk: { ready: boolean } }).__kk.ready = true;
 });

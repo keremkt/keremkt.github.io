@@ -55,12 +55,6 @@ export const MODEL_CREDITS = [
     "license": "CC BY 4.0"
   },
   {
-    "name": "Chalk_ Bag_ Back Up2",
-    "author": "Cheezguzzler",
-    "url": "https://sketchfab.com/3d-models/chalk--bag--back-up2-29ab82281cda40c99c1ac6bb679dd7d0",
-    "license": "CC BY 4.0"
-  },
-  {
     "name": "Tennis Racket Wilson Blade",
     "author": "Murzin",
     "url": "https://sketchfab.com/3d-models/tennis-racket-wilson-blade-599589f98217465f960310104b7aa474",

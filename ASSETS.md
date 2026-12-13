@@ -21,7 +21,7 @@ Sitede kullanılan her dış asset burada. Değiştirmek için aynı yola aynı 
 | `public/models/apron.glb` | Lincoln iş önlüğü | https://sketchfab.com/3d-models/apron-5b59f689e825446d8a8f4b77d47a6b18 | Alexander Kurmanin (kurmanin) | CC BY 4.0 | GLB, meshopt + WebP 1024; derinliği %35'e basıldı (duvarda asılı), üstüne "KEREM" isim kartı eklendi |
 | `public/models/camera.glb` | Fujifilm X-S10 yerine Fujifilm X-T2 | https://sketchfab.com/3d-models/fujifilm-x-t2-camera-c9782122f2844529b35ff49324a214bd | Sander_Casier (Sander_Casier) | CC BY 4.0 | GLB, meshopt + WebP 1024; X-S10 modeli bulunamadı, en yakın retro Fuji gövdesi. TODO: X-S10 modeli |
 | `public/models/climbing-shoe.glb` | Tırmanış ayakkabısı (çift için iki kopya) | https://sketchfab.com/3d-models/climbing-shoe-scan-lowpoly-cb2cedcb90cd48999632e4aa33488262 | sixonetwo (evan4129) | CC BY 4.0 | GLB, meshopt + WebP 1024 |
-| `public/models/chalk-bag.glb` | Tebeşir torbası | https://sketchfab.com/3d-models/chalk--bag--back-up2-29ab82281cda40c99c1ac6bb679dd7d0 | Cheezguzzler (Cheezguzzler) | CC BY 4.0 | GLB, meshopt + WebP 512; malzeme matlaştırıldı. TODO: daha iyi model |
+| (kod) `createChalkBag()` in `src/objects/props.ts` | Tebeşir torbası | — | kod | — | Sketchfab modeli (Cheezguzzler) yakından kötü göründüğü için kodla çizildi: kumaş doku, polar ağız, ip, fırça. TODO: daha iyi model |
 | `public/models/racket.glb` | Wilson tenis raketi (Blade) | https://sketchfab.com/3d-models/tennis-racket-wilson-blade-599589f98217465f960310104b7aa474 | Murzin (Murzin) | CC BY 4.0 | GLB, meshopt + WebP 1024; dik çevrilip duvara yaslandı |
 | `public/models/surfboard.glb` | Soft-top sörf tahtası | https://sketchfab.com/3d-models/surfboard-58873069d37f4dc18993d99d45189b05 | Scott VanArsdale (vanart) | CC BY 4.0 | Gövde 8 ft (2,44 m) × 0,57 m × 8 cm oranlarına esnetildi; malzeme kodda çizilen soft-top köpük güverte + beyaz kaygan alt yüzle değiştirildi, dokular 128 px |
 | `public/models/wetsuit.glb` | Wetsuit | https://sketchfab.com/3d-models/wetsuit-766fdfdfe1314892aa002346a46e09a4 | IsabelW (IsabelW) | CC BY 4.0 | GLB, meshopt + WebP 512; dikey çevrildi, kodda ahşap askı eklendi. TODO: daha iyi model (düşük poligon) |
@@ -60,7 +60,6 @@ Bu modeller Creative Commons Attribution 4.0 lisanslı; sitede de credits olarak
 - Apron — Alexander Kurmanin — https://sketchfab.com/3d-models/apron-5b59f689e825446d8a8f4b77d47a6b18
 - Fujifilm X-T2 camera — Sander_Casier — https://sketchfab.com/3d-models/fujifilm-x-t2-camera-c9782122f2844529b35ff49324a214bd
 - Climbing Shoe Scan LOWPOLY — sixonetwo — https://sketchfab.com/3d-models/climbing-shoe-scan-lowpoly-cb2cedcb90cd48999632e4aa33488262
-- Chalk_ Bag_ Back Up2 — Cheezguzzler — https://sketchfab.com/3d-models/chalk--bag--back-up2-29ab82281cda40c99c1ac6bb679dd7d0
 - Tennis Racket Wilson Blade — Murzin — https://sketchfab.com/3d-models/tennis-racket-wilson-blade-599589f98217465f960310104b7aa474
 - Surfboard — Scott VanArsdale — https://sketchfab.com/3d-models/surfboard-58873069d37f4dc18993d99d45189b05
 - Wetsuit — IsabelW — https://sketchfab.com/3d-models/wetsuit-766fdfdfe1314892aa002346a46e09a4

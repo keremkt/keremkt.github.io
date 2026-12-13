@@ -667,3 +667,63 @@ export function createWingBag(): THREE.Group {
   g.add(accent);
   return g;
 }
+
+// ── Chalk bag ───────────────────────────────────────────
+/** Cylindrical climbing chalk bag: fabric body, fleece rim, drawstring, brush loop. */
+export function createChalkBag(): THREE.Group {
+  const g = new THREE.Group();
+  g.name = 'chalk-bag';
+  const R = 0.062, H = 0.15;
+  const fabricTex = canvasTexture(256, 256, (ctx, w, h) => {
+    ctx.fillStyle = '#2f6d5a';
+    ctx.fillRect(0, 0, w, h);
+    const r = rng(17);
+    for (let i = 0; i < 1800; i++) {
+      ctx.fillStyle = `rgba(255,255,255,${r() * 0.06})`;
+      ctx.fillRect(r() * w, r() * h, 2, 1);
+    }
+    // chalk smudges
+    for (let i = 0; i < 6; i++) {
+      const x = r() * w, y = r() * h * 0.5;
+      const gr = ctx.createRadialGradient(x, y, 0, x, y, 30);
+      gr.addColorStop(0, 'rgba(240,240,235,0.35)');
+      gr.addColorStop(1, 'rgba(240,240,235,0)');
+      ctx.fillStyle = gr;
+      ctx.fillRect(0, 0, w, h);
+    }
+  });
+  fabricTex.wrapS = fabricTex.wrapT = THREE.RepeatWrapping;
+  fabricTex.repeat.set(2, 1);
+  const fabric = new THREE.MeshPhysicalMaterial({ map: fabricTex, roughness: 0.85, sheen: 0.5, sheenColor: new THREE.Color(0x9fd0c0) });
+  // slightly slouched body
+  const pts: THREE.Vector2[] = [];
+  for (let i = 0; i <= 12; i++) {
+    const y = (i / 12) * H;
+    pts.push(new THREE.Vector2(R * (0.92 + 0.08 * Math.sin((i / 12) * Math.PI)) - (i === 0 ? 0.004 : 0), y));
+  }
+  const body = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0), ...pts], 40), fabric);
+  body.castShadow = body.receiveShadow = true;
+  g.add(body);
+  // fleece rim
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(R * 0.98, 0.011, 10, 40).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x1c1c1c, roughness: 1 }));
+  rim.position.y = H + 0.004;
+  g.add(rim);
+  // chalk inside
+  const chalk = new THREE.Mesh(new THREE.CircleGeometry(R * 0.9, 32).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xf1f0ea, roughness: 1 }));
+  chalk.position.y = H * 0.82;
+  g.add(chalk);
+  // drawstring + toggle
+  const cord = new THREE.Mesh(new THREE.TorusGeometry(R * 1.01, 0.0022, 6, 40).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe36b1e, roughness: 0.7 }));
+  cord.position.y = H - 0.012;
+  g.add(cord);
+  const toggle = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.018, 10), new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.5 }));
+  toggle.position.set(0, H - 0.03, R + 0.008);
+  g.add(toggle);
+  // brush loop on the side
+  const brush = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.1, 10), new THREE.MeshStandardMaterial({ color: 0x8a5a33, roughness: 0.6 }));
+  brush.position.set(R + 0.008, H * 0.55, 0);
+  brush.rotation.z = 0.15;
+  brush.castShadow = true;
+  g.add(brush);
+  return g;
+}

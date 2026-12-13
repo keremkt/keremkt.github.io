@@ -50,6 +50,11 @@ export interface Content {
     emailLabel: string;
     dragHint: string;
     zoomHint: string;
+    close: string;
+    interact: string;
+    postcardNote: string;
+    mapCities: string;
+    printsList: string;
   };
   stops: Record<StopId, StopText>;
   /** Labels for zoomable objects, keyed by object id. */

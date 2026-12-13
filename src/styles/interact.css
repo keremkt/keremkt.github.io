@@ -1,0 +1,364 @@
+/* Zoom bar, "Zoom in on…" list, zoom caption, overlays and the camera flash. */
+
+.zoombar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(243, 236, 226, 0.12);
+  transition: opacity 0.3s ease;
+}
+.zoombar[hidden],
+.zoomselect[hidden],
+.zoomcap[hidden] {
+  display: none;
+}
+.zoombar__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.zoombar__btn:hover,
+.zoombar__btn:focus-visible {
+  color: var(--ink);
+  background: rgba(243, 236, 226, 0.1);
+}
+.zoombar__btn[aria-pressed='true'] {
+  color: #1a1612;
+  background: var(--warm, #ffd9a6);
+}
+.zoombar__label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(20, 18, 16, 0.85);
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.zoombar__btn:hover .zoombar__label,
+.zoombar__btn:focus-visible .zoombar__label {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+/* Touch fallback: a native list. */
+.zoomselect {
+  display: none;
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  top: calc(var(--header-h, 56px) + 6px);
+  transform: translateX(-50%);
+  max-width: calc(100vw - 120px);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: rgba(20, 18, 16, 0.75);
+  border: 1px solid rgba(243, 236, 226, 0.2);
+  border-radius: 999px;
+  padding: 7px 30px 7px 14px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-dim) 50%), linear-gradient(135deg, var(--ink-dim) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.is-touch .zoomselect {
+  display: block;
+}
+.is-touch .zoombar {
+  display: none;
+}
+@media (max-width: 899px) {
+  .zoombar {
+    display: none;
+  }
+  .zoomselect {
+    display: block;
+  }
+}
+
+/* While zoomed: hide the story text, show the caption with Done. */
+.is-zoomed .doc {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.zoomcap {
+  position: fixed;
+  z-index: 31;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  max-width: min(680px, calc(100vw - 24px));
+  padding: 10px 10px 10px 18px;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(243, 236, 226, 0.14);
+  animation: cap-in 0.35s ease both;
+}
+@keyframes cap-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+}
+.zoomcap__title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+.zoomcap__actions,
+.zoomcap__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.zoomcap__btn,
+.zoomcap__chip {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: rgba(243, 236, 226, 0.1);
+  border: 1px solid rgba(243, 236, 226, 0.16);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.zoomcap__chip {
+  padding: 5px 11px;
+  font-size: 13px;
+}
+.zoomcap__btn:hover,
+.zoomcap__chip:hover,
+.zoomcap__btn:focus-visible,
+.zoomcap__chip:focus-visible {
+  background: rgba(243, 236, 226, 0.2);
+}
+.zoomcap__done {
+  background: var(--warm, #ffd9a6);
+  color: #1a1612;
+  border-color: transparent;
+  font-weight: 600;
+}
+.zoomcap__done:hover,
+.zoomcap__done:focus-visible {
+  background: #ffe6c4;
+}
+@media (max-width: 600px) {
+  .zoomcap {
+    border-radius: 18px;
+    padding: 12px;
+  }
+}
+
+/* Dragging the room. */
+#scene {
+  cursor: grab;
+}
+.is-dragging,
+.is-dragging #scene {
+  cursor: grabbing !important;
+}
+
+/* ── Overlay (postcard / print) ─────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 7, 6, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  perspective: 1400px;
+}
+.overlay.is-open {
+  opacity: 1;
+}
+.overlay__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: rgba(20, 18, 16, 0.8);
+  border: 1px solid rgba(243, 236, 226, 0.2);
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.postcard {
+  width: min(640px, 90vw);
+  aspect-ratio: 3 / 2;
+  cursor: pointer;
+  transform: rotateY(-180deg) rotateZ(-6deg) scale(0.6);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.overlay.is-open .postcard {
+  transform: rotateZ(-1.5deg);
+}
+.overlay.is-open .postcard.is-flipped {
+  transform: rotateY(180deg) rotateZ(1.5deg);
+}
+.postcard__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.postcard__front,
+.postcard__back {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.postcard__front {
+  background: #fff;
+  padding: 12px;
+}
+.postcard__front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.postcard__front figcaption {
+  position: absolute;
+  left: 26px;
+  bottom: 22px;
+  font: 700 clamp(30px, 6vw, 54px) / 1 'Caveat', cursive;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.postcard__back {
+  transform: rotateY(180deg);
+  background: #f6f1e4;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  padding: 24px;
+  gap: 20px;
+  color: #1f2a55;
+}
+.postcard__msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: 400 clamp(20px, 3.4vw, 28px) / 1.2 'Caveat', cursive;
+  border-right: 1.5px solid rgba(0, 0, 0, 0.2);
+  padding-right: 20px;
+}
+.postcard__city {
+  font-weight: 700;
+  font-size: 1.4em;
+}
+.postcard__addr {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 26px;
+  padding-bottom: 20px;
+  position: relative;
+}
+.postcard__addr i {
+  display: block;
+  height: 1.5px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.postcard__stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64px;
+  height: 76px;
+  background:
+    radial-gradient(circle at 50% 45%, #e0b34a 0 12px, transparent 13px),
+    linear-gradient(#3f7fb3, #2a5f8f);
+  outline: 4px dotted #f6f1e4;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 3px #f6f1e4;
+}
+
+.print-view {
+  margin: 0;
+  max-width: min(1100px, 92vw);
+  background: #fbfaf7;
+  padding: 14px 14px 10px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  transform: scale(0.92);
+  transition: transform 0.35s ease;
+}
+.overlay.is-open .print-view {
+  transform: none;
+}
+.print-view img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  margin: 0 auto;
+}
+.print-view figcaption {
+  font-size: 14px;
+  color: #3a352e;
+  padding-top: 8px;
+}
+
+/* Camera flash. */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.flash.is-on {
+  animation: flash 0.45s ease-out;
+}
+@keyframes flash {
+  0% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flash.is-on { animation: none; }
+  .postcard { transition: none; }
+}

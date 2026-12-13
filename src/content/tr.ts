@@ -23,7 +23,12 @@ const tr: Content = {
     doneAria: 'Tamam, geri çekil',
     emailLabel: 'E-posta',
     dragHint: 'Etrafa bakmak için sürükle',
-    zoomHint: 'Yakınlaşmak için objeye çift tıkla',
+    zoomHint: 'Yakınlaşmak için bir objeye tıkla',
+    close: 'Kapat',
+    interact: 'Dene',
+    postcardNote: 'Keşke sen de burada olsaydın.',
+    mapCities: 'Haritadaki şehirler',
+    printsList: 'İpteki baskılar',
   },
   stops: {
     intro: {
@@ -122,7 +127,7 @@ const tr: Content = {
     'chord-sheets': 'Akor kâğıtları',
     'picks-capo': 'Penalar ve kapo',
     'student-id': 'Öğrenci kimliği',
-    drums: 'Pratik pedi',
+    drums: 'Trampet',
     wing: 'Paraşüt kanadı',
     helmet: 'Kask',
     logbook: 'Uçuş defteri',

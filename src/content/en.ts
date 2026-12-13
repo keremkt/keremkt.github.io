@@ -23,7 +23,12 @@ const en: Content = {
     doneAria: 'Done, step back',
     emailLabel: 'Email',
     dragHint: 'Drag to look around',
-    zoomHint: 'Double-click an object to zoom in',
+    zoomHint: 'Click an object to zoom in',
+    close: 'Close',
+    interact: 'Try it',
+    postcardNote: 'Wish you were here.',
+    mapCities: 'Cities on the map',
+    printsList: 'Prints on the line',
   },
   stops: {
     intro: {
@@ -122,7 +127,7 @@ const en: Content = {
     'chord-sheets': 'Chord sheets',
     'picks-capo': 'Picks and capo',
     'student-id': 'Student ID',
-    drums: 'Practice pad',
+    drums: 'Snare drum',
     wing: 'Paraglider wing',
     helmet: 'Helmet',
     logbook: 'Flight logbook',

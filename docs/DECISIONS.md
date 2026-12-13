@@ -46,3 +46,13 @@
 - Faz 5: Belge kutularındaki dekoratif yazılar (terminal başlığı, biniş kartı, mesai kartı saatleri, gelgit tablosu vb.) `src/content/*.ts` içinde `doc.label` / `doc.meta` olarak duruyor; ekran okuyuculardan gizli (aria-hidden), asıl metin HTML'de.
 - Faz 5: El yazısı (Caveat) ve daktilo (Special Elite) fontları sadece başlık ve etiketlerde; gövde metni her zaman Inter veya JetBrains Mono.
 - Faz 5: Mobilde (≤899 px) yalnızca aktif durağın belgesi ekranın altına sabitleniyor ve duraklar arasında yumuşak geçişle değişiyor; sticky konumlama mobil tarayıcı çubuklarıyla tutarsızdı.
+
+## Faz 6
+- Tek tıklama objeye yaklaştırır ve etkileşimini çalıştırır (çift tıklama da yaklaştırır); fka.dev'deki gibi iki adım beklemek mobilde zahmetliydi.
+- Yakınlaştırma pozu objenin sınır kutusundan ve duvar normalinden hesaplanıyor; standı/askısı olan objeler için `TIGHT` katsayısı var (`src/interact.ts`).
+- Kaydırma 60px'ten fazla değişirse yakınlaştırma kendiliğinden kapanır; adres `#/obje` ↔ `#durak` arasında `replaceState` ile güncellenir (geri tuşu geçmişini kirletmemek için).
+- Sürükleyerek bakma ±0.38 rad yatay, ±0.22 rad dikey; bırakınca yumuşakça kompozisyona döner. Gitarda yakınken sürükleme tellere vurur (strum).
+- Haritadaki şehirler hem pinlere tıklayarak hem de alttaki şehir düğmeleriyle açılır (klavye/dokunmatik için); kartpostal tıklayınca döner.
+- Sesler tamamen sentez (Karplus-Strong gitar, gürültü tabanlı trampet/rüzgâr/dalga, metalik bozuk para, deklanşör). `public/sounds/` + `SOUND_FILES` ile kayıtla değiştirilir.
+- Tebeşir torbası modeli yakın planda kötü göründüğü için kodla yeniden yapıldı; tırmanış ayakkabısı tabanı yere oturacak şekilde döndürüldü, ikinci tek yana devrik.
+- Ayakkabı modeli tabanı düz olacak şekilde X'te 0.35 rad döndürüldü.

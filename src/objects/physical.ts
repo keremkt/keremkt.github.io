@@ -7,6 +7,7 @@ import { createNameTag } from './timecards';
 import { canvasTexture, rng } from './paper';
 import {
   createCable,
+  createChalkBag,
   createChocolate,
   createMagnets,
   createPebbleJar,
@@ -288,23 +289,16 @@ export function createPhysical(shelfTop: Record<string, number>, codeScreen: Cod
     later(createMagnets().then((m) => put(null, nearSlot(m, 'tickets', 0.44, shelfTop.tickets, 0))));
   }
   later(
-    Promise.all([model('climbing-shoe', { fit: 0.25 }), model('climbing-shoe', { fit: 0.25 }), model('chalk-bag', { height: 0.17 })]).then(([a, b, bag]) => {
+    Promise.all([model('climbing-shoe', { rotate: [0.35, 0, 0], fit: 0.25 }), model('climbing-shoe', { rotate: [0.35, 0, 0], fit: 0.25 })]).then(([a, b]) => {
+      const bag = createChalkBag();
       const g = new THREE.Group();
       a.position.set(-0.08, 0, 0.02);
       a.rotation.y = 0.5;
-      b.position.set(0.1, 0, 0.06);
-      b.rotation.set(0, -2.3, 0);
+      // the other shoe has tipped onto its side
+      b.position.set(0.12, 0.045, 0.07);
+      b.rotation.set(0, -2.3, 1.35);
       bag.position.set(0.32, 0, -0.04);
       bag.rotation.y = 0.6;
-      bag.traverse((o) => {
-        const m = o as THREE.Mesh;
-        if (m.isMesh) {
-          const mat = (m.material as THREE.MeshStandardMaterial).clone();
-          mat.roughness = 0.9;
-          mat.metalness = 0;
-          m.material = mat;
-        }
-      });
       g.add(a, b, bag);
       put('climbing', nearSlot(g, 'climbing', 0, 0, 0.35));
     }),

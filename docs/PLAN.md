@@ -55,10 +55,10 @@ Kurallar için `CLAUDE.md`'ye, içerik için `docs/STORY.md`'ye bak. Başladıkt
 
 ## Faz 6: Yakınlaştırma, etkileşimler ve ses
 
-- [ ] Üstte o duraktaki objelerin ikon çubuğu; ikona tıklama veya objeye çift tıklama kamerayı objeye yaklaştırsın; adres `#/obje-adi`; Esc veya "Done" ile geri dönüş. Dokunmatik cihazlar için "Zoom in on…" açılır listesi.
-- [ ] Fareyle sürükleyerek sınırlı açıyla etrafa bakma.
-- [ ] STORY.md'deki tüm "Etkileşim" maddeleri (gitar telleri, davul, bahşiş kavanozu, deklanşör, haritadaki şehirler, sörf tahtası, paraşüt kanadı, lamba vb.).
-- [ ] Ses varsayılan kapalı; geçici sesler Web Audio ile sentez; `public/sounds/` altında sonradan kendi kayıtlarımla değiştirilebilir yapı.
+- [x] Üstte o duraktaki objelerin ikon çubuğu; ikona tıklama veya objeye çift tıklama kamerayı objeye yaklaştırsın; adres `#/obje-adi`; Esc veya "Done" ile geri dönüş. Dokunmatik cihazlar için "Zoom in on…" açılır listesi.
+- [x] Fareyle sürükleyerek sınırlı açıyla etrafa bakma.
+- [x] STORY.md'deki tüm "Etkileşim" maddeleri (gitar telleri, davul, bahşiş kavanozu, deklanşör, haritadaki şehirler, sörf tahtası, paraşüt kanadı, lamba vb.).
+- [x] Ses varsayılan kapalı; geçici sesler Web Audio ile sentez; `public/sounds/` altında sonradan kendi kayıtlarımla değiştirilebilir yapı.
 
 ## Faz 7: Açılış ve kapanış
 
