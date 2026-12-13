@@ -495,15 +495,32 @@ export function setupInteract(d: InteractDeps): Interact {
   const upright = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0));
   /** The record under the pointer, if records can be handled from here (the Bartın stop). */
   function recordAt(x: number, y: number): string | null {
-    if (zoomed && zoomed !== 'records' && zoomed !== 'gramophone') return null;
-    if (!zoomed && STOPS[d.activeStop()]?.id !== 'intro') return null;
+    // anywhere the shelf or the gramophone can be seen, unless a tool or computer is in use
+    if (hold.active || computers.active()) return null;
     const { slot, hit } = pick(x, y);
     if (!hit || (slot !== 'records' && slot !== 'gramophone')) return null;
     const r = findUp(hit.object, (o) => !!o.userData.record);
     if (r) return r.userData.record as string;
-    // the spindle or platter under the record count as the record too
+    if (slot === 'records') {
+      // the ledge or a gap between sleeves: the nearest record still on the shelf
+      const shelf = d.objects.get('records')?.userData.shelf as { discs: Map<string, THREE.Object3D> } | undefined;
+      let best: string | null = null;
+      let bestD = 0.35;
+      const wp = new THREE.Vector3();
+      shelf?.discs.forEach((disc, id) => {
+        if (id === music.current()?.id) return;
+        const dd = Math.abs(disc.getWorldPosition(wp).x - hit.point.x);
+        if (dd < bestD) {
+          bestD = dd;
+          best = id;
+        }
+      });
+      return best;
+    }
+    // the platter, spindle or anything close to the record counts as the record
     const cur = music.current();
-    if (slot === 'gramophone' && cur && findUp(hit.object, (o) => o.name === 'platter-pivot')) return cur.id;
+    const seat = music.seatWorld();
+    if (cur && seat && hit.point.distanceTo(seat) < 0.22) return cur.id;
     return null;
   }
   /** A view with both the shelf and the gramophone, for carrying a record across. */
@@ -550,7 +567,7 @@ export function setupInteract(d: InteractDeps): Interact {
       }
       recDrag.disc = disc;
       play('paper');
-      if (!zoomed) zoom('records');
+      if (zoomed !== 'records' && zoomed !== 'gramophone') zoom('records');
       const bench = benchPose();
       if (bench) stage.override = bench;
       // carry it in a plane just in front of the shelf and the gramophone
