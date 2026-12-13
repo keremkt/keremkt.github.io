@@ -6,6 +6,8 @@ import { along, slot, wallOf, wallPoint, type WallId } from '../scene/fixtures';
 import type { CodeScreen } from './code-screen';
 import { createNameTag } from './timecards';
 import { canvasTexture, rng } from './paper';
+import { createRecordShelf } from './records';
+import { pbrMaterial } from '../scene/assets';
 import {
   createCable,
   createChalkBag,
@@ -27,6 +29,8 @@ import {
  */
 
 export const PHYSICAL_SLOTS = [
+  'gramophone',
+  'records',
   'pebble-jar',
   'old-laptop',
   'telecaster',
@@ -63,6 +67,68 @@ function onWall<T extends THREE.Object3D>(obj: T, wall: WallId, u: number, y: nu
 }
 const nearSlot = <T extends THREE.Object3D>(obj: T, id: string, du: number, y: number, n: number, rotY = 0) =>
   onWall(obj, wallOf(id), along(id) + du, y, n, rotY);
+
+/** How far the gramophone is turned from facing the room (radians), so the horn points into the room. */
+const GRAMOPHONE_TURN = -1.1;
+
+export interface PlayerParts {
+  /** Turns with the platter; the record sits on it at `seat`. */
+  pivot: THREE.Object3D;
+  seat: THREE.Vector3;
+  /** Scale that makes a 12" record fit the platter. */
+  discScale: number;
+  arm: THREE.Object3D | null;
+}
+
+/** Find the platter in the gramophone model and give it a pivot it can turn around. */
+function preparePlayer(gram: THREE.Object3D): PlayerParts {
+  gram.updateMatrixWorld(true);
+  // The scan's brass and wood are fully metallic; in this dim room that reads
+  // as black. Let some of the colour through.
+  const tuned = new Map<THREE.Material, THREE.Material>();
+  gram.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    const src = m.material as THREE.MeshStandardMaterial;
+    let mat = tuned.get(src) as THREE.MeshStandardMaterial | undefined;
+    if (!mat) {
+      mat = src.clone();
+      mat.metalness = 0.55;
+      mat.envMapIntensity = 1.8;
+      tuned.set(src, mat);
+    }
+    m.material = mat;
+  });
+  const find = (re: RegExp) => {
+    const out: THREE.Mesh[] = [];
+    gram.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh && re.test(o.name)) out.push(o as THREE.Mesh);
+    });
+    return out;
+  };
+  const vinyl = find(/^Vinyl/)[0];
+  const plate = find(/^RecordPlate_/)[0];
+  const ref = vinyl ?? plate ?? gram;
+  const box = new THREE.Box3().setFromObject(ref);
+  const centre = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const pivot = new THREE.Group();
+  pivot.name = 'platter-pivot';
+  pivot.position.copy(gram.worldToLocal(centre.clone()));
+  gram.add(pivot);
+  pivot.updateMatrixWorld(true);
+  // the platter, the model's own record and the spindle turn together
+  for (const m of [...find(/^RecordPlate_/), ...find(/^RecordPin/), ...(vinyl ? [vinyl] : [])]) pivot.attach(m);
+  if (vinyl) vinyl.visible = false;
+  // world → pivot space for the record's seat (just above the platter/vinyl top)
+  const seatWorld = new THREE.Vector3(centre.x, box.max.y + 0.0012, centre.z);
+  const seat = pivot.worldToLocal(seatWorld);
+  const worldScale = new THREE.Vector3();
+  pivot.getWorldScale(worldScale);
+  const radius = Math.max(size.x, size.z) / 2;
+  const discScale = radius / 0.1475 / worldScale.x;
+  return { pivot, seat, discScale, arm: find(/^Neadle_/)[0] ?? null };
+}
 
 /** Wrap a model so the wrapper's transform can be set freely. */
 async function model(path: string, opts: ModelOptions): Promise<THREE.Group> {
@@ -201,6 +267,24 @@ export function createPhysical(shelfTop: Record<string, number>, codeScreen: Cod
   const later = (p: Promise<unknown>) => tasks.push(p);
 
   // ── Wall 1: Bartın, first code, guitar ───────────────
+  // Gramophone on a small cabinet, records on a ledge beside it (see music.ts).
+  later(
+    Promise.all([model('record-cabinet', { height: 0.56 }), model('gramophone', { height: 0.5 })]).then(([cab, gram]) => {
+      const g = new THREE.Group();
+      g.add(cab);
+      const top = new THREE.Box3().setFromObject(cab).max.y;
+      gram.position.y = top;
+      gram.rotation.y = GRAMOPHONE_TURN;
+      g.add(gram);
+      g.userData.player = preparePlayer(gram);
+      put('gramophone', nearSlot(g, 'gramophone', 0, 0, 0.24));
+    }),
+  );
+  {
+    const shelf = createRecordShelf(pbrMaterial('oak', 'oak', { roughness: 1, normalStrength: 0.5 }));
+    shelf.group.userData.shelf = shelf;
+    put('records', nearSlot(shelf.group, 'records', 0, 0.74, 0));
+  }
   put('pebble-jar', nearSlot(createPebbleJar(), 'pebble-jar', 0, shelfTop['pebble-jar'], 0.11, 0.3));
   later(
     model('old-laptop', { rotate: [0, Math.PI, 0], width: 0.36 }).then((m) => {

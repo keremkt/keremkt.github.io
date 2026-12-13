@@ -15,8 +15,8 @@ Her durakta şu alanlar var:
 
 - **Rail:** Bartın
 - **Belge:** Kareli okul defteri sayfası, mavi tükenmez kalemle el yazısı görünümü
-- **Sahnede:** Karadeniz fotoğrafı olan ahşap çerçeve; rafta bir kavanoz deniz çakılı
-- **Etkileşim:** Çakıl kavanozuna tıklayınca hafif dalga sesi
+- **Sahnede:** Karadeniz fotoğrafı olan ahşap çerçeve; rafta bir kavanoz deniz çakılı; küçük bir dolabın üstünde gramofon, yanındaki rafta plaklar
+- **Etkileşim:** Çakıl kavanozuna tıklayınca hafif dalga sesi. Raftan bir plak seçilince plak gramofona uçuyor ve şarkı çalıyor; müzik sitede gezinirken çalmaya devam ediyor (header'daki küçük çalardan duraklatılır ya da sonraki plağa geçilir). Plaklar ve şarkılar: `src/content/records.ts`
 
 **EN**
 > # Hi, I'm Kerem.

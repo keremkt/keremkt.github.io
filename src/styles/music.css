@@ -1,0 +1,125 @@
+/* Now playing (header) and the record chips in the gramophone caption. */
+.np {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 31px;
+  padding: 0 3px 0 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 236, 226, 0.16);
+  background: rgba(20, 18, 16, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  font: 500 12.5px/1 var(--ui-font);
+  animation: np-in 0.35s ease both;
+}
+.np[hidden] {
+  display: none;
+}
+@keyframes np-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+.np button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+}
+.np button:hover {
+  background: rgba(243, 236, 226, 0.12);
+}
+.np button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.np__title {
+  gap: 7px;
+  padding: 4px 8px 4px 4px;
+  max-width: 230px;
+}
+.np__text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.np__btn {
+  width: 25px;
+  height: 25px;
+  justify-content: center;
+}
+/* a tiny record that turns while music plays */
+.np__disc {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #0b0b0b 0 1.4px, var(--warm, #ffd9a6) 1.6px 4.2px, transparent 4.4px),
+    repeating-radial-gradient(circle, #151515 0 1px, #262626 1px 2px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.np.is-playing .np__disc {
+  animation: np-spin 1.8s linear infinite;
+}
+@keyframes np-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np.is-playing .np__disc { animation: none; }
+}
+/* phones: just the turning record (goes to the gramophone) and play/pause */
+@media (max-width: 640px) {
+  .np {
+    gap: 0;
+    padding: 0 2px;
+    position: fixed;
+    top: calc(var(--header-h, 56px) + 8px);
+    left: 14px;
+    z-index: 30;
+  }
+  .np__title { padding: 4px; }
+  .np__text,
+  .np__btn:last-child { display: none; }
+  #sound-toggle { white-space: nowrap; }
+}
+
+.zoomcap__note {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(243, 236, 226, 0.75);
+}
+.zoomcap__chip--record {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 11px 3px 3px;
+}
+.zoomcap__chip--record img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.zoomcap__chip--record[aria-pressed='true'] {
+  background: rgba(255, 217, 166, 0.22);
+  border-color: rgba(255, 217, 166, 0.6);
+}
+/* phones: the records as round covers in one row (their names are in aria-label) */
+@media (max-width: 640px) {
+  .zoomcap__chips--records {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .zoomcap__chip--record {
+    padding: 3px;
+  }
+  .zoomcap__chip--record span { display: none; }
+  .zoomcap__chip--record img { width: 34px; height: 34px; }
+}

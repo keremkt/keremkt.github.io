@@ -124,3 +124,15 @@
   - Overlay açılırken önceki görünüm kapatılıyor. Yeni görünüm overlay açıldıktan sonra kaydediliyor; yoksa animasyonu hemen duruyordu.
 - Fren okları (◀ ▶) basılı tutulduğu sürece freni çekiyor (`HoldTool.press`); klavyeyle basınca 0,45 sn çekiş. Önceden tek basış 0,25 sn çekiyordu. Asıl sorun da şuydu: fare sağ üstteki düğmelere giderken "sağa yönlendirme" sayılıyordu ve oka üstün geliyordu. Artık fare oyun alanından çıkınca fareyle yönlendirme duruyor.
 - Fren gücü 3,2 → 4,8, sönüm 1,7 → 2,3. Esintiler 1,2–2,8 → 0,9–2,2. Fren, yerçekimiyle en sert esintinin toplamını her zaman yenebiliyor.
+
+## Gramofon ve plaklar
+- Gramofon: Sketchfab'da Nikolas Gaertling'in "Gramophone" modeli (CC BY). Seçme sebebi: tabla, plak, iğne kolu ve kol ayrı parçalar, ve gerçekçi PBR dokular. Daha çok beğenilen başka gramofonlar vardı ama tablaları ayrılmıyordu ya da daha stilize görünüyorlardı.
+- Dolap: Poly Haven ClassicNightstand_01 (CC0). Gramofon fotoğrafın altına, Bartın ışığının içine kondu. Bartın tavan spotu biraz aşağıya ve daha geniş açıya (0,4 → 0,5 rad) alındı; böylece fotoğraf, kavanoz, gramofon ve plaklar aynı ışık havuzunda duruyor.
+- Gramofon sola doğru 1,1 rad çevrildi. Düz dururken borusu kameraya bakıyor ve tablayı kapatıyordu. Taranmış modelin malzemeleri tamamen metalikti ve loş odada simsiyah görünüyordu; metalness 0,55'e indirildi.
+- Plak için ayrı bir 3D model indirilmedi. 12" plak basit bir silindir; oluklar, parlak cila (clearcoat) ve kapak resimli etiket CanvasTexture ile çiziliyor. Bu yöntem kapak resmini etikete koymayı kolaylaştırıyor. Hazır plak modellerinin hepsi kendi etiketiyle geliyordu.
+- Kılıflar bir resim rafında (lipli ledge) üst üste binerek duruyor; her plağın üst kenarı kılıfından biraz dışarı taşıyor. Raftan gramofona uçan parça bu plak.
+- Müzik bir `<audio>` elemanıyla akıyor (`preload="none"`): 18 MB'lık şarkılar ilk yüklemeye girmiyor, plak konunca iniyor. Ses Web Audio grafiğine bağlı; böylece Sound düğmesi ve kaskın boğuklaştırması müziğe de uyguluyor. Müzik reverb'e gitmiyor, ses seviyesi 0,62.
+- Plak koymak sesi açıyor (tıklama zaten kullanıcının hareketi). Ses kapatılınca müzik duraklıyor, ses açılınca devam ediyor.
+- Şarkı bitince sıradaki plak konuyor. Şarkı dosyası olmayan plaklar atlanıyor; dosya yoksa tarayıcının `error` olayı yakalanıp plak "henüz şarkısı yok" olarak işaretleniyor.
+- Media Session'da play ve pause ayrı işleniyor. İlk sürümde ikisi de aç/kapa yapıyordu; tarayıcı zaten çalarken "play" gönderince müzik duruyordu.
+- Header'da "now playing" çalar var. Telefonda header'a sığmadığı için header'ın altında, solda küçük bir düğme olarak duruyor. Kaskı çıkarma düğmesi telefonda bunun altına kaydırıldı.

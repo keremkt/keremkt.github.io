@@ -68,6 +68,18 @@ export interface Content {
     sticksHint: string;
     sticksHintTouch: string;
     pickSticks: string;
+    recordsLabel: string;
+    putOnRecord: string;
+    nowPlaying: string;
+    playMusic: string;
+    pauseMusic: string;
+    nextRecord: string;
+    liftNeedle: string;
+    pickRecord: string;
+    noSong: string;
+    playerAria: string;
+    goToGramophone: string;
+    loadingRecord: string;
     pickWing: string;
     wingTitle: string;
     wingHint: string;

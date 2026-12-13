@@ -76,8 +76,22 @@ function ensure(): AudioContext {
   return ctx;
 }
 
+const soundListeners: ((on: boolean) => void)[] = [];
+/** Called whenever sound is turned on or off (header button, or a record being put on). */
+export function onSoundChange(fn: (on: boolean) => void): void {
+  soundListeners.push(fn);
+}
+
+/** Where music goes: through the helmet muffle and the compressor, without the room reverb. */
+export function musicDestination(): { ctx: AudioContext; node: AudioNode } {
+  const c = ensure();
+  return { ctx: c, node: master };
+}
+
 export function setSoundEnabled(on: boolean): void {
+  const changed = enabled !== on;
   enabled = on;
+  if (changed) for (const fn of soundListeners) fn(on);
   if (on) {
     const c = ensure();
     if (c.state === 'suspended') void c.resume();

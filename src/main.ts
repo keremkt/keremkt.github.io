@@ -2,6 +2,7 @@ import './styles/main.css';
 import './styles/docs.css';
 import './styles/interact.css';
 import './styles/hold.css';
+import './styles/music.css';
 import './styles/computer.css';
 import * as THREE from 'three';
 import { Stage } from './scene/stage';
@@ -23,7 +24,7 @@ import { buildRail, buildStops, renderChrome, renderRail, renderSoundButton, ren
 import { DEBUG, setupDebug } from './debug';
 import { REDUCED_MOTION } from './scene/renderer';
 import { setupInteract, type Interact } from './interact';
-import { play, setSoundEnabled } from './audio';
+import { onSoundChange, play, setSoundEnabled } from './audio';
 import { setupLoader } from './loader';
 import { setupAdaptiveQuality } from './scene/quality';
 
@@ -50,10 +51,13 @@ document.getElementById('lang-toggle')!.addEventListener('click', () => {
   setLang(getLang() === 'en' ? 'tr' : 'en');
 });
 document.getElementById('sound-toggle')!.addEventListener('click', () => {
-  soundOn = !soundOn;
-  setSoundEnabled(soundOn);
-  renderSoundButton(soundOn);
+  setSoundEnabled(!soundOn);
   if (soundOn) play('ui-tick');
+});
+// Sound can also be turned on by putting a record on the gramophone.
+onSoundChange((on) => {
+  soundOn = on;
+  renderSoundButton(on);
 });
 
 // ── 3D ─────────────────────────────────────────────────

@@ -47,6 +47,13 @@ Faydalı adresler:
     - Photos: makineyle çektiğin kareler burada görünür.
     - Contact.
 - **Akor kâğıdı** Am–F–C–G'yi çalıyor.
+- **Gramofon ve plaklar** (`src/music.ts`, `src/objects/records.ts`, `src/content/records.ts`):
+  - Bartın duvarında küçük bir dolabın üstünde gramofon, yanındaki rafta 4 plak. Kılıfların ön yüzü `public/musics/covers/` içindeki resimler; plağın kâğıt etiketinde de aynı resim var.
+  - Rafa yaklaşıp bir plağa tıklayınca (ya da alttaki kapak düğmelerinden birine basınca) plak raftan uçup gramofona iniyor, tabla dönmeye başlıyor, iğne sesi ve hafif cızırtıyla şarkı çalıyor. Kamera da gramofona geçiyor.
+  - Müzik siteyi gezerken çalmaya devam ediyor. Header'da küçük bir çalar beliriyor: dönen plak simgesi (tıklayınca gramofona götürür), duraklat/çal, sonraki plak. Telefonda sadece plak simgesi ve duraklat/çal var, header'ın altında duruyor.
+  - Şarkı bitince sıradaki plak kendiliğinden konuyor. "Take the record off" plağı rafa geri koyar. Telefonun kilit ekranı ve klavyedeki medya tuşları da çalışıyor (Media Session).
+  - Plak koymak sesi açıyor; "Sound off" müziği de duraklatıyor, ses tekrar açılınca kaldığı yerden devam ediyor. Kask takılıyken müzik de boğuklaşıyor.
+  - **John Mayer plağının şarkısı yok:** `public/musics/` içinde 3 şarkı, `covers/` içinde 4 kapak vardı. Plak rafta duruyor; konunca "This record has no song yet" diyor. `public/musics/John Mayer - Where the Light Is.mp3` adıyla bir dosya eklersen çalar. Yeni plak eklemek ya da adını değiştirmek için `src/content/records.ts`.
 - **Yamaç paraşütü** (`src/tools/wing-tool.ts`):
   - "Fly the wing" ile kanat tavandan iner, yerde şişer ve önünde yaklaşık 45° yukarıda uçar. Rüzgâr pencereden gelir.
   - Esintiler kanadı yana iter. Fareyi sağa sola oynatarak (A/D, telefonda ekranın bir yarısına basılı tutarak) frenlerle geri getirirsin. Fazla yatarsa kanat çöker; "Inflate" ile yeniden şişer.
@@ -92,6 +99,8 @@ Bütün kararlar tek satırlık maddeler halinde [DECISIONS.md](DECISIONS.md) i�
 - Son halin kareleri `final-<durak>.png` adlı. Tepeden görünüm `final-finale.png`, Türkçe mobil kareler de `final-*-mobile.png`.
 
 ## Yayına alma için öneriler
+
+- **Şarkıların telif hakkı:** `public/musics/` içindeki şarkılar ve kapaklar sanatçılara/plak şirketlerine ait. Site yerelde çalışırken sorun yok; ama yayına alınca herkes bu mp3'leri indirebilir, bu da telif ihlali sayılabilir. Yayından önce ya izinli/lisanslı müzik koy ya da kısa bir önizleme kullan.
 
 1. `npm run build`, ardından `dist/` klasörünü statik bir sunucuya (Netlify, Vercel, Cloudflare Pages, GitHub Pages) yükle. Backend gerekmiyor.
 2. Sunucuda gzip/brotli sıkıştırmayı aç (yaklaşık 1.2 MB tasarruf). `assets/` için uzun süreli önbellek (`Cache-Control: immutable`) kullan.

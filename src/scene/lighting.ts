@@ -103,7 +103,8 @@ export function createLighting(): Lighting {
     if (s.wall === 3) p.z = HALF_D - OFF;
     p.y = ceilY - 0.12;
     {
-      const sl = new THREE.SpotLight(TRACK_COLOR, PARAMS.track, 0, 0.4, 0.75, 2);
+      // the Bartın pool is wider: photo, jar, gramophone and records
+      const sl = new THREE.SpotLight(TRACK_COLOR, PARAMS.track, 0, s.id === 'intro' ? 0.5 : 0.4, 0.75, 2);
       sl.position.copy(p);
       sl.target.position.copy(f).add(new THREE.Vector3(0, s.id === 'sky' ? 0.2 : -0.05, 0));
       group.add(sl, sl.target);

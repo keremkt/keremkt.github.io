@@ -47,7 +47,7 @@ export const DESK = { pos: [-3.1, 0, 2.3] as [number, number, number], rotY: Mat
 export const CHAIR = { pos: [-2.42, 0, 2.18] as [number, number, number], rotY: -Math.PI / 2 - 0.25 };
 
 export const STOPS: StopDef[] = [
-  { id: 'intro', wall: 1, focus: [-2.2, 1.4, -2.9] },
+  { id: 'intro', wall: 1, focus: [-2.1, 1.15, -2.9] },
   { id: 'code', wall: 1, focus: [-0.1, 1.15, -2.85] },
   { id: 'guitar', wall: 1, focus: [2.2, 1.1, -2.8] },
   { id: 'ankara', wall: 2, focus: [3.3, 1.2, -1.9] },
@@ -79,6 +79,8 @@ const W3 = HALF_D; // z of wall 3
 export const SLOTS: ObjectSlot[] = [
   // ── Wall 1 ────────────────────────────────────────────
   { id: 'blacksea-photo', stop: 'intro', zoomable: true, pos: [-2.45, 1.62, W1 + 0.03], rotY: WALL_ROT[1], size: [0.62, 0.47, 0.04] },
+  { id: 'gramophone', stop: 'intro', zoomable: true, pos: [-2.5, 0.85, W1 + 0.24], rotY: WALL_ROT[1], size: [0.5, 0.55, 0.42] },
+  { id: 'records', stop: 'intro', zoomable: true, pos: [-1.62, 0.92, W1 + 0.06], rotY: WALL_ROT[1], size: [0.84, 0.36, 0.1] },
   { id: 'pebble-jar', stop: 'intro', zoomable: true, pos: [-1.75, 1.26, W1 + 0.15], rotY: WALL_ROT[1], size: [0.12, 0.17, 0.12] },
   { id: 'old-laptop', stop: 'code', zoomable: true, pos: [-0.1, 1.2, W1 + 0.2], rotY: WALL_ROT[1], size: [0.37, 0.24, 0.25] },
   { id: 'telecaster', stop: 'guitar', zoomable: true, pos: [2.15, 0.52, W1 + 0.25], rotY: WALL_ROT[1], size: [0.33, 1.0, 0.1] },

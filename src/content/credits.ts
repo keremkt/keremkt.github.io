@@ -1,6 +1,12 @@
 /** 3D model credits (CC BY models must be attributed). Generated from the meta.json files in assets-src/models. */
 export const MODEL_CREDITS = [
   {
+    "name": "Gramophone",
+    "author": "Nikolas Gaertling",
+    "url": "https://sketchfab.com/3d-models/gramophone-dea5557997d74b75bf651de920891480",
+    "license": "CC BY 4.0"
+  },
+  {
     "name": "Fender Telecaster",
     "author": "komov",
     "url": "https://sketchfab.com/3d-models/fender-telecaster-89addc68104c4634b1c12fb7b37eef33",

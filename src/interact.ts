@@ -20,6 +20,8 @@ import { buildFlightView, FLIGHTS, KITING_ROW, type FlightView } from './flightl
 import { FLIGHT_ROWS } from './objects/logbook';
 import { setupComputers, type ComputerId } from './computer';
 import type { Coffee } from './objects/coffee';
+import { setupMusic } from './music';
+import { RECORDS } from './content/records';
 
 /**
  * Zoom, picking and object interactions.
@@ -62,15 +64,17 @@ const ICONS: Record<string, string> = {
   suit: 'M9 3h6l3 4-2 2v12h-3v-7h-2v7H8V9L6 7z',
   lamp: 'M5 20h8 M9 20l-2-8 6-5 M13 7l5 2-3 4z',
   mug: 'M5 7h11v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z M16 10h2a2 2 0 0 1 0 4h-2',
+  gramophone: 'M4 20h10v-4H4z M9 16v-3 M9 13l4-2 M13 11c2-5 6-7 8-7-1 3-1 8 0 11-2 0-5-1-8-4z',
+  record: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M12 12h.01',
 };
 const ICON_OF: Record<string, string> = {
-  'blacksea-photo': 'photo', 'pebble-jar': 'jar', 'old-laptop': 'laptop', telecaster: 'guitar', 'chord-sheets': 'sheet',
+  gramophone: 'gramophone', records: 'record', 'blacksea-photo': 'photo', 'pebble-jar': 'jar', 'old-laptop': 'laptop', telecaster: 'guitar', 'chord-sheets': 'sheet',
   'picks-capo': 'pick', 'student-id': 'id', drums: 'drum', wing: 'wing', helmet: 'helmet', logbook: 'book', 'name-tag': 'id',
   'tip-jar': 'jar', 'mountains-photo': 'photo', timecards: 'card', xs10: 'camera', prints: 'photo', 'europe-map': 'map',
   tickets: 'ticket', climbing: 'shoe', racket: 'racket', surfboard: 'surf', wetsuit: 'suit', macbook: 'laptop', lamp: 'lamp', mug: 'mug',
 };
 /** Some boxes include stands, straps or legs; frame those tighter. */
-const TIGHT: Record<string, number> = { telecaster: 0.78, drums: 0.72, climbing: 0.95, surfboard: 0.85, wing: 1 };
+const TIGHT: Record<string, number> = { records: 1.25, telecaster: 0.78, drums: 0.72, climbing: 0.95, surfboard: 0.85, wing: 1 };
 const svg = (d: string) =>
   `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 
@@ -198,6 +202,35 @@ export function setupInteract(d: InteractDeps): Interact {
         list.appendChild(b);
       });
       caption.appendChild(list);
+    } else if (zoomed === 'records' || zoomed === 'gramophone') {
+      const cur = music.current();
+      if (cur) {
+        const st = music.status();
+        const line = document.createElement('p');
+        line.className = 'zoomcap__note';
+        line.textContent =
+          st === 'nosong' ? `${cur.artist} · ${cur.title}: ${t().ui.noSong}` : st === 'loading' ? t().ui.loadingRecord : `${t().ui.nowPlaying}: ${cur.title} · ${cur.artist}`;
+        caption.appendChild(line);
+      }
+      const list = document.createElement('div');
+      list.className = 'zoomcap__chips zoomcap__chips--records';
+      list.setAttribute('aria-label', t().ui.recordsLabel);
+      list.setAttribute('role', 'group');
+      for (const r of RECORDS) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'zoomcap__chip zoomcap__chip--record';
+        b.innerHTML = `<img src="${asset(encodeURI(r.cover))}" alt="" width="28" height="28"><span>${r.artist} – ${r.title}</span>`;
+        b.setAttribute('aria-label', t().ui.putOnRecord.replace('{title}', `${r.artist} – ${r.title}`));
+        b.setAttribute('aria-pressed', String(cur?.id === r.id));
+        b.addEventListener('click', () => putRecord(r.id));
+        list.appendChild(b);
+      }
+      caption.appendChild(list);
+      if (zoomed === 'gramophone' && cur) {
+        btn(t().ui.nextRecord, () => music.next());
+        btn(t().ui.liftNeedle, () => music.takeOff());
+      }
     } else if (zoomed === 'logbook') {
       const list = document.createElement('div');
       list.className = 'zoomcap__chips';
@@ -217,7 +250,7 @@ export function setupInteract(d: InteractDeps): Interact {
     if (zoomed !== 'europe-map' && zoomed !== 'prints' && PRIMARY[zoomed]) {
       const [text, fn] = PRIMARY[zoomed]!;
       btn(text(), fn, 'zoomcap__pickup');
-    } else if (zoomed !== 'europe-map' && zoomed !== 'prints' && zoomed !== 'logbook' && ACTIONS[zoomed]) {
+    } else if (zoomed !== 'europe-map' && zoomed !== 'prints' && zoomed !== 'logbook' && zoomed !== 'records' && ACTIONS[zoomed]) {
       btn(t().ui.interact, () => ACTIONS[zoomed!]?.(null));
     }
     const done = btn(t().ui.done, () => unzoom(), 'zoomcap__done');
@@ -258,6 +291,15 @@ export function setupInteract(d: InteractDeps): Interact {
       target.set(center.x, tmpBox.max.y - 0.12, center.z);
       pos.copy(target).addScaledVector(n, 0.95);
       pos.y = target.y + 0.5;
+      return { pos, target };
+    }
+    if (id === 'gramophone') {
+      // look down at the platter so the record and the horn are both in view
+      const player = obj.userData.player as { pivot: THREE.Object3D } | undefined;
+      if (player) player.pivot.getWorldPosition(target);
+      target.y += 0.06;
+      pos.copy(target).addScaledVector(n, 0.82).add(new THREE.Vector3(0.22, 0, 0));
+      pos.y = target.y + 0.42;
       return { pos, target };
     }
     if (id === 'wing') {
@@ -603,6 +645,22 @@ export function setupInteract(d: InteractDeps): Interact {
     if (zoomed !== id) zoom(id);
     hold.start(tool);
   };
+  // ── Gramophone and records ─────────────────────────────
+  const music = setupMusic(stage, d.objects.get('gramophone'), d.objects.get('records'));
+  music.onChange(() => {
+    if (zoomed === 'gramophone' || zoomed === 'records') {
+      const focused = document.activeElement;
+      const inCaption = focused instanceof HTMLElement && caption.contains(focused);
+      const idx = inCaption ? [...caption.querySelectorAll('button')].indexOf(focused as HTMLButtonElement) : -1;
+      renderCaption();
+      if (idx >= 0) caption.querySelectorAll('button')[idx]?.focus({ preventScroll: true });
+    }
+  });
+  /** Put a record on: the camera follows it to the gramophone. */
+  function putRecord(id: string): void {
+    music.put(id);
+    if (zoomed !== 'gramophone') zoom('gramophone');
+  }
   /** The main thing to do with an object, shown as a button when zoomed. */
   const PRIMARY: Record<string, [() => string, () => void] | undefined> = {
     xs10: [() => t().ui.pickUp, () => holdTool('xs10', cameraTool)],
@@ -614,6 +672,14 @@ export function setupInteract(d: InteractDeps): Interact {
     mug: [() => t().ui.sip, () => sip()],
     wing: [() => t().ui.pickWing, () => holdTool('wing', wingTool)],
     helmet: [() => (helmet.worn ? t().ui.removeHelmet : t().ui.wearHelmet), () => helmet.toggle()],
+    gramophone: [
+      () => {
+        const st = music.status();
+        if (!music.current()) return t().ui.pickRecord;
+        return st === 'playing' || st === 'loading' ? t().ui.pauseMusic : t().ui.playMusic;
+      },
+      () => (music.current() ? music.toggle() : zoom('records')),
+    ],
   };
 
   /** Which string was hit: map the hit point across the guitar's neck. */
@@ -634,6 +700,16 @@ export function setupInteract(d: InteractDeps): Interact {
   }
 
   const ACTIONS: Record<string, ((hit: THREE.Intersection | null) => void) | undefined> = {
+    records: (hit) => {
+      if (arrived || !hit) return;
+      const r = findUp(hit.object, (o) => !!o.userData.record);
+      if (r) putRecord(r.userData.record as string);
+    },
+    gramophone: () => {
+      if (arrived) return;
+      if (music.current()) music.toggle();
+      else zoom('records');
+    },
     'pebble-jar': () => {
       play('pebbles');
       wobble('pebble-jar', 0.03);

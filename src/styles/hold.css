@@ -371,7 +371,7 @@
 @media (max-width: 640px) {
   .visor-off {
     bottom: auto;
-    top: max(62px, calc(env(safe-area-inset-top) + 54px));
+    top: max(106px, calc(env(safe-area-inset-top) + 98px)); /* below the mini player */
     font-size: 13px;
     padding: 7px 13px;
   }
