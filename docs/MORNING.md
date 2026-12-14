@@ -103,6 +103,7 @@ Bütün kararlar tek satırlık maddeler halinde [DECISIONS.md](DECISIONS.md) i�
 
 - Site https://keremkt.github.io/ adresinde yayında. Kaynak: https://github.com/keremkt/keremkt.github.io (herkese açık).
 - `main` dalına her push'ta GitHub Actions siteyi derleyip yayınlıyor (`.github/workflows/deploy.yml`). Güncellemek için: commit at, sonra `git push` yap. Bir-iki dakika içinde site güncellenir. Durumu depodaki Actions sekmesinden görebilirsin.
+- Canlı site bozuk görünürse (3D oda açılmıyor, şarkılar ya da modeller 404 veriyor): GitHub'ın eski "daldan yayınla" yöntemi ham kaynağı yayınlamış olabilir. İlk gün depo açılırken bir kez böyle oldu. Depoda Actions → "Deploy to GitHub Pages" → "Run workflow" ile yeniden yayınla (ya da `gh workflow run deploy.yml`). Pages ayarında kaynak "GitHub Actions" olmalı.
 - Commit e-postaları GitHub'ın no-reply adresine çevrildi ve bu projede `user.email` o adrese ayarlandı. Yerelde duran `backup-before-email-rewrite` dalında eski Gmail adresli commit'ler var; GitHub'a gönderilmedi. İstemezsen `git branch -D backup-before-email-rewrite` ile silebilirsin.
 - `keremkaratas.dev` alan adını alırsan: `index.html`, `public/robots.txt` ve `public/sitemap.xml` içindeki `https://keremkt.github.io/` adreslerini değiştir. `public/CNAME` dosyasına alan adını yaz; ardından depo ayarlarındaki Pages bölümünden alan adını ekle.
 
